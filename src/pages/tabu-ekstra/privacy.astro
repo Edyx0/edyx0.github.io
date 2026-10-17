@@ -4,122 +4,39 @@ import Layout from '../../layouts/Layout.astro';
 
 <Layout title="Tabum Ekstra — Privacy Policy" legal={true}>
   <p><a href="/tabu-ekstra/" class="back-link">← Back to Tabum Ekstra</a></p>
-
   <h1>Tabum Ekstra — Privacy Policy</h1>
-  <p class="muted">Effective Date: January 11, 2026 · <a href="https://edizydev.blogspot.com/2026/01/tabu-ekstra-privacy-policy.html">source</a></p>
-
-  <p>This privacy policy is applicable to the <strong>Tabum Ekstra: 2026 Kelimeleri</strong> app (hereinafter referred to as "Application") for mobile devices, which was published by <strong>Ediz Yılmaz</strong> (hereinafter referred to as "Service Provider") as a Freemium service. This service is provided "AS IS".</p>
-  <h2>What information does the Application obtain and how is it used?</h2>
-  <h3>User Provided Information</h3>
-  <p>The Application does not require registration or account creation. No personal information such as name, email, or phone number is collected during normal use of the Application.</p>
-  <h3>Automatically Collected Information</h3>
-  <p>The Application may collect certain information automatically, including, but not limited to:</p>
+  <p><strong>Updated: October 17, 2026 · Applies to version 2.0</strong></p>
+  <p>Tabum Ekstra: 2026 Kelimeleri is a freemium party game provided by Ediz Yılmaz. This policy describes local storage, optional gameplay analytics, advertising, and purchases. Earlier versions used PlayFab; version 2.0 no longer uses PlayFab or downloads word lists from it.</p>
+  <h2>Data stored on your device</h2>
+  <p>You can play without creating an account. Word lists are bundled with the app. Game settings, team names, seen-word history, onboarding choices, and temporary reward expiry dates are stored on your device. Team names and free-text input are not included in gameplay analytics. The app does not request access to contacts, camera, microphone, or precise GPS location.</p>
+  <h2>Optional gameplay statistics</h2>
+  <p>Gameplay statistics are off by default. If you enable them in <strong>Settings → Privacy → Gameplay statistics</strong>, Firebase Analytics receives app and screen activity, button interactions, card identifiers and outcomes, round settings and scores, time spent in the app and ads, ad outcomes and revenue measurements, and purchase-flow events. Card identifiers describe bundled game content, not text you enter.</p>
+  <p>These events include session and installation identifiers, app/device information, and timestamps. They are pseudonymous and can be associated with the same installation; they are not anonymous. With this preference enabled, the Firebase app-instance identifier can also be associated with RevenueCat purchase records to understand purchase outcomes. Firebase advertising storage, advertising personalization signals, and IDFA collection for this analytics stream are disabled. Firebase Remote Config retrieves app configuration only while gameplay statistics are enabled.</p>
+  <p>You can turn gameplay statistics off at any time. This stops new gameplay analytics, clears the local pending analytics checkpoint, resets Firebase analytics data on the device, and requests removal of the Firebase identifier from RevenueCat attributes. It does not automatically delete information already held by service providers. Contact us to request deletion.</p>
+  <h2 id="manage-consent">Advertising and your choices</h2>
+  <p>Google AdMob and its integrated mediation partners, <strong>Unity Ads, Unity LevelPlay/ironSource, and Liftoff Monetize/Vungle</strong>, provide ads. Depending on your region, consent, and the ad served, these services may process IP addresses and approximate location, device and advertising identifiers, ad views and interactions, and crash/performance diagnostics for advertising, measurement, fraud prevention, and service operation.</p>
+  <p>Where required, Google's consent form appears before ads are requested. Access to the iOS advertising identifier (IDFA) requires your App Tracking Transparency permission. You can refuse tracking and continue playing. Your advertising choice is separate from the optional gameplay-statistics preference.</p>
+  <p>To change available advertising consent choices, open <strong>Settings → Privacy → Ad preferences</strong>. This button appears when Google's consent service requires a privacy-options entry point. You can also change tracking permission in <strong>iOS Settings → Privacy &amp; Security → Tracking</strong>. Changing Apple's separate Apple Advertising setting does not control AdMob. Depending on consent and availability, ads may be limited, contextual, or unavailable. Previously loaded ads may finish before a changed preference applies to subsequent requests.</p>
+  <h2>Purchases and installation attribution</h2>
+  <p>Apple processes payments. RevenueCat verifies purchases, restores access, and manages entitlements using transaction/purchase history, product identifiers, an app user identifier, and technical app/device information. We do not receive payment-card details. This purchase processing operates independently of optional gameplay statistics.</p>
+  <p>RevenueCat also receives Apple's AdServices attribution token to measure Apple Ads installations. This is separate from IDFA-based tracking and does not require enabling gameplay statistics. Purchase and attribution processing may involve network requests while the app is open. The app does not register a continuous background service or request background location, audio, or fetch modes; normal iOS lifecycle and SDK completion work can occur when it leaves the foreground.</p>
+  <h2>Service providers</h2>
   <ul class="list">
-  <li>The type of mobile device you use</li>
+    <li><a href="https://policies.google.com/privacy">Google/Firebase and AdMob privacy</a></li>
+    <li><a href="https://firebase.google.com/support/privacy">Firebase privacy and security</a></li>
+    <li><a href="https://www.revenuecat.com/privacy">RevenueCat privacy</a></li>
+    <li><a href="https://unity.com/legal/privacy-policy">Unity Ads and LevelPlay privacy</a></li>
+    <li><a href="https://liftoff.io/privacy-policy/">Liftoff/Vungle privacy</a></li>
+    <li><a href="https://www.apple.com/legal/privacy/">Apple privacy</a></li>
   </ul>
-  <ul class="list">
-  <li>Your mobile device's unique device ID</li>
-  </ul>
-  <ul class="list">
-  <li>The IP address of your mobile device</li>
-  </ul>
-  <ul class="list">
-  <li>Your mobile operating system</li>
-  </ul>
-  <ul class="list">
-  <li>Information about the way you use the Application (such as game sessions, scores, and word statistics)</li>
-  </ul>
-  <p>Crucially, this includes <strong>Advertising Identifiers</strong> (such as the iOS Advertising Identifier/IDFA). These identifiers are used by third-party services to serve personalized advertisements and analyze user behavior.</p>
-  <h2>Does the Application collect precise real-time location information of the device?</h2>
-  <p>This Application does not gather precise information (GPS) about the location of your mobile device. However, our third-party partners (such as AdMob) may collect and use approximate location information derived from your IP address to serve relevant advertisements (for example, showing ads relevant to your country or region).</p>
-  <h2>Do third parties see and/or have access to information obtained by the Application?</h2>
-  <p>Yes. Only aggregated, anonymized data is periodically transmitted to external services to aid the Service Provider in improving the Application and their service.</p>
-  <p>Please note that the Application utilizes third-party services that have their own Privacy Policy about handling data. Below are the links to the Privacy Policy of the third-party service providers used by the Application:</p>
-  <h3>Google AdMob</h3>
-  <p>Used to display advertisements. AdMob may collect device identifiers and location data to show ads that are relevant to you.</p>
-  <ul class="list">
-  <li>[Google AdMob Privacy Policy](https://policies.google.com/privacy)</li>
-  </ul>
-  <h3>RevenueCat</h3>
-  <p>Used to manage in-app purchases and subscriptions. RevenueCat processes purchase transactions and maintains subscription status.</p>
-  <ul class="list">
-  <li>[RevenueCat Privacy Policy](https://www.revenuecat.com/privacy)</li>
-  </ul>
-  <h3>PlayFab (Microsoft)</h3>
-  <p>Used for analytics, tracking game statistics, and managing word list updates. PlayFab may collect device information and usage data.</p>
-  <ul class="list">
-  <li>[PlayFab Privacy Policy](https://privacy.microsoft.com/en-us/privacystatement)</li>
-  </ul>
-  <h2>What are my opt-out rights?</h2>
-  <p>You can halt all collection of information by the Application easily by uninstalling the Application. You may use the standard uninstall processes as may be available as part of your mobile device or via the App Store.</p>
-  <p>Additionally, you can opt-out of personalized advertising by:</p>
-  <ul class="list">
-  <li>Adjusting the "App Tracking Transparency" settings on iOS (Settings > Privacy & Security > Tracking)</li>
-  </ul>
-  <ul class="list">
-  <li>Limiting Ad Tracking in your device settings (Settings > Privacy & Security > Apple Advertising)</li>
-  </ul>
-
-  <h2 id="manage-consent">Managing Your Advertising Consent (EU / UK / EEA Users)</h2>
-  <p>If you are located in the European Economic Area, the United Kingdom, or Switzerland, the General Data Protection Regulation (GDPR) gives you the right to withdraw or change your consent for personalized advertising at any time. Withdrawing your consent is as easy as giving it.</p>
-
-  <h3>How to withdraw or change your consent</h3>
-  <ul class="list">
-  <li><strong>In-app (recommended):</strong> Open Tabum Ekstra → tap the Settings icon → tap <em>"Gizlilik Tercihleri / Privacy Choices"</em> → re-select your preferences. Your new choice takes effect immediately.</li>
-  </ul>
-  <ul class="list">
-  <li><strong>iOS system settings:</strong> Open the iOS <em>Settings</em> app → <em>Privacy &amp; Security</em> → <em>Tracking</em> → toggle <em>Tabum Ekstra</em> off. This immediately disables sharing of your Advertising Identifier (IDFA) with advertising partners.</li>
-  </ul>
-  <ul class="list">
-  <li><strong>Email request:</strong> Email <strong>edzylmz0@gmail.com</strong> with the subject "GDPR Consent Withdrawal" and we will revoke your consent and, on request, delete any associated data within 30 days.</li>
-  </ul>
-
-  <h3>Was passiert nach dem Widerruf? / What happens after withdrawal?</h3>
-  <p><strong>EN:</strong> After you withdraw consent, you will still see advertisements in the Application, but they will be non-personalized (contextual rather than tailored to you). The Application itself continues to function normally. Withdrawing consent does not affect the lawfulness of processing carried out before your withdrawal.</p>
-  <p><strong>DE:</strong> Nach deinem Widerruf siehst du weiterhin Werbung in der App, jedoch nicht mehr personalisiert (kontextbezogen statt auf dich zugeschnitten). Die App funktioniert weiterhin vollständig. Der Widerruf berührt nicht die Rechtmäßigkeit der bis dahin erfolgten Verarbeitung.</p>
-  <p><strong>TR:</strong> Onayını geri çektikten sonra uygulamada reklam görmeye devam edersin, ancak bu reklamlar artık kişiselleştirilmemiş olur (sana özel değil, içeriğe dayalı). Uygulama tam olarak çalışmaya devam eder. Geri çekme öncesindeki veri işleme süreçleri etkilenmez.</p>
-
-  <h3>Your other GDPR rights</h3>
-  <p>If you are in the EEA, UK, or Switzerland, you also have the right to:</p>
-  <ul class="list">
-  <li>Access the personal data we hold about you</li>
-  </ul>
-  <ul class="list">
-  <li>Request correction of inaccurate data</li>
-  </ul>
-  <ul class="list">
-  <li>Request deletion of your data ("right to be forgotten")</li>
-  </ul>
-  <ul class="list">
-  <li>Object to or restrict certain types of processing</li>
-  </ul>
-  <ul class="list">
-  <li>Lodge a complaint with your local data protection authority</li>
-  </ul>
-  <p>To exercise any of these rights, contact <strong>edzylmz0@gmail.com</strong>.</p>
-  <h2>In-App Purchases</h2>
-  <p>The Application offers optional in-app purchases ("Ekstra+") that provide additional features such as:</p>
-  <ul class="list">
-  <li>Ad-free experience</li>
-  </ul>
-  <ul class="list">
-  <li>Access to premium word lists</li>
-  </ul>
-  <p>Purchase transactions are processed through Apple's App Store and managed by RevenueCat. The Service Provider does not have access to your payment information.</p>
-  <h2>Data Retention Policy</h2>
-  <p>The Service Provider will retain automatically collected information for up to 24 months and thereafter may store it in aggregate. If you'd like the Service Provider to delete your data, please contact them at <strong>edzylmz0@gmail.com</strong> and we will respond in a reasonable time.</p>
+  <p>These providers may process data outside your country under their applicable privacy terms and transfer safeguards. The data described above can be associated with installation or transaction identifiers; it is not limited to aggregate reports.</p>
+  <h2>Retention and your rights</h2>
+  <p>Local settings and history remain until reset or removed with the app, subject to device backups. Server-side analytics, purchase, advertising, and attribution records follow the relevant provider's retention settings and legal obligations. Removing the app or withdrawing consent does not itself erase prior server-side records. Purchase records may need to be retained to restore access or meet legal obligations.</p>
+  <p>Contact <strong>edzylmz0@gmail.com</strong> to request access, correction, deletion, restriction, or information about processing. We may need information sufficient to locate your installation or purchase record; do not send payment-card details. Where applicable, you may withdraw consent and complain to your local data protection authority. Withdrawal does not affect processing already performed lawfully.</p>
   <h2>Children</h2>
-  <p>The Service Provider does not use the Application to knowingly solicit data from or market to children under the age of 13.</p>
-  <p>The Application does not address anyone under the age of 13. The Service Provider does not knowingly collect personally identifiable information from children under 13 years of age. In the case the Service Provider discovers that a child under 13 has provided personal information, the Service Provider will immediately delete this from their servers.</p>
-  <p>If you are a parent or guardian and you are aware that your child has provided us with personal information, please contact the Service Provider at <strong>edzylmz0@gmail.com</strong> so that they will be able to take the necessary actions.</p>
-  <h2>Security</h2>
-  <p>The Service Provider is concerned about safeguarding the confidentiality of your information. The Service Provider provides physical, electronic, and procedural safeguards to protect information we process and maintain.</p>
-  <p>Please be aware that, although we endeavor to provide reasonable security for information we process and maintain, no security system can prevent all potential security breaches.</p>
-  <h2>Changes</h2>
-  <p>This Privacy Policy may be updated from time to time for any reason. The Service Provider will notify you of any changes to the Privacy Policy by updating this page with the new Privacy Policy. You are advised to consult this Privacy Policy regularly for any changes, as continued use is deemed approval of all changes.</p>
-  <h2>Your Consent</h2>
-  <p>By using the Application, you are giving your consent to the Service Provider processing of your information as set forth in this Privacy Policy now and as amended by us.</p>
-  <h2>Contact Us</h2>
-  <p>If you have any questions regarding privacy while using the Application, or have questions about the practices, please contact the Service Provider via email at:</p>
-  <h2>edzylmz0@gmail.com</h2>
+  <p>The app is not directed to children under 13 and is not offered as a Kids Category app. We do not knowingly solicit children's personal information. If you believe a child has provided personal information, contact us so we can investigate and arrange deletion where applicable. The App Store content age rating is separate from this statement.</p>
+  <h2>Security and changes</h2>
+  <p>We use the protections provided by iOS and our service providers, but no system guarantees absolute security. We update this page when practices change. Reading or using the app does not replace a consent choice: optional analytics and tracking depend on their respective controls.</p>
+  <h2>Contact</h2>
+  <p>Ediz Yılmaz — <strong>edzylmz0@gmail.com</strong></p>
 </Layout>
