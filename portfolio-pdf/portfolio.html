@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1920" />
+<title>Ediz Yılmaz portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;600&family=Schibsted+Grotesk:wght@400;600;800&display=block" />
+<style>
+  @page { size: 1920px 1080px; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { background: #8f8b88; font-family: 'Schibsted Grotesk', system-ui, sans-serif; }
+  .page {
+    width: 1920px; height: 1080px; position: relative; overflow: hidden;
+    break-after: page; page-break-after: always;
+  }
+  .page:last-child { break-after: auto; page-break-after: auto; }
+  .page a { color: inherit; text-decoration: none; }
+
+  /* ---------- 1 cover (direction 1, approved draft) ---------- */
+  .page--cover { background: #f1b5c2; color: #392e2b; }
+  .page--cover img { position: absolute; display: block; }
+  .page--cover .wm { position: absolute; inset: 0; font-family: 'Anton', Impact, sans-serif; font-weight: 400; color: #392e2b; line-height: 1; }
+  .page--cover .wm span { position: absolute; display: block; white-space: nowrap; transform-origin: 0 100%; }
+  .page--cover .wm .w1 { font-size: 620px; left: 34px; top: 46px; transform: rotate(-2deg); }
+  .page--cover .wm .w2 { font-size: 420px; left: 790px; top: 590px; transform: rotate(3.5deg); }
+  .page--cover .s-food   { width: 600px; top: -70px; right: -110px; transform: rotate(7deg); }
+  .page--cover .s-burger { width: 250px; top: 250px; left: 880px; transform: rotate(-11deg); }
+  .page--cover .s-holy   { width: 210px; top: -240px; left: 1080px; transform: rotate(10deg); }
+  .page--cover .s-ital   { width: 520px; bottom: -120px; left: 560px; transform: rotate(-6deg); }
+  .page--cover .s-imp    { width: 300px; bottom: -130px; right: 250px; transform: rotate(9deg); }
+  .page--cover .label {
+    position: absolute; left: 70px; top: 650px; width: 640px; padding: 34px 40px 38px;
+    background: #392e2b; color: #f1b5c2; transform: rotate(-2deg);
+  }
+  .page--cover .tag { font-weight: 800; font-size: 58px; line-height: 1.02; letter-spacing: -0.01em; }
+  .page--cover .lede { margin-top: 18px; font-size: 26px; line-height: 1.35; }
+  .page--cover .addr {
+    position: absolute; left: 1450px; top: 420px; font-style: normal;
+    font-size: 26px; line-height: 1.35; transform: rotate(-3deg);
+  }
+  .page--cover .addr b { font-weight: 800; }
+
+  /* ---------- 2 Tabum Ekstra (direction 2, Tabum brand) ---------- */
+  .page--tabum { background: #F9F2E4; color: #231630; font-family: 'Inter Tight', 'Schibsted Grotesk', sans-serif; }
+  .page--tabum .field { position: absolute; left: 0; top: 0; width: 960px; height: 1080px; background: #F23470; overflow: hidden; }
+  .page--tabum .fan { position: absolute; width: 400px; left: 490px; top: 72px; transform: rotate(-8deg); }
+  .page--tabum .big { position: absolute; left: 64px; bottom: 60px; }
+  .page--tabum .big b { display: block; color: #F9F2E4; font-size: 248px; font-weight: 600; letter-spacing: -0.06em; line-height: .78; margin-left: -.04em; }
+  .page--tabum .big span { display: inline-block; margin-bottom: 30px; padding: 8px 16px 10px; background: #35F2B4; color: #231630; font-size: 34px; font-weight: 600; letter-spacing: -0.01em; }
+  .page--tabum .side { position: absolute; left: 960px; top: 0; width: 960px; height: 1080px; padding: 64px 72px 0; display: flex; flex-direction: column; }
+  .page--tabum .head { display: flex; justify-content: space-between; align-items: flex-end; }
+  .page--tabum .mark { display: block; width: 300px; }
+  .page--tabum h2 { font-size: 36px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; text-align: right; }
+  .page--tabum h2 span { display: block; margin-top: 6px; font-size: 24px; font-weight: 400; letter-spacing: 0; }
+  .page--tabum .list { margin-top: 44px; border-top: 3px solid #231630; }
+  .page--tabum .list div { display: grid; grid-template-columns: 200px 1fr; align-items: baseline; padding: 12px 0 14px; border-bottom: 1px solid #231630; }
+  .page--tabum dt { font-size: 44px; font-weight: 600; letter-spacing: -0.035em; line-height: 1.05; white-space: nowrap; }
+  .page--tabum dt svg { width: .72em; height: .72em; fill: currentColor; margin-left: .04em; }
+  .page--tabum dd { font-size: 26px; line-height: 1.3; }
+  .page--tabum .list .fact dt { font-size: 26px; letter-spacing: -0.01em; line-height: 1.3; }
+  /* bleed via transform, not a negative offset: Chrome's print splits untransformed boxes at the page edge and drops the overflow, transformed ones stay whole */
+  .page--tabum .shots { position: absolute; left: 72px; bottom: 0; transform: translateY(40px); display: flex; gap: 19px; }
+  .page--tabum .shots img { display: block; width: 120px; }
+
+  /* ---------- 3 Holy Shift (direction 1, Holy Shift neon) ---------- */
+  .page--holy { background: #09040f; color: #f6eaf2; }
+  .page--holy img { position: absolute; display: block; }
+  .page--holy .chars-a { width: 300px; right: -40px; top: -190px; transform: rotate(9deg); }
+  .page--holy .chars-b { width: 270px; left: 830px; bottom: -240px; transform: rotate(-8deg); }
+  .page--holy .shot { width: 300px; border: 8px solid #ff18ae; }
+  .page--holy .shot-1 { left: 860px; top: 70px; transform: rotate(-6deg); }
+  .page--holy .shot-3 { left: 1150px; top: 300px; transform: rotate(5deg); border-color: #ff5a1f; }
+  .page--holy h2 { position: absolute; left: 80px; top: 70px; transform: rotate(-5deg); transform-origin: 0 0; }
+  .page--holy h2 img { position: static; width: 560px; }
+  .page--holy h2 span { display: block; margin-top: 18px; font-family: 'Anton', Impact, sans-serif; font-weight: 400; font-size: 92px; line-height: 1; color: #ff5a1f; white-space: nowrap; }
+  .page--holy .label { position: absolute; left: 80px; top: 640px; width: 700px; padding: 34px 40px 38px; background: #ff18ae; color: #09040f; transform: rotate(2deg); }
+  .page--holy .label .tag { font-weight: 800; font-size: 48px; line-height: 1.05; letter-spacing: -0.01em; }
+  .page--holy .label .lede { margin-top: 16px; font-size: 26px; line-height: 1.35; }
+  .page--holy .fig { position: absolute; line-height: .9; white-space: nowrap; }
+  .page--holy .fig .n { display: block; font-family: 'Anton', Impact, sans-serif; }
+  .page--holy .fig .c { display: block; margin-top: 10px; font-size: 28px; line-height: 1.25; }
+  .page--holy .f-skins { left: 1480px; top: 400px; transform: rotate(-4deg); }
+  .page--holy .f-skins .n { font-size: 300px; color: #ff18ae; }
+  .page--holy .f-rate { left: 1490px; top: 770px; transform: rotate(3deg); }
+  .page--holy .f-rate .n { font-size: 180px; color: #ff5a1f; }
+  .page--holy .f-rate svg { width: 120px; height: 120px; fill: currentColor; vertical-align: 8px; }
+
+  /* ---------- 4 More work (direction 1, forest and peach) ---------- */
+  .page--more { background: #152d22; color: #f9f7f7; }
+  .page--more img { position: absolute; display: block; }
+  .page--more .imp-art { width: 440px; left: 30px; top: 30px; transform: rotate(-6deg); }
+  .page--more .imp-shot { width: 210px; left: 400px; top: 170px; transform: rotate(8deg); border: 8px solid #f9f7f7; }
+  .page--more .lok { width: 230px; border: 8px solid #f9f7f7; }
+  .page--more .lok-1 { left: 680px; top: 500px; transform: rotate(-9deg); }
+  .page--more .lok-2 { left: 860px; top: 470px; transform: rotate(-1deg); }
+  .page--more .lok-3 { left: 1040px; top: 520px; transform: rotate(8deg); }
+  .page--more .aya-cover { width: 560px; left: 1300px; top: 70px; transform: rotate(4deg); border: 10px solid #f3af87; }
+  .page--more .aya-menu { width: 400px; left: 1480px; top: 320px; transform: rotate(-5deg); border: 10px solid #f9f7f7; }
+  .page--more .proj { position: absolute; transform-origin: 0 0; }
+  .page--more h3 { font-family: 'Anton', Impact, sans-serif; font-weight: 400; font-size: 150px; line-height: .95; color: #f3af87; white-space: nowrap; }
+  .page--more .sub { margin-top: 8px; font-size: 34px; font-weight: 800; line-height: 1.1; }
+  .page--more .proj p:not(.sub) { margin-top: 14px; font-size: 26px; line-height: 1.35; }
+  .page--more .p-imp { left: 70px; top: 590px; width: 540px; transform: rotate(-2deg); }
+  .page--more .p-lok { left: 700px; top: 70px; width: 500px; transform: rotate(2deg); }
+  .page--more .p-aya { left: 1300px; top: 600px; width: 560px; transform: rotate(-2deg); }
+  .page--more .p-aya h3 { font-size: 104px; }
+
+  /* ---------- 5 Soon (direction 1, lime and ink) ---------- */
+  .page--soon { background: #dbf863; color: #191817; }
+  .page--soon img { position: absolute; display: block; }
+  .page--soon .spt-img { width: 340px; left: 120px; top: 360px; transform: rotate(-7deg); border-radius: 34px; }
+  /* the Dost PNG carries a soft baked-in shadow; a cream stamp cropped into the character keeps it from reading as a glow on lime.
+     One img, not a clipping div: print fragments a clipped div that crosses the page top and misplaces its child.
+     shortcut: inset is in source pixels of the 512px PNG; redo it if the PNG or the build's 2x resize ever changes its size. */
+  .page--soon .dost { width: 400px; height: 400px; left: 1430px; top: -30px; object-view-box: inset(73px); background: #f9f7f7; transform: rotate(7deg); }
+  .page--soon .proj { position: absolute; transform-origin: 0 0; }
+  .page--soon h3 { font-family: 'Anton', Impact, sans-serif; font-weight: 400; line-height: .95; white-space: nowrap; }
+  .page--soon .proj p { margin-top: 18px; font-size: 32px; line-height: 1.3; }
+  .page--soon .p-spt { left: 70px; top: 50px; width: 640px; transform: rotate(-3deg); }
+  .page--soon .p-spt h3 { font-size: 210px; }
+  .page--soon .p-spt p { margin: 40px 0 0 420px; width: 400px; }
+  .page--soon .p-dost { left: 1010px; top: 470px; width: 660px; transform: rotate(2deg); }
+  .page--soon .p-dost h3 { font-size: 300px; }
+  .page--soon .mark { position: absolute; width: 210px; height: 210px; border: 7px solid #191817; border-radius: 50%; background: #dbf863; display: grid; place-items: center; font-family: 'Anton', Impact, sans-serif; font-size: 72px; line-height: 1; }
+  .page--soon .m-spt { left: 390px; top: 700px; transform: rotate(-14deg); }
+  .page--soon .m-dost { left: 1620px; top: 520px; transform: rotate(10deg); }
+
+  /* ---------- 6 Contact (direction 1, blush and brown) ---------- */
+  .page--contact { background: #f1b5c2; color: #392e2b; }
+  .page--contact img { position: absolute; display: block; }
+  .page--contact .s-summer { width: 500px; right: -70px; top: -40px; transform: rotate(8deg); }
+  .page--contact .s-kebap { width: 250px; right: 70px; top: 390px; transform: rotate(-9deg); }
+  .page--contact .s-tabu { width: 440px; left: 1380px; bottom: -190px; transform: rotate(6deg); }
+  .page--contact .s-holy { width: 220px; left: 180px; bottom: -330px; transform: rotate(-8deg); }
+  .page--contact .big { position: absolute; font-family: 'Anton', Impact, sans-serif; font-weight: 400; line-height: 1; white-space: nowrap; transform-origin: 0 100%; }
+  .page--contact .site { left: 60px; top: 40px; font-size: 340px; transform: rotate(-3deg); }
+  .page--contact .mail { left: 110px; top: 470px; font-size: 150px; transform: rotate(2deg); }
+  .page--contact .label { position: absolute; left: 90px; top: 720px; width: 700px; padding: 34px 44px 40px; background: #392e2b; color: #f1b5c2; transform: rotate(-2deg); font-style: normal; }
+  .page--contact .label a { display: block; font-size: 40px; line-height: 1.4; }
+  .page--contact .addr { position: absolute; left: 900px; top: 740px; font-size: 32px; line-height: 1.35; transform: rotate(3deg); }
+  .page--contact .addr b { font-weight: 800; }
+</style>
+</head>
+<body>
+
+<section class="page page--cover">
+  <h1 class="wm" aria-label="Ediz Yılmaz"><span class="w1">ediz</span><span class="w2">yilmaz</span></h1>
+  <img class="s-holy" src="../public/landing/self-brand/holy-shift-characters-a.webp" alt="" />
+  <img class="s-food" src="../public/landing/self-brand/food-trip.webp" alt="" />
+  <img class="s-burger" src="../public/landing/self-brand/burger-streak.webp" alt="" />
+  <img class="s-ital" src="../public/landing/self-brand/eat-like-an-italian.webp" alt="" />
+  <img class="s-imp" src="../public/landing/self-brand/imposter.webp" alt="" />
+  <div class="label">
+    <p class="tag">Playful software, from sketch to store</p>
+    <p class="lede">I design and build products and apps with taste. Each one is mine from the first sketch to the store listing, and I keep tuning it after launch.</p>
+  </div>
+  <address class="addr">
+    <b>Ediz Yılmaz</b><br />
+    Computer Engineering,<br />Yeditepe University<br />
+    Istanbul, Türkiye<br />
+    edizyl.com
+  </address>
+</section>
+
+<section class="page page--tabum">
+  <div class="field">
+    <img class="fan" src="assets/tabu-cards-cutout.png" alt="Tabum Ekstra word cards" />
+    <p class="big"><span>players reached</span><b>18,000+</b></p>
+  </div>
+  <div class="side">
+    <header class="head">
+      <img class="mark" src="../public/tabu-ekstra/wordmark.svg" alt="Tabum Ekstra" />
+      <h2>2027 Kelimeleri<span>offline party word game for iOS</span></h2>
+    </header>
+    <dl class="list">
+      <div><dt>3,500+</dt><dd>active players</dd></div>
+      <div><dt>7%</dt><dd>average conversion, 13% in the first month</dd></div>
+      <div><dt>#8</dt><dd>peak in Turkey's Card Games chart</dd></div>
+      <div><dt>4.5<svg viewBox="0 0 24 24" role="img" aria-label="stars"><path d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5 1.4-7.1-5.3-5 7.2-.9z"/></svg></dt><dd>from 51 ratings in Turkey</dd></div>
+      <div><dt>2.0.5</dt><dd>version, November 2026</dd></div>
+      <div class="fact"><dt>stack</dt><dd>SwiftUI, StoreKit 2 + RevenueCat, AdMob, Firebase</dd></div>
+      <div class="fact"><dt>my part</dt><dd>product, SwiftUI code, monetization and analytics; shipped the 2.0 rebrand</dd></div>
+    </dl>
+    <div class="shots">
+      <img src="../public/screenshots/tabu-ekstra/1.jpg" alt="Tabum Ekstra App Store screen 1" />
+      <img src="../public/screenshots/tabu-ekstra/2.jpg" alt="Tabum Ekstra App Store screen 2" />
+      <img src="../public/screenshots/tabu-ekstra/3.jpg" alt="Tabum Ekstra App Store screen 3" />
+      <img src="../public/screenshots/tabu-ekstra/4.jpg" alt="Tabum Ekstra App Store screen 4" />
+      <img src="../public/screenshots/tabu-ekstra/5.jpg" alt="Tabum Ekstra App Store screen 5" />
+      <img src="../public/screenshots/tabu-ekstra/6.jpg" alt="Tabum Ekstra App Store screen 6" />
+    </div>
+  </div>
+</section>
+
+<section class="page page--holy">
+  <img class="chars-a" src="../public/landing/self-brand/holy-shift-characters-a.webp" alt="" />
+  <img class="shot shot-1" src="../public/screenshots/holy-shift/1.jpg" alt="Holy Shift RIFT screen" />
+  <img class="shot shot-3" src="../public/screenshots/holy-shift/3.jpg" alt="Holy Shift SHIELD & STRIKE screen" />
+  <img class="chars-b" src="../public/landing/self-brand/holy-shift-characters-b.webp" alt="" />
+  <h2><img src="../public/holy-shift/logo-hs.svg" alt="Holy Shift" /><span>Cyber Reflex Game</span></h2>
+  <div class="label">
+    <p class="tag">A high-speed cyberpunk reflex game for iOS.</p>
+    <p class="lede">Unity 2022 LTS and C#, with custom URP shaders and post-processing. RIFT and SHIELD &amp; STRIKE mechanics. Version 2.5.1.</p>
+  </div>
+  <p class="fig f-skins"><span class="n">6+</span><span class="c">unlockable skins</span></p>
+  <p class="fig f-rate"><span class="n">5.0<svg viewBox="0 0 24 24" role="img" aria-label="stars"><path d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5 1.4-7.1-5.3-5 7.2-.9z"/></svg></span><span class="c">from 4 ratings</span></p>
+</section>
+
+<section class="page page--more">
+  <img class="imp-art" src="../public/landing/self-brand/imposter.webp" alt="Imposter detective artwork" />
+  <img class="imp-shot" src="../public/screenshots/imposter/5.jpg" alt="Imposter pass-and-play role reveal screen" />
+  <img class="lok lok-1" src="../public/other-projects/lokal/l1.webp" alt="Lokal App Store visual, nearby places" />
+  <img class="lok lok-2" src="../public/other-projects/lokal/l2.webp" alt="Lokal App Store visual, local trends" />
+  <img class="lok lok-3" src="../public/other-projects/lokal/l3.webp" alt="Lokal App Store visual, cafe loyalty card" />
+  <img class="aya-cover" src="../public/other-projects/ayasofya/cover.webp" alt="Hagia Sophia: Sacred Wisdom Stone, the hero above flames" />
+  <img class="aya-menu" src="../public/other-projects/ayasofya/shot-1.webp" alt="Hagia Sophia: Sacred Wisdom Stone pixel-art main menu" />
+  <div class="proj p-imp">
+    <h3>Imposter</h3>
+    <p class="sub">iOS party game (2026)</p>
+    <p>A pass-and-play party game for one phone. I designed and built it in SwiftUI around a press-and-hold private reveal. Retired from the App Store.</p>
+  </div>
+  <div class="proj p-lok">
+    <h3>Lokal</h3>
+    <p class="sub">App Store visuals (2026)</p>
+    <p>An App Store visual system for a friend's iOS app, designed in Figma.</p>
+  </div>
+  <div class="proj p-aya">
+    <h3>Hagia Sophia</h3>
+    <p class="sub">Sacred Wisdom Stone (2021)</p>
+    <p>A Unity game jam game made with friends over one weekend. I did the code and level design. It came second at BGM Game Jam.</p>
+  </div>
+</section>
+
+<section class="page page--soon">
+  <img class="spt-img" src="assets/sportabu-menu.png" alt="Sportabu main menu" />
+  <img class="dost" src="assets/dost-happy.png" alt="Dost, the app's character" />
+  <div class="proj p-spt">
+    <h3>Sportabu</h3>
+    <p>Football tabu for two teams on one phone.</p>
+  </div>
+  <div class="proj p-dost">
+    <h3>Dost</h3>
+    <p>A calm voice guide that helps older adults use their iPhone, one step at a time.</p>
+  </div>
+  <p class="mark m-spt">soon</p>
+  <p class="mark m-dost">soon</p>
+</section>
+
+<section class="page page--contact">
+  <img class="s-summer" src="../public/landing/self-brand/summer-words.webp" alt="" />
+  <img class="s-tabu" src="../public/landing/self-brand/tabu-ekstra.webp" alt="" />
+  <img class="s-kebap" src="../public/landing/self-brand/kebap-streak.webp" alt="" />
+  <img class="s-holy" src="../public/landing/self-brand/holy-shift-characters-b.webp" alt="" />
+  <h2 class="big site"><a href="https://edizyl.com">edizyl.com</a></h2>
+  <p class="big mail"><a href="mailto:edizyilmaz@icloud.com">edizyilmaz@icloud.com</a></p>
+  <address class="label">
+    <a href="https://www.linkedin.com/in/edizylm">linkedin.com/in/edizylm</a>
+    <a href="https://github.com/Edyx0">github.com/Edyx0</a>
+  </address>
+  <p class="addr"><b>Ediz Yılmaz</b><br />Computer Engineering,<br />Yeditepe University<br />Istanbul, Türkiye</p>
+</section>
+
+</body>
+</html>

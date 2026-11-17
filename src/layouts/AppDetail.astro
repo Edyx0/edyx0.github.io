@@ -25,36 +25,22 @@ const identities = {
     footerLabel: 'ENTER THE RIFT',
   },
   'tabu-ekstra': {
-    surface: '#eeeeec',
-    surfaceRaised: '#fffdf8',
-    ink: '#151412',
-    muted: '#5c554c',
-    accent: '#ff9619',
-    signal: '#A133FF',
-    finalInk: '#fffdf8',
-    heroArt: '/landing/self-brand/tabu-ekstra.webp',
-    heroAlt: 'Tabum Ekstra wordmark with a fan of orange game cards',
-    wordmark: '',
+    surface: '#F9F2E4',
+    surfaceRaised: '#ffffff',
+    ink: '#231630',
+    muted: '#5e5266',
+    accent: '#F23470',
+    signal: '#E0245E',
+    finalInk: '#ffffff',
+    heroArt: '/tabu-ekstra/cards.webp',
+    heroAlt: 'A fan of Tabum Ekstra word cards with mint and pink headers',
+    wordmark: '/tabu-ekstra/wordmark.svg',
     storyTitle: 'Do not say the obvious',
     footerLabel: 'DRAW A CARD',
   },
-  imposter: {
-    surface: '#25090b',
-    surfaceRaised: '#3a0c10',
-    ink: '#fff1d8',
-    muted: '#d7bea0',
-    accent: '#cda45b',
-    signal: '#a51820',
-    finalInk: '#fff1d8',
-    heroArt: '/landing/self-brand/imposter.webp',
-    heroAlt: 'A suspicious detective framed by a magnifying glass',
-    wordmark: '',
-    storyTitle: 'Almost everyone knows',
-    footerLabel: 'OPEN THE CASE',
-  },
 } as const;
 
-const identity = identities[app.slug as keyof typeof identities] ?? identities.imposter;
+const identity = identities[app.slug as keyof typeof identities] ?? identities['tabu-ekstra'];
 const pageStyle = [
   `--project-surface:${identity.surface}`,
   `--project-raised:${identity.surfaceRaised}`,
@@ -67,19 +53,21 @@ const pageStyle = [
 const metricsByApp = {
   'tabu-ekstra': [
     { value: '#8', detail: 'Peak rank in App Store Card Games' },
-    { value: '13%', detail: 'Sustained conversion rate' },
+    { value: '7%', detail: 'Average conversion rate · 13% in the first month' },
     { value: '3500+', detail: 'Active players' },
-    { value: '14000+', detail: 'Players reached · February—July' },
-    { value: '4.5 ★', detail: 'App Store rating · 36 ratings' },
+    { value: '18000+', detail: 'Players reached since launch' },
+    { value: '4.5 ★', detail: 'App Store rating in Turkey · 51 ratings' },
   ],
 } as const;
 const tabuMetrics = metricsByApp['tabu-ekstra'];
+// Keeps the last two words together so no paragraph or caption ends on a single word.
+const tie = (text: string) => text.replace(/\s+(\S+)$/, ' $1');
 ---
 
 <Layout title={`${app.name} — Ediz Yılmaz`} description={app.tagline} bodyClass="app-project-page">
   <main class={`app-project app-project--${app.slug}`} style={pageStyle} data-app-project>
     <header class="app-project__header">
-      <a href="/" class="app-project__back" aria-label="Back to portfolio index">
+      <a href="/" class="app-project__back" data-open-menu aria-haspopup="dialog">
         Index — Back
       </a>
       <p class="app-project__count" aria-live="polite"><span data-current>01</span> / <span data-total>01</span></p>
@@ -123,14 +111,14 @@ const tabuMetrics = metricsByApp['tabu-ekstra'];
         <figure class="app-project__panel app-project__panel--shot app-project__panel--shot-lead" data-project-panel>
           <span class="app-project__shot-number" aria-hidden="true">01</span>
           <img src={app.screenshots[0]} alt={`${app.name} App Store screenshot 1`} loading="eager" />
-          <figcaption>{app.subtitle}</figcaption>
+          <figcaption>{tie(app.subtitle)}</figcaption>
         </figure>
       )}
 
       <article class="app-project__panel app-project__panel--story" data-project-panel>
         <h2>{identity.storyTitle}</h2>
         <div class="app-project__story-copy">
-          {app.about.slice(0, 2).map((paragraph) => <p>{paragraph}</p>)}
+          {app.about.slice(0, 2).map((paragraph) => <p>{tie(paragraph)}</p>)}
         </div>
       </article>
 
@@ -139,7 +127,7 @@ const tabuMetrics = metricsByApp['tabu-ekstra'];
           <figure class={`app-project__panel app-project__panel--shot app-project__panel--shot-${index + 2}`} data-project-panel>
             <span class="app-project__shot-number" aria-hidden="true">{String(index + 2).padStart(2, '0')}</span>
             <img src={screenshot} alt={`${app.name} App Store screenshot ${index + 2}`} loading="lazy" />
-            <figcaption>{app.features[index] ?? app.subtitle}</figcaption>
+            <figcaption>{tie(app.features[index] ?? app.subtitle)}</figcaption>
           </figure>
 
           {index === 0 && app.slug === 'holy-shift' && (app.previewVideoMp4 || app.previewVideoHls) && (
@@ -172,49 +160,18 @@ const tabuMetrics = metricsByApp['tabu-ekstra'];
             {tabuMetrics.map(({ value, detail }) => (
               <li class="app-project__metric">
                 <strong>{value}</strong>
-                <p>{detail}</p>
+                <p>{tie(detail)}</p>
               </li>
             ))}
           </ol>
         </article>
       )}
 
-      {app.slug === 'tabu-ekstra' && (
-        <section
-          class="app-project__panel app-project__panel--seasonal"
-          data-project-panel
-          aria-labelledby="seasonal-decks-title"
-        >
-          <header class="app-project__seasonal-head">
-            <h2 id="seasonal-decks-title">Words change with the room.</h2>
-            <p>Seasonal decks keep the game current without changing the one-phone rhythm.</p>
-          </header>
-          <div class="app-project__seasonal-decks">
-            <figure class="app-project__seasonal-deck app-project__seasonal-deck--summer">
-              <img
-                src="/landing/self-brand/summer-words.webp"
-                alt="Summer Words event artwork for Tabum Ekstra"
-                loading="lazy"
-              />
-              <figcaption><strong>Summer Words</strong><span>2026</span></figcaption>
-            </figure>
-            <figure class="app-project__seasonal-deck app-project__seasonal-deck--ramadan">
-              <img
-                src="/tabu-ekstra/ramadantabu.webp"
-                alt="Ramadan event artwork for Tabum Ekstra"
-                loading="lazy"
-              />
-              <figcaption><strong>Ramadan deck</strong><span>2026</span></figcaption>
-            </figure>
-          </div>
-        </section>
-      )}
-
       {app.screenshots.slice(3).map((screenshot, index) => (
         <figure class={`app-project__panel app-project__panel--shot app-project__panel--shot-${index + 4}`} data-project-panel>
           <span class="app-project__shot-number" aria-hidden="true">{String(index + 4).padStart(2, '0')}</span>
           <img src={screenshot} alt={`${app.name} App Store screenshot ${index + 4}`} loading="lazy" />
-          <figcaption>{app.features[index + 2] ?? app.subtitle}</figcaption>
+          <figcaption>{tie(app.features[index + 2] ?? app.subtitle)}</figcaption>
         </figure>
       ))}
 
@@ -349,6 +306,12 @@ const tabuMetrics = metricsByApp['tabu-ekstra'];
   }
 
   .app-project {
+    /* One edge for header, tags and scroll note; screenshot panels are sized from the image height. */
+    --gutter: 32px;
+    --tag-top: 84px;
+    --shot-h: min(68vh, 44rem);
+    --shot-ratio: 0.46; /* shortcut: every screenshot and the gameplay clip are ~600×1300; derive per image if new ones differ */
+    --shot-side: 64px;
     position: fixed;
     z-index: 20;
     inset: 0;
@@ -374,7 +337,7 @@ const tabuMetrics = metricsByApp['tabu-ekstra'];
     grid-template-columns: 1fr 1fr;
     align-items: center;
     min-height: 4.5rem;
-    padding: 0 clamp(1rem, 2.2vw, 2.25rem);
+    padding: 0 var(--gutter);
     color: var(--project-ink);
     mix-blend-mode: normal;
     pointer-events: none;
@@ -393,16 +356,17 @@ const tabuMetrics = metricsByApp['tabu-ekstra'];
     letter-spacing: -0.01em;
   }
   .app-project__back {
+    justify-self: start;
     color: inherit;
     text-decoration: none;
     background-image: none;
   }
   .app-project--tabu-ekstra .app-project__back:hover,
   .app-project--tabu-ekstra .app-project__back:focus-visible {
-    color: #a133ff;
+    color: #F23470;
   }
   .app-project--tabu-ekstra .app-project__running-title {
-    color: #a133ff;
+    color: #231630;
     background: #fffdf8;
     font-family: 'Anton', Impact, sans-serif;
     font-weight: 400;
@@ -410,7 +374,7 @@ const tabuMetrics = metricsByApp['tabu-ekstra'];
     padding: 0.28rem 0.55rem;
     text-transform: uppercase;
   }
-  .app-project--tabu-ekstra .app-project__count { padding: 0.28rem 0.5rem; color: #a133ff; background: #fffdf8; }
+  .app-project--tabu-ekstra .app-project__count { padding: 0.28rem 0.5rem; color: #231630; background: #ffffff; }
   .app-project__running-title { justify-self: center; }
   .app-project__count { justify-self: end; font-variant-numeric: tabular-nums; }
 
@@ -440,6 +404,7 @@ const tabuMetrics = metricsByApp['tabu-ekstra'];
   .app-project__panel--hero {
     display: grid;
     grid-template-columns: minmax(20rem, 0.92fr) minmax(24rem, 1.08fr);
+    column-gap: min(48px, 90vw - 44rem); /* never more than the 5vw-padded box leaves after the 44rem of column minimums */
     align-items: center;
     width: 100vw;
     min-width: 100vw;
@@ -448,11 +413,7 @@ const tabuMetrics = metricsByApp['tabu-ekstra'];
   }
 
   .app-project--tabu-ekstra .app-project__panel--hero {
-    background-color: #e8e5ea;
-    background-image: url('/tabu-ekstra/apbg-collage.jpg');
-    background-position: center top;
-    background-repeat: repeat;
-    background-size: clamp(25.5rem, 36vw, 34.5rem) auto;
+    background-color: #F9F2E4;
   }
 
   .app-project__hero-copy { position: relative; z-index: 2; max-width: 43rem; }
@@ -527,8 +488,8 @@ const tabuMetrics = metricsByApp['tabu-ekstra'];
   .app-project__scroll-note {
     position: absolute;
     z-index: 3;
-    right: clamp(1.25rem, 3vw, 3rem);
-    bottom: 1.4rem;
+    right: var(--gutter);
+    bottom: 24px;
     margin: 0;
     color: var(--project-ink);
     font-size: 0.75rem;
@@ -541,41 +502,39 @@ const tabuMetrics = metricsByApp['tabu-ekstra'];
     grid-template-rows: minmax(0, auto) auto;
     place-items: center;
     align-content: center;
-    row-gap: clamp(0.9rem, 1.8vh, 1.35rem);
-    width: clamp(19rem, 34vw, 32rem);
-    padding: clamp(5.5rem, 9vh, 7rem) clamp(1.25rem, 2.4vw, 2.5rem) clamp(2.5rem, 4vh, 3.5rem);
+    row-gap: 16px;
+    width: calc(var(--shot-h) * var(--shot-ratio) + 2 * var(--shot-side));
+    padding: clamp(5.5rem, 9vh, 7rem) 24px clamp(2.5rem, 4vh, 3.5rem);
     background: var(--project-raised);
   }
   .app-project__panel--shot:nth-of-type(even) { background: var(--project-surface); }
   .app-project__panel--shot img,
   .app-project__gameplay-video {
     width: auto;
-    height: min(68vh, 44rem);
+    height: var(--shot-h);
     max-width: 100%;
     object-fit: contain;
-    transform: translate3d(var(--shot-x, 0), var(--shot-y, 0), 0) rotate(var(--shot-rotate, 0deg)) scale(1);
-    transition: transform 760ms cubic-bezier(0.16, 1, 0.3, 1);
   }
-  .app-project__panel--shot:not([data-active]) img,
-  .app-project__panel--shot:not([data-active]) .app-project__gameplay-video {
-    transform: translate3d(var(--shot-x, 0), var(--shot-y, 0), 0) rotate(var(--shot-rotate, 0deg)) scale(0.94);
-  }
-  .app-project__gameplay-video { display: block; background: #000; }
+  .app-project__gameplay-video { display: block; aspect-ratio: 520 / 1128; object-fit: cover; background: #000; }
   .app-project__panel--shot figcaption {
     width: 100%;
+    /* Two lines reserved so one-line and two-line captions leave the screenshots on one top line. */
+    min-height: calc(2 * 1.35em);
     margin: 0;
     color: var(--project-muted);
     font-size: 0.78rem;
     font-weight: 650;
     line-height: 1.35;
     text-align: center;
-    transform: translate3d(var(--caption-x, 0), var(--caption-y, 0), 0) rotate(var(--caption-rotate, 0deg));
-    transition: transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+    text-wrap: balance;
   }
   .app-project__shot-number {
     position: absolute;
-    top: 5.2rem;
-    left: 1.5rem;
+    top: var(--tag-top);
+    left: var(--gutter);
+    display: grid;
+    place-items: center;
+    height: 20px;
     color: var(--project-accent);
     font-size: 0.78rem;
     font-weight: 800;
@@ -616,6 +575,7 @@ const tabuMetrics = metricsByApp['tabu-ekstra'];
     margin: 0;
     color: inherit;
     font: inherit;
+    text-wrap: pretty;
   }
   .app-project__meta-line {
     position: static;
@@ -658,10 +618,10 @@ const tabuMetrics = metricsByApp['tabu-ekstra'];
     background: var(--project-signal);
   }
   .app-project__final-icon { width: 5.5rem; height: 5.5rem; margin-bottom: 2rem; border-radius: 1.25rem; }
-  .app-project__panel--final > p { margin: 0 0 0.9rem; color: inherit; font-size: 0.78rem; font-weight: 850; letter-spacing: 0.08em; }
+  .app-project__panel--final > p { margin: 0 0 16px; color: inherit; font-size: 0.78rem; font-weight: 850; letter-spacing: 0.08em; }
   .app-project__panel--final h2 { max-width: none; font-size: clamp(4rem, 9vw, 6rem); }
   .app-project__final-year { display: inline-block; margin-left: 0.2em; font-size: 0.24em; line-height: 1; vertical-align: 0.15em; letter-spacing: 0.04em; }
-  .app-project__final-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2.5rem; }
+  .app-project__final-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
   .app-project__final-actions a { color: var(--project-surface); background: var(--project-ink); }
   .app-project__final-actions a:last-child { color: var(--project-final-ink); background: transparent; border: 1px solid currentColor; }
 
@@ -729,25 +689,11 @@ const tabuMetrics = metricsByApp['tabu-ekstra'];
     width: clamp(38rem, 56vw, 58rem);
     color: #09040f;
     background:
-      linear-gradient(90deg, transparent 0 1.4rem, rgb(9 4 15 / 0.16) 1.4rem 1.55rem, transparent 1.55rem),
-      linear-gradient(0deg, transparent 0 1.4rem, rgb(9 4 15 / 0.16) 1.4rem 1.55rem, transparent 1.55rem),
+      linear-gradient(90deg, transparent 0 12px, rgb(9 4 15 / 0.16) 12px 14px, transparent 14px),
+      linear-gradient(0deg, transparent 0 12px, rgb(9 4 15 / 0.16) 12px 14px, transparent 14px),
       var(--project-accent);
   }
-  .app-project--holy-shift .app-project__panel--story h2 {
-    max-width: 10ch;
-    transform: translate(-0.75rem, -0.35rem);
-  }
-  .app-project--holy-shift .app-project__story-copy p:first-child { transform: translateY(0.55rem); }
-  .app-project--holy-shift .app-project__story-copy p:last-child { transform: translateY(-0.35rem); }
-  .app-project--holy-shift .app-project__panel--shot,
-  .app-project--imposter .app-project__panel--shot {
-    --shot-x: 0;
-    --shot-y: 0;
-    --shot-rotate: 0deg;
-    --caption-x: 0;
-    --caption-y: 0;
-    --caption-rotate: 0deg;
-  }
+  .app-project--holy-shift .app-project__panel--story h2 { max-width: 10ch; }
   .app-project--holy-shift .app-project__panel--shot img,
   .app-project--holy-shift .app-project__gameplay-video {
     filter: drop-shadow(0 0 1.1rem rgb(255 24 174 / 0.28));
@@ -757,20 +703,21 @@ const tabuMetrics = metricsByApp['tabu-ekstra'];
       radial-gradient(circle at 18% 82%, rgb(255 24 174 / 0.14), transparent 10rem),
       radial-gradient(circle at 86% 18%, rgb(114 244 255 / 0.11), transparent 8rem);
   }
+  /* Three dots, centred on the 20px tag and ending on the gutter (the shadows sit 8 and 16px right of the box). */
   .app-project--holy-shift .app-project__panel--shot::after {
     content: '';
     position: absolute;
-    top: 5.25rem;
-    right: 1.5rem;
-    width: 0.3rem;
-    height: 0.3rem;
+    top: calc(var(--tag-top) + 8px);
+    right: calc(var(--gutter) + 16px);
+    width: 4px;
+    height: 4px;
     background: #72f4ff;
-    box-shadow: 0.52rem 0 var(--project-accent), 1.04rem 0 rgb(114 244 255 / 0.32);
+    box-shadow: 8px 0 var(--project-accent), 16px 0 rgb(114 244 255 / 0.32);
     pointer-events: none;
   }
   .app-project--holy-shift .app-project__shot-number {
     min-width: 2.15rem;
-    padding: 0.22rem 0.35rem;
+    padding: 0 0.35rem;
     border: 1px solid currentColor;
     color: #72f4ff;
     line-height: 1;
@@ -784,28 +731,14 @@ const tabuMetrics = metricsByApp['tabu-ekstra'];
   }
   .app-project--holy-shift .app-project__panel--final {
     background-image:
-      radial-gradient(circle at 84% 20%, rgb(114 244 255 / 0.24), transparent 12rem),
       linear-gradient(90deg, rgb(9 4 15 / 0.1) 1px, transparent 1px),
       linear-gradient(0deg, rgb(9 4 15 / 0.1) 1px, transparent 1px);
-    background-size: auto, 5rem 100%, 100% 5rem;
+    background-size: 5rem 100%, 100% 5rem;
   }
   .app-project--holy-shift .app-project__progress span {
     background: linear-gradient(90deg, #72f4ff 0 46%, var(--project-accent) 46% 100%);
     box-shadow: 0 0 0.65rem rgb(255 24 174 / 0.42);
   }
-  .app-project--holy-shift .app-project__panel--shot:not([data-active]) img,
-  .app-project--holy-shift .app-project__panel--shot:not([data-active]) .app-project__gameplay-video,
-  .app-project--imposter .app-project__panel--shot:not([data-active]) img {
-    transform: translate3d(var(--shot-x, 0), 0, 0) scale(1);
-  }
-  .app-project--holy-shift .app-project__panel--shot-lead { width: clamp(22rem, 31vw, 30rem); --shot-x: -0.65rem; --caption-x: -0.65rem; }
-  .app-project--holy-shift .app-project__panel--shot-2 { width: clamp(19rem, 27vw, 27rem); --shot-x: 0.8rem; --caption-x: 0.8rem; }
-  .app-project--holy-shift .app-project__panel--gameplay { width: clamp(20rem, 29vw, 28rem); }
-  .app-project--holy-shift .app-project__panel--shot-3 { width: clamp(24rem, 34vw, 33rem); --shot-x: -0.9rem; --caption-x: -0.9rem; }
-  .app-project--holy-shift .app-project__panel--shot-4 { width: clamp(20rem, 29vw, 28rem); --shot-x: 0.7rem; --caption-x: 0.7rem; }
-  .app-project--holy-shift .app-project__panel--final .app-project__final-icon { transform: translateX(0.8rem); }
-  .app-project--holy-shift .app-project__panel--final h2 { transform: translateX(-0.45rem); }
-  .app-project--holy-shift .app-project__panel--final .app-project__final-actions { transform: translateX(0.9rem); }
 
   .app-project--tabu-ekstra .app-project__hero-copy h1,
   .app-project--tabu-ekstra .app-project__panel--story h2,
@@ -836,7 +769,6 @@ const tabuMetrics = metricsByApp['tabu-ekstra'];
     --metric-column-gap: clamp(1.25rem, 2vw, 2rem);
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-auto-rows: 1fr;
     gap: clamp(2.4rem, 6vh, 4.5rem) var(--metric-column-gap);
     align-items: start;
   }
@@ -866,159 +798,44 @@ const tabuMetrics = metricsByApp['tabu-ekstra'];
     color: var(--project-muted);
     font-size: 0.9rem;
     line-height: 1.35;
-  }
-  .app-project--tabu-ekstra .app-project__metric:nth-child(5) {
-    grid-column: 1 / -1;
-    justify-self: center;
-    left: clamp(-4.375rem, calc(-5.075rem + 2.235vw), -2.6875rem);
-    width: max-content;
-    max-width: 100%;
-    text-align: center;
-  }
-  .app-project--tabu-ekstra .app-project__metric:nth-child(5) p {
-    margin-inline: auto;
-  }
-  .app-project--tabu-ekstra .app-project__panel--seasonal {
-    display: flex;
-    width: clamp(64rem, 84vw, 86rem);
-    flex-direction: column;
-    justify-content: center;
-    padding: clamp(5.25rem, 8vh, 6.5rem) clamp(2.5rem, 4vw, 4.5rem) clamp(2.5rem, 4vh, 3.5rem);
-    color: #fffdf8;
-    background:
-      radial-gradient(circle at 91% 14%, rgb(161 51 255 / 0.28), transparent 13rem),
-      radial-gradient(circle at 8% 88%, rgb(255 150 25 / 0.18), transparent 14rem),
-      #151412;
-  }
-  .app-project__seasonal-head {
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(15rem, 0.85fr);
-    align-items: end;
-    gap: clamp(2rem, 5vw, 6rem);
-    margin-bottom: clamp(1.25rem, 3vh, 2.25rem);
-  }
-  .app-project__seasonal-head h2 {
-    max-width: 12ch;
-    margin: 0;
-    font-family: 'Anton', Impact, sans-serif;
-    font-size: clamp(3rem, 4.5vw, 4.6rem);
-    font-weight: 400;
-    line-height: 0.94;
-    letter-spacing: -0.02em;
-    text-transform: uppercase;
     text-wrap: balance;
   }
-  .app-project__seasonal-head p {
-    max-width: 34ch;
-    margin: 0 0 0.35rem;
-    color: rgb(255 253 248 / 0.76);
-    font-size: clamp(0.92rem, 1.15vw, 1.15rem);
-    font-weight: 650;
-    line-height: 1.42;
-    text-wrap: pretty;
-  }
-  .app-project__seasonal-decks {
-    display: grid;
-    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
-    align-items: end;
-    gap: clamp(1rem, 2.5vw, 2.5rem);
-  }
-  .app-project__seasonal-deck { min-width: 0; margin: 0; }
-  .app-project__seasonal-deck img {
-    display: block;
-    width: 100%;
-    height: min(39vh, 24rem);
-    object-fit: contain;
-    object-position: left bottom;
-  }
-  .app-project__seasonal-deck figcaption {
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    margin-top: 0.7rem;
-    color: rgb(255 253 248 / 0.72);
-    font-size: 0.76rem;
-    line-height: 1.3;
-  }
-  .app-project__seasonal-deck figcaption strong { color: #fffdf8; font-weight: 750; }
-  .app-project__seasonal-deck figcaption span { color: var(--project-accent); font-variant-numeric: tabular-nums; }
-  .app-project__seasonal-deck--summer figcaption {
-    width: min(91.12%, 62.44vh, 38.42rem);
-  }
-  .app-project--tabu-ekstra .app-project__panel--shot {
-    --shot-x: 0;
-    --shot-y: 0;
-    --shot-rotate: 0deg;
-    --caption-x: 0;
-    --caption-y: 0;
-    --caption-rotate: 0deg;
-  }
-  .app-project--tabu-ekstra .app-project__panel--shot:not([data-active]) img {
-    transform: translate3d(var(--shot-x, 0), var(--shot-y, 0), 0) scale(1);
-  }
-  .app-project--tabu-ekstra .app-project__panel--shot-lead {
-    width: clamp(21rem, 31vw, 29rem);
-    --shot-x: -0.8rem;
-    --caption-x: -0.8rem;
-  }
-  .app-project--tabu-ekstra .app-project__panel--shot-2 {
-    width: clamp(18rem, 28vw, 26rem);
-    --shot-x: 0.8rem;
-    --caption-x: 0.8rem;
-  }
-  .app-project--tabu-ekstra .app-project__panel--shot-3 {
-    width: clamp(23rem, 35vw, 33rem);
-    --shot-x: -1rem;
-    --caption-x: -1rem;
-  }
-  .app-project--tabu-ekstra .app-project__panel--shot-4 {
-    width: clamp(19rem, 29vw, 27rem);
-    --shot-x: 0.9rem;
-    --caption-x: 0.9rem;
-  }
-  .app-project--tabu-ekstra .app-project__panel--shot-5 {
-    width: clamp(22rem, 33vw, 31rem);
-    --shot-x: -0.65rem;
-    --caption-x: -0.65rem;
-  }
-  .app-project--tabu-ekstra .app-project__panel--shot-6 {
-    width: clamp(20rem, 30vw, 28rem);
-    --shot-x: 0.75rem;
-    --caption-x: 0.75rem;
-  }
-  .app-project--tabu-ekstra .app-project__panel--story h2 {
-    transform: translate(-0.8rem, -0.35rem);
-  }
-  .app-project--tabu-ekstra .app-project__story-copy p:first-child {
-    transform: translateY(0.65rem);
-  }
-  .app-project--tabu-ekstra .app-project__story-copy p:last-child {
-    transform: translateY(-0.45rem);
-  }
+  /* The rating gets the whole last row, on the same left edge as the four above it. */
+  .app-project--tabu-ekstra .app-project__metric:nth-child(5) { grid-column: 1 / -1; }
+  /* The cream metrics panel sits between shots 3 and 4, so the backgrounds flip parity after it. */
+  .app-project--tabu-ekstra .app-project__panel--features ~ .app-project__panel--shot { background-color: var(--project-raised); }
+  .app-project--tabu-ekstra .app-project__panel--features ~ .app-project__panel--shot:nth-of-type(odd) { background-color: var(--project-surface); }
   .app-project--tabu-ekstra .app-project__metric {
     transition: none;
   }
   .app-project--tabu-ekstra .app-project__metric:hover { transform: none; }
-  .app-project--tabu-ekstra .app-project__panel--final .app-project__final-icon { transform: translateX(1.1rem); }
-  .app-project--tabu-ekstra .app-project__panel--final h2 { transform: translateX(-0.5rem); }
-  .app-project--tabu-ekstra .app-project__panel--final .app-project__final-actions { transform: translateX(1.25rem); }
-  .app-project--tabu-ekstra .app-project__hero-art img { width: min(52vw, 50rem); height: auto; transform: translate(-46%, -50%); }
+  .app-project--tabu-ekstra .app-project__hero-art {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+  }
+  .app-project--tabu-ekstra .app-project__hero-art img {
+    position: static;
+    width: 100%;
+    max-width: 44rem;
+    height: 100%;
+    max-height: min(68vh, 40rem);
+    object-fit: contain;
+    transform: rotate(2deg);
+    filter: none;
+  }
   .app-project--tabu-ekstra .app-project__art-field { display: none; }
   .app-project--tabu-ekstra .app-project__panel--story {
     color: var(--project-ink);
     background: var(--project-accent);
   }
-  .app-project--tabu-ekstra .app-project__panel--shot {
-    background-image:
-      radial-gradient(circle at 88% 14%, rgb(161 51 255 / 0.12), transparent 8rem),
-      radial-gradient(circle at 12% 88%, rgb(255 150 25 / 0.1), transparent 9rem);
-  }
   .app-project--tabu-ekstra .app-project__shot-number {
     min-width: 2.1rem;
-    padding: 0.2rem 0.45rem;
-    color: #fffdf8;
-    background: #a133ff;
-    line-height: 1.05;
+    padding: 0 0.45rem;
+    color: #ffffff;
+    background: #231630;
+    line-height: 1;
     text-align: center;
   }
   .app-project--tabu-ekstra .app-project__final-icon {
@@ -1027,170 +844,39 @@ const tabuMetrics = metricsByApp['tabu-ekstra'];
   }
   .app-project--tabu-ekstra .app-project__panel--final { background-image: none; }
   .app-project--tabu-ekstra .app-project__progress span {
-    background: linear-gradient(90deg, var(--project-accent) 0 58%, #a133ff 58% 100%);
+    background: linear-gradient(90deg, var(--project-accent) 0 58%, #35F2B4 58% 100%);
   }
-  .app-project--tabu-ekstra ::selection { color: #fffdf8; background: #a133ff; }
-
-  .app-project--imposter .app-project__back:hover,
-  .app-project--imposter .app-project__back:focus-visible { color: var(--project-accent); }
-  .app-project--imposter .app-project__hero-copy h1,
-  .app-project--imposter .app-project__panel--story h2,
-  .app-project--imposter .app-project__panel--final h2 {
-    font-family: 'Anton', Impact, sans-serif;
-    font-weight: 400;
-    letter-spacing: 0;
-  }
-  .app-project--imposter .app-project__count { padding: 0.28rem 0.5rem; color: var(--project-accent); background: var(--project-surface); }
-  .app-project--imposter .app-project__hero-art img {
-    width: min(47vw, 47rem);
-    transform: translate(-47%, -50%);
-    filter: drop-shadow(0 1rem 0.4rem rgb(0 0 0 / 0.28));
-  }
-  .app-project--imposter .app-project__art-field {
-    inset: 9% 5% 7% 3%;
-    border-radius: 46% 54% 50% 48% / 54% 46% 52% 48%;
-    background: radial-gradient(
-      ellipse at 48% 44%,
-      rgb(108 36 37 / 0.82) 0%,
-      rgb(74 20 23 / 0.72) 42%,
-      rgb(43 8 11 / 0.5) 72%,
-      rgb(22 3 5 / 0) 100%
-    );
-    filter: blur(0.7rem);
-    transform: scale(1.04, 0.92) rotate(-2deg);
-  }
-  .app-project--imposter .app-project__panel--story {
-    width: clamp(40rem, 59vw, 61rem);
-    color: #25090b;
-    background: #ead8b4;
-  }
-  .app-project--imposter .app-project__panel--story h2 {
-    max-width: 12ch;
-    transform: translate(0.55rem, -0.4rem);
-  }
-  .app-project--imposter .app-project__story-copy p:first-child { transform: translateY(0.45rem); }
-  .app-project--imposter .app-project__story-copy p:last-child { transform: translateY(-0.35rem); }
-  .app-project--imposter .app-project__panel--features { background: var(--project-surface); }
-  .app-project--imposter .app-project__panel--shot-lead { width: clamp(23rem, 32vw, 31rem); --shot-x: -0.7rem; --caption-x: -0.7rem; }
-  .app-project--imposter .app-project__panel--shot-2 { width: clamp(20rem, 28vw, 28rem); --shot-x: 0.9rem; --caption-x: 0.9rem; }
-  .app-project--imposter .app-project__panel--shot-3 { width: clamp(24rem, 34vw, 32rem); --shot-x: -0.75rem; --caption-x: -0.75rem; }
-  .app-project--imposter .app-project__panel--shot-4 { width: clamp(19rem, 27vw, 27rem); --shot-x: 1rem; --caption-x: 1rem; }
-  .app-project--imposter .app-project__panel--shot-5 { width: clamp(22rem, 31vw, 30rem); --shot-x: -0.6rem; --caption-x: -0.6rem; }
-  .app-project--imposter .app-project__panel--shot-2,
-  .app-project--imposter .app-project__panel--shot-4 { background: #f1e5cf; }
-  .app-project--imposter .app-project__panel--shot-2 figcaption,
-  .app-project--imposter .app-project__panel--shot-4 figcaption { color: #4e392d; }
-  .app-project--imposter .app-project__shot-number {
-    display: grid;
-    min-width: 2.2rem;
-    min-height: 2rem;
-    padding: 0.25rem 0.45rem;
-    place-items: center;
-    border: 1px solid currentColor;
-    color: var(--project-surface);
-    background: var(--project-accent);
-  }
-  .app-project--imposter .app-project__panel--shot figcaption::before {
-    content: '';
-    display: block;
-    width: 2.25rem;
-    height: 1px;
-    margin: 0 auto 0.55rem;
-    background: currentColor;
-    opacity: 0.4;
-  }
-  .app-project--imposter .app-project__final-icon {
-    border-radius: 1.25rem;
-    outline: 1px solid rgb(255 241 216 / 0.52);
-    outline-offset: 0.45rem;
-    box-shadow: 0 0 0 0.16rem rgb(37 9 11 / 0.25);
-  }
-  .app-project--imposter .app-project__progress span {
-    background: linear-gradient(90deg, var(--project-accent) 0 62%, var(--project-signal) 62% 100%);
-  }
-  .app-project--imposter .app-project__panel--final .app-project__final-icon { transform: translateX(-0.7rem); }
-  .app-project--imposter .app-project__panel--final h2 { transform: translateX(0.5rem); }
-  .app-project--imposter .app-project__panel--final .app-project__final-actions { transform: translateX(1rem); }
+  .app-project--tabu-ekstra ::selection { color: #ffffff; background: #F23470; }
 
   @media (max-width: 800px) {
-    .app-project__header { min-height: 3.8rem; grid-template-columns: 1fr 1fr; }
+    .app-project { --gutter: 24px; --tag-top: 68px; --shot-h: min(65vh, 39rem); }
+    .app-project__header { min-height: 3.8rem; }
     .app-project__running-title { display: none; }
-    .app-project__panel--hero {
-      grid-template-columns: 1fr;
-      grid-template-rows: minmax(0, 1fr) minmax(14rem, 0.95fr);
-      padding: 5rem 1.25rem 3rem;
-    }
-    .app-project--tabu-ekstra .app-project__panel--hero {
-      background-size: 22.5rem auto;
-    }
-    .app-project__hero-copy { align-self: end; }
     .app-project__hero-copy h1 { font-size: clamp(3.6rem, 18vw, 5.4rem); }
     .app-project__wordmark { width: min(22rem, 86vw); max-height: 9rem; }
     .app-project--holy-shift .app-project__wordmark { width: min(17.6rem, 68.8vw); max-height: 7.2rem; }
-    .app-project__tagline { margin: 1rem 0; font-size: 1rem; }
-    .app-project__hero-art img { width: min(78vw, 28rem); height: min(42vh, 25rem); transform: translate(-50%, -50%); }
-    .app-project__art-field { inset: 8% 8% 7%; }
+    .app-project__tagline { font-size: 1rem; }
     .app-project__scroll-note { display: none; }
-    .app-project__panel--shot { width: 82vw; padding: 4.75rem 1.5rem 2.5rem; }
-    .app-project__panel--shot img,
-    .app-project__gameplay-video { height: min(65vh, 39rem); }
-    .app-project__shot-number { top: 4.3rem; }
-    .app-project--holy-shift .app-project__panel--shot::after { top: 4.35rem; }
+    .app-project__panel--shot { width: 82vw; padding: 4.75rem var(--gutter) 2.5rem; }
     .app-project__panel--story,
     .app-project__panel--features,
-    .app-project__panel--final { width: 90vw; padding: 5.3rem 1.5rem 4rem; }
+    .app-project__panel--final { width: 90vw; padding: 5.3rem var(--gutter) 4rem; }
     .app-project__panel--story h2,
     .app-project__features-head h2 { font-size: clamp(2.7rem, 12vw, 4rem); }
     .app-project__story-copy { grid-template-columns: 1fr; gap: 1rem; margin-top: 2rem; font-size: 0.9rem; }
     .app-project__story-copy p:nth-child(2) { display: none; }
     .app-project__meta-line { margin-top: 1.25rem; }
     .app-project__panel--features { display: flex; flex-direction: column; gap: 2rem; }
+    /* Auto margins centre the block but, unlike justify-content, never push a tall one under the header. */
+    .app-project__panel--features > :first-child { margin-top: auto; }
+    .app-project__panel--features > :last-child { margin-bottom: auto; }
     .app-project__feature-list { width: 100%; }
     .app-project__feature-list li { padding: 0.85rem 0; }
     .app-project__feature-list p { font-size: 0.88rem; }
     .app-project__panel--final { width: 92vw; }
     .app-project__panel--final h2 { font-size: clamp(3.7rem, 18vw, 5.5rem); }
-    .app-project--tabu-ekstra .app-project__panel--seasonal {
-      width: 92vw;
-      padding: 4.9rem 1.25rem 2.5rem;
-    }
-    .app-project__seasonal-head {
-      grid-template-columns: 1fr;
-      gap: 0.7rem;
-      margin-bottom: 1.25rem;
-    }
-    .app-project__seasonal-head h2 { max-width: 11ch; font-size: clamp(2.6rem, 10vw, 3.25rem); }
-    .app-project__seasonal-head p { max-width: 38ch; font-size: 0.82rem; }
-    .app-project__seasonal-decks { grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: 0.75rem; }
-    .app-project__seasonal-deck img { height: min(24vh, 13rem); }
-    .app-project__seasonal-deck figcaption { gap: 0.35rem; margin-top: 0.45rem; font-size: 0.64rem; }
-    .app-project__seasonal-deck--summer figcaption { width: min(91.12%, 38.42vh, 20.81rem); }
-    .app-project--holy-shift .app-project__hero-art-primary,
-    .app-project--holy-shift .app-project__hero-art-secondary {
-      width: min(64vw, 18rem);
-      height: min(48vh, 30rem);
-    }
-    .app-project--holy-shift .app-project__hero-art-primary { transform: translate(-62%, -48%) rotate(-3deg); }
-    .app-project--holy-shift .app-project__hero-art-secondary { transform: translate(-38%, -52%) rotate(3deg); }
-    .app-project--tabu-ekstra .app-project__hero-art img { width: 88vw; }
-    .app-project--imposter .app-project__hero-art img { width: min(82vw, 29rem); transform: translate(-50%, -50%); }
-    .app-project--holy-shift .app-project__panel--story,
-    .app-project--imposter .app-project__panel--story { width: 90vw; }
-    .app-project--holy-shift .app-project__panel--shot,
-    .app-project--imposter .app-project__panel--shot { width: 82vw; }
-    .app-project--holy-shift .app-project__panel--shot-lead { --shot-x: -0.35rem; --caption-x: -0.35rem; }
-    .app-project--holy-shift .app-project__panel--shot-2 { --shot-x: 0.4rem; --caption-x: 0.4rem; }
-    .app-project--holy-shift .app-project__panel--shot-3 { --shot-x: -0.45rem; --caption-x: -0.45rem; }
-    .app-project--holy-shift .app-project__panel--shot-4 { --shot-x: 0.35rem; --caption-x: 0.35rem; }
-    .app-project--imposter .app-project__panel--shot-lead { --shot-x: -0.35rem; --caption-x: -0.35rem; }
-    .app-project--imposter .app-project__panel--shot-2 { --shot-x: 0.4rem; --caption-x: 0.4rem; }
-    .app-project--imposter .app-project__panel--shot-3 { --shot-x: -0.4rem; --caption-x: -0.4rem; }
-    .app-project--imposter .app-project__panel--shot-4 { --shot-x: 0.45rem; --caption-x: 0.45rem; }
-    .app-project--imposter .app-project__panel--shot-5 { --shot-x: -0.3rem; --caption-x: -0.3rem; }
-    .app-project--holy-shift .app-project__panel--story h2 { transform: translate(-0.25rem, 0); }
-    .app-project--imposter .app-project__panel--story h2 { transform: translate(0.2rem, 0); }
-    .app-project--holy-shift .app-project__story-copy p:first-child,
-    .app-project--imposter .app-project__story-copy p:first-child { transform: translateY(0.2rem); }
+    /* Copy keeps clear of the story frame line at 12px. */
+    .app-project--holy-shift .app-project__panel--story { width: 90vw; padding-inline: 40px; }
     .app-project--tabu-ekstra .app-project__panel--features {
       display: flex;
       width: 82vw;
@@ -1203,15 +889,74 @@ const tabuMetrics = metricsByApp['tabu-ekstra'];
     }
     .app-project--tabu-ekstra .app-project__metric strong { font-size: clamp(2.8rem, 12vw, 3.8rem); }
     .app-project--tabu-ekstra .app-project__metric p { font-size: 0.78rem; }
-    .app-project--tabu-ekstra .app-project__panel--shot { width: 82vw; }
-    .app-project--tabu-ekstra .app-project__panel--shot-lead { --shot-x: -0.4rem; --caption-x: -0.4rem; }
-    .app-project--tabu-ekstra .app-project__panel--shot-2 { --shot-x: 0.4rem; --caption-x: 0.4rem; }
-    .app-project--tabu-ekstra .app-project__panel--shot-3 { --shot-x: -0.45rem; --caption-x: -0.45rem; }
-    .app-project--tabu-ekstra .app-project__panel--shot-4 { --shot-x: 0.4rem; --caption-x: 0.4rem; }
-    .app-project--tabu-ekstra .app-project__panel--shot-5 { --shot-x: -0.35rem; --caption-x: -0.35rem; }
-    .app-project--tabu-ekstra .app-project__panel--shot-6 { --shot-x: 0.4rem; --caption-x: 0.4rem; }
-    .app-project--tabu-ekstra .app-project__panel--story h2 { transform: translate(-0.25rem, 0); }
-    .app-project--tabu-ekstra .app-project__story-copy p:first-child { transform: translateY(0.25rem); }
+  }
+
+  /* Phones and portrait tablets: copy and art stack and centre as one group, both on the left gutter. */
+  @media (max-width: 800px), (max-aspect-ratio: 4/5) {
+    .app-project__panel--hero {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: center;
+      gap: 32px;
+      padding: 88px var(--gutter) 40px;
+    }
+    .app-project__hero-copy { flex: none; }
+    .app-project__tagline { margin: 16px 0 0; }
+    /* An aspect-ratio box that may shrink, with the fan filling it absolutely: no percentage height to resolve. */
+    .app-project--tabu-ekstra .app-project__hero-art { flex: 0 1 auto; max-width: 36rem; aspect-ratio: 1098 / 1021; }
+    .app-project--tabu-ekstra .app-project__hero-art img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      max-height: none;
+      object-position: left center;
+    }
+    /* Tabum: the card fan sits beside the wordmark, the tagline runs full width underneath. */
+    .app-project--tabu-ekstra .app-project__panel--hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      grid-template-areas: "mark art" "tag tag";
+      align-items: center;
+      align-content: center;
+      gap: 24px 16px;
+    }
+    .app-project--tabu-ekstra .app-project__hero-copy { display: contents; }
+    .app-project--tabu-ekstra .app-project__wordmark { grid-area: mark; width: 100%; max-width: 22rem; max-height: none; height: auto; }
+    .app-project--tabu-ekstra .app-project__tagline { grid-area: tag; margin: 0; }
+    .app-project--tabu-ekstra .app-project__hero-art { grid-area: art; width: 100%; max-width: 16rem; justify-self: end; }
+    @media (min-width: 600px) {
+      .app-project--tabu-ekstra .app-project__wordmark { max-width: 28rem; }
+      .app-project--tabu-ekstra .app-project__hero-art { max-width: 22rem; }
+      .app-project--tabu-ekstra .app-project__tagline { max-width: 34rem; font-size: 1.25rem; }
+    }
+    .app-project--holy-shift .app-project__hero-art { flex: 1 1 0; min-height: 0; max-height: 44rem; }
+    .app-project--holy-shift .app-project__hero-art-primary,
+    .app-project--holy-shift .app-project__hero-art-secondary { inset: 50% auto auto 0; width: auto; height: 100%; }
+    .app-project--holy-shift .app-project__hero-art-primary { transform: translate(-10%, -48%) rotate(-3deg); }
+    .app-project--holy-shift .app-project__hero-art-secondary { transform: translate(14%, -52%) rotate(3deg); }
+    /* Holy Shift: the two character stacks sit beside the logo, the tagline runs full width underneath. */
+    .app-project--holy-shift .app-project__panel--hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      grid-template-areas: "mark art" "tag tag";
+      align-items: center;
+      align-content: center;
+      gap: 24px 16px;
+    }
+    .app-project--holy-shift .app-project__hero-copy { display: contents; }
+    .app-project--holy-shift .app-project__wordmark { grid-area: mark; width: 100%; max-width: 22rem; max-height: none; height: auto; }
+    .app-project--holy-shift .app-project__tagline { grid-area: tag; margin: 0; }
+    .app-project--holy-shift .app-project__hero-art { grid-area: art; flex: none; width: 100%; max-width: 13rem; max-height: none; aspect-ratio: 5 / 7; justify-self: end; }
+    .app-project--holy-shift .app-project__hero-art-primary { transform: translate(0, -48%) rotate(-3deg); }
+    .app-project--holy-shift .app-project__hero-art-secondary { transform: translate(42%, -52%) rotate(3deg); }
+    @media (min-width: 600px) {
+      .app-project--holy-shift .app-project__wordmark { max-width: 28rem; }
+      .app-project--holy-shift .app-project__hero-art { max-width: 17rem; }
+      .app-project--holy-shift .app-project__tagline { max-width: 34rem; font-size: 1.25rem; }
+    }
   }
 
   @media (hover: none), (pointer: coarse) {
@@ -1221,8 +966,7 @@ const tabuMetrics = metricsByApp['tabu-ekstra'];
   @media (max-height: 680px) and (min-width: 801px) {
     .app-project__panel--hero { padding-top: 5rem; padding-bottom: 2.5rem; }
     .app-project__hero-art img { height: 72vh; }
-    .app-project__panel--shot img,
-    .app-project__gameplay-video { height: 66vh; }
+    .app-project { --shot-h: 66vh; }
     .app-project__panel--story,
     .app-project__panel--features,
     .app-project__panel--final { padding-top: 5.5rem; padding-bottom: 3.5rem; }
@@ -1230,12 +974,7 @@ const tabuMetrics = metricsByApp['tabu-ekstra'];
 
   @media (prefers-reduced-motion: reduce) {
     .app-project__rail { scroll-behavior: auto; }
-    .app-project__panel--shot img,
-    .app-project__gameplay-video,
-    .app-project__panel--shot figcaption,
     .app-project__store-link,
     .app-project__final-actions a { transition: none; }
-    .app-project__panel--shot:not([data-active]) img,
-    .app-project__panel--shot:not([data-active]) .app-project__gameplay-video { transform: none; }
   }
 </style>

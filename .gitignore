@@ -5,3 +5,9 @@ dist/
 .env.production
 .DS_Store
 npm-debug.log*
+.tmp/
+
+# Design drafts and review screenshots (local only)
+design-demos/
+portfolio-pdf/polish/
+portfolio-pdf/ediz-yilmaz-portfolio.pdf

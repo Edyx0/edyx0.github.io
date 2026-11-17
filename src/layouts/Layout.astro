@@ -188,9 +188,11 @@ const logoDotLitByIndex = new Map(
 
     <dialog class="site-menu" id="site-menu" aria-labelledby="site-menu-title" tabindex="-1">
       <div class="site-menu__shell">
-        <a class="site-menu__brand" href="/">ediz yilmaz</a>
+        <div class="site-menu__bar">
+          <a class="site-menu__brand" href="/">ediz yilmaz</a>
+          <button class="site-menu__close" type="button">Close</button>
+        </div>
         <h2 id="site-menu-title" class="sr-only">Site menu</h2>
-        <button class="site-menu__close" type="button">Close</button>
 
         <nav class="site-menu__nav" aria-label="Site">
           <section class="site-menu__group site-menu__group--apps">
@@ -899,6 +901,15 @@ const logoDotLitByIndex = new Map(
           }
           openMenu();
         });
+        // Links marked data-open-menu (the project pages' "Index — Back") open the menu instead of
+        // leaving the page; modifier-clicks and no-JS visitors still follow the link to the index.
+        document.addEventListener('click', (event) => {
+          const trigger = event.target?.closest?.('[data-open-menu]');
+          if (!trigger || !menuToggle) return;
+          if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          menuToggle.click();
+        });
         menuToggle?.addEventListener('pointerenter', loadSceneTransitionImages, { once: true });
         menuToggle?.addEventListener('focus', loadSceneTransitionImages, { once: true });
 
@@ -945,6 +956,19 @@ const logoDotLitByIndex = new Map(
           document.body.classList.remove('menu-open');
           window.dispatchEvent(new CustomEvent('site-menu:closed'));
         });
+
+        // Privacy pages: the fixed back link and Menu use the title block's ink until it scrolls past them.
+        const legalHero = document.querySelector('body.legal main > h1');
+        if (legalHero && menuToggle) {
+          const syncLegalHeader = () => {
+            document.body.classList.toggle(
+              'legal-past-hero',
+              legalHero.getBoundingClientRect().bottom < menuToggle.getBoundingClientRect().bottom,
+            );
+          };
+          syncLegalHeader();
+          window.addEventListener('scroll', syncLegalHeader, { passive: true });
+        }
 
         const sceneArrival = sessionStorage.getItem('scene-arrival');
         if (sceneTransition && sceneArrival) {
