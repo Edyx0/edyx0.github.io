@@ -2,7 +2,7 @@
 """Print portfolio-pdf/portfolio.html to portfolio-pdf/ediz-yilmaz-portfolio.pdf (kept off the site), one 1920x1080 page per section.
 
 Run from anywhere: python3 scripts/build_portfolio_pdf.py
-Needs: pip install playwright && playwright install chromium (fonts load from Google Fonts, so it needs the network).
+Needs: pip install playwright && playwright install chromium (Instrument Sans loads from Google Fonts, so it needs the network).
 """
 import re
 import sys
@@ -16,8 +16,8 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "portfolio-pdf" / "portfolio.html"
 OUT = ROOT / "portfolio-pdf" / "ediz-yilmaz-portfolio.pdf"
-FONTS = ["Anton", "Schibsted Grotesk", "Inter Tight"]
-PAGES = 6
+FONTS = ["Instrument Sans"]
+PAGES = 7
 
 
 def shrink_images(page, tmp: Path) -> None:
@@ -51,7 +51,7 @@ def main() -> None:
         page.goto(SRC.as_uri(), wait_until="networkidle")
         page.evaluate("document.fonts.ready.then(() => Promise.all([...document.images].map(i => i.decode().catch(() => null))))")
 
-        # A family that failed to load falls back silently (Anton becomes Impact), so fail loudly instead.
+        # A family that failed to load falls back silently to a system sans, so fail loudly instead.
         loaded = set(page.evaluate("[...document.fonts].filter(f => f.status === 'loaded').map(f => f.family.replace(/[\"']/g, ''))"))
         missing_fonts = [f for f in FONTS if f not in loaded]
         broken_images = page.evaluate("[...document.images].filter(i => !i.complete || !i.naturalWidth).map(i => i.getAttribute('src'))")

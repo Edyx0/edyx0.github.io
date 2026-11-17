@@ -1,266 +1,331 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=1920" />
-<title>Ediz Yılmaz portfolio</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;600&family=Schibsted+Grotesk:wght@400;600;800&display=block" />
+<meta charset="utf-8">
+<title>Ediz Yılmaz, portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  @page { size: 1920px 1080px; margin: 0; }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  body { background: #8f8b88; font-family: 'Schibsted Grotesk', system-ui, sans-serif; }
-  .page {
-    width: 1920px; height: 1080px; position: relative; overflow: hidden;
-    break-after: page; page-break-after: always;
-  }
-  .page:last-child { break-after: auto; page-break-after: auto; }
-  .page a { color: inherit; text-decoration: none; }
+/* Plate and sheet. A plate is a full-bleed area in one app's own world, six modules wide, bleeding off
+   three page edges; a sheet is the calm white area that carries the facts. Every page uses one grid:
+   12 columns of 120 with 24 gutters and 12 rows of 50 with 24 gutters, inside a 108 margin.
+   Column starts: 108 252 396 540 684 828 972 1116 1260 1404 1548 1692. Row tops: 108 + 74n.
+   Text boxes are trimmed to cap height and baseline, so a text block's top edge is its cap line. */
+@page { size: 1920px 1080px; margin: 0 }
 
-  /* ---------- 1 cover (direction 1, approved draft) ---------- */
-  .page--cover { background: #f1b5c2; color: #392e2b; }
-  .page--cover img { position: absolute; display: block; }
-  .page--cover .wm { position: absolute; inset: 0; font-family: 'Anton', Impact, sans-serif; font-weight: 400; color: #392e2b; line-height: 1; }
-  .page--cover .wm span { position: absolute; display: block; white-space: nowrap; transform-origin: 0 100%; }
-  .page--cover .wm .w1 { font-size: 620px; left: 34px; top: 46px; transform: rotate(-2deg); }
-  .page--cover .wm .w2 { font-size: 420px; left: 790px; top: 590px; transform: rotate(3.5deg); }
-  .page--cover .s-food   { width: 600px; top: -70px; right: -110px; transform: rotate(7deg); }
-  .page--cover .s-burger { width: 250px; top: 250px; left: 880px; transform: rotate(-11deg); }
-  .page--cover .s-holy   { width: 210px; top: -240px; left: 1080px; transform: rotate(10deg); }
-  .page--cover .s-ital   { width: 520px; bottom: -120px; left: 560px; transform: rotate(-6deg); }
-  .page--cover .s-imp    { width: 300px; bottom: -130px; right: 250px; transform: rotate(9deg); }
-  .page--cover .label {
-    position: absolute; left: 70px; top: 650px; width: 640px; padding: 34px 40px 38px;
-    background: #392e2b; color: #f1b5c2; transform: rotate(-2deg);
-  }
-  .page--cover .tag { font-weight: 800; font-size: 58px; line-height: 1.02; letter-spacing: -0.01em; }
-  .page--cover .lede { margin-top: 18px; font-size: 26px; line-height: 1.35; }
-  .page--cover .addr {
-    position: absolute; left: 1450px; top: 420px; font-style: normal;
-    font-size: 26px; line-height: 1.35; transform: rotate(-3deg);
-  }
-  .page--cover .addr b { font-weight: 800; }
+:root {
+  --pw: 1920px; --ph: 1080px;
+  --m: 108px; --col: 120px; --gut: 24px; --row: 50px;
+  --mod: 144px;                 /* one column plus its gutter */
+  --live-w: 1704px; --live-h: 864px;
+  --plate-w: 864px;             /* six modules */
 
-  /* ---------- 2 Tabum Ekstra (direction 2, Tabum brand) ---------- */
-  .page--tabum { background: #F9F2E4; color: #231630; font-family: 'Inter Tight', 'Schibsted Grotesk', sans-serif; }
-  .page--tabum .field { position: absolute; left: 0; top: 0; width: 960px; height: 1080px; background: #F23470; overflow: hidden; }
-  .page--tabum .fan { position: absolute; width: 400px; left: 490px; top: 72px; transform: rotate(-8deg); }
-  .page--tabum .big { position: absolute; left: 64px; bottom: 60px; }
-  .page--tabum .big b { display: block; color: #F9F2E4; font-size: 248px; font-weight: 600; letter-spacing: -0.06em; line-height: .78; margin-left: -.04em; }
-  .page--tabum .big span { display: inline-block; margin-bottom: 30px; padding: 8px 16px 10px; background: #35F2B4; color: #231630; font-size: 34px; font-weight: 600; letter-spacing: -0.01em; }
-  .page--tabum .side { position: absolute; left: 960px; top: 0; width: 960px; height: 1080px; padding: 64px 72px 0; display: flex; flex-direction: column; }
-  .page--tabum .head { display: flex; justify-content: space-between; align-items: flex-end; }
-  .page--tabum .mark { display: block; width: 300px; }
-  .page--tabum h2 { font-size: 36px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; text-align: right; }
-  .page--tabum h2 span { display: block; margin-top: 6px; font-size: 24px; font-weight: 400; letter-spacing: 0; }
-  .page--tabum .list { margin-top: 44px; border-top: 3px solid #231630; }
-  .page--tabum .list div { display: grid; grid-template-columns: 200px 1fr; align-items: baseline; padding: 12px 0 14px; border-bottom: 1px solid #231630; }
-  .page--tabum dt { font-size: 44px; font-weight: 600; letter-spacing: -0.035em; line-height: 1.05; white-space: nowrap; }
-  .page--tabum dt svg { width: .72em; height: .72em; fill: currentColor; margin-left: .04em; }
-  .page--tabum dd { font-size: 26px; line-height: 1.3; }
-  .page--tabum .list .fact dt { font-size: 26px; letter-spacing: -0.01em; line-height: 1.3; }
-  /* bleed via transform, not a negative offset: Chrome's print splits untransformed boxes at the page edge and drops the overflow, transformed ones stay whole */
-  .page--tabum .shots { position: absolute; left: 72px; bottom: 0; transform: translateY(40px); display: flex; gap: 19px; }
-  .page--tabum .shots img { display: block; width: 120px; }
+  --t-display: 144px; --t-title: 56px; --l-title: 64px;
+  --t-sub: 32px; --l-sub: 40px; --t-body: 24px; --l-body: 32px; --t-label: 18px; --l-label: 24px;
 
-  /* ---------- 3 Holy Shift (direction 1, Holy Shift neon) ---------- */
-  .page--holy { background: #09040f; color: #f6eaf2; }
-  .page--holy img { position: absolute; display: block; }
-  .page--holy .chars-a { width: 300px; right: -40px; top: -190px; transform: rotate(9deg); }
-  .page--holy .chars-b { width: 270px; left: 830px; bottom: -240px; transform: rotate(-8deg); }
-  .page--holy .shot { width: 300px; border: 8px solid #ff18ae; }
-  .page--holy .shot-1 { left: 860px; top: 70px; transform: rotate(-6deg); }
-  .page--holy .shot-3 { left: 1150px; top: 300px; transform: rotate(5deg); border-color: #ff5a1f; }
-  .page--holy h2 { position: absolute; left: 80px; top: 70px; transform: rotate(-5deg); transform-origin: 0 0; }
-  .page--holy h2 img { position: static; width: 560px; }
-  .page--holy h2 span { display: block; margin-top: 18px; font-family: 'Anton', Impact, sans-serif; font-weight: 400; font-size: 92px; line-height: 1; color: #ff5a1f; white-space: nowrap; }
-  .page--holy .label { position: absolute; left: 80px; top: 640px; width: 700px; padding: 34px 40px 38px; background: #ff18ae; color: #09040f; transform: rotate(2deg); }
-  .page--holy .label .tag { font-weight: 800; font-size: 48px; line-height: 1.05; letter-spacing: -0.01em; }
-  .page--holy .label .lede { margin-top: 16px; font-size: 26px; line-height: 1.35; }
-  .page--holy .fig { position: absolute; line-height: .9; white-space: nowrap; }
-  .page--holy .fig .n { display: block; font-family: 'Anton', Impact, sans-serif; }
-  .page--holy .fig .c { display: block; margin-top: 10px; font-size: 28px; line-height: 1.25; }
-  .page--holy .f-skins { left: 1480px; top: 400px; transform: rotate(-4deg); }
-  .page--holy .f-skins .n { font-size: 300px; color: #ff18ae; }
-  .page--holy .f-rate { left: 1490px; top: 770px; transform: rotate(3deg); }
-  .page--holy .f-rate .n { font-size: 180px; color: #ff5a1f; }
-  .page--holy .f-rate svg { width: 120px; height: 120px; fill: currentColor; vertical-align: 8px; }
+  --paper: #ffffff; --ink: #141414; --ink-2: #5e5e5e; --rule: #dcdcdc;
 
-  /* ---------- 4 More work (direction 1, forest and peach) ---------- */
-  .page--more { background: #152d22; color: #f9f7f7; }
-  .page--more img { position: absolute; display: block; }
-  .page--more .imp-art { width: 440px; left: 30px; top: 30px; transform: rotate(-6deg); }
-  .page--more .imp-shot { width: 210px; left: 400px; top: 170px; transform: rotate(8deg); border: 8px solid #f9f7f7; }
-  .page--more .lok { width: 230px; border: 8px solid #f9f7f7; }
-  .page--more .lok-1 { left: 680px; top: 500px; transform: rotate(-9deg); }
-  .page--more .lok-2 { left: 860px; top: 470px; transform: rotate(-1deg); }
-  .page--more .lok-3 { left: 1040px; top: 520px; transform: rotate(8deg); }
-  .page--more .aya-cover { width: 560px; left: 1300px; top: 70px; transform: rotate(4deg); border: 10px solid #f3af87; }
-  .page--more .aya-menu { width: 400px; left: 1480px; top: 320px; transform: rotate(-5deg); border: 10px solid #f9f7f7; }
-  .page--more .proj { position: absolute; transform-origin: 0 0; }
-  .page--more h3 { font-family: 'Anton', Impact, sans-serif; font-weight: 400; font-size: 150px; line-height: .95; color: #f3af87; white-space: nowrap; }
-  .page--more .sub { margin-top: 8px; font-size: 34px; font-weight: 800; line-height: 1.1; }
-  .page--more .proj p:not(.sub) { margin-top: 14px; font-size: 26px; line-height: 1.35; }
-  .page--more .p-imp { left: 70px; top: 590px; width: 540px; transform: rotate(-2deg); }
-  .page--more .p-lok { left: 700px; top: 70px; width: 500px; transform: rotate(2deg); }
-  .page--more .p-aya { left: 1300px; top: 600px; width: 560px; transform: rotate(-2deg); }
-  .page--more .p-aya h3 { font-size: 104px; }
+  --hs-night: #09040f;
+  --tb-cream: #F9F2E4; --tb-ink: #231630; --tb-pink: #F23470; --tb-mint: #35F2B4;
+}
 
-  /* ---------- 5 Soon (direction 1, lime and ink) ---------- */
-  .page--soon { background: #dbf863; color: #191817; }
-  .page--soon img { position: absolute; display: block; }
-  .page--soon .spt-img { width: 340px; left: 120px; top: 360px; transform: rotate(-7deg); border-radius: 34px; }
-  /* the Dost PNG carries a soft baked-in shadow; a cream stamp cropped into the character keeps it from reading as a glow on lime.
-     One img, not a clipping div: print fragments a clipped div that crosses the page top and misplaces its child.
-     shortcut: inset is in source pixels of the 512px PNG; redo it if the PNG or the build's 2x resize ever changes its size. */
-  .page--soon .dost { width: 400px; height: 400px; left: 1430px; top: -30px; object-view-box: inset(73px); background: #f9f7f7; transform: rotate(7deg); }
-  .page--soon .proj { position: absolute; transform-origin: 0 0; }
-  .page--soon h3 { font-family: 'Anton', Impact, sans-serif; font-weight: 400; line-height: .95; white-space: nowrap; }
-  .page--soon .proj p { margin-top: 18px; font-size: 32px; line-height: 1.3; }
-  .page--soon .p-spt { left: 70px; top: 50px; width: 640px; transform: rotate(-3deg); }
-  .page--soon .p-spt h3 { font-size: 210px; }
-  .page--soon .p-spt p { margin: 40px 0 0 420px; width: 400px; }
-  .page--soon .p-dost { left: 1010px; top: 470px; width: 660px; transform: rotate(2deg); }
-  .page--soon .p-dost h3 { font-size: 300px; }
-  .page--soon .mark { position: absolute; width: 210px; height: 210px; border: 7px solid #191817; border-radius: 50%; background: #dbf863; display: grid; place-items: center; font-family: 'Anton', Impact, sans-serif; font-size: 72px; line-height: 1; }
-  .page--soon .m-spt { left: 390px; top: 700px; transform: rotate(-14deg); }
-  .page--soon .m-dost { left: 1620px; top: 520px; transform: rotate(10deg); }
+* { box-sizing: border-box; margin: 0; padding: 0 }
+html, body { background: var(--paper) }
+body {
+  font-family: "Instrument Sans", system-ui, sans-serif; color: var(--ink);
+  -webkit-font-smoothing: antialiased; font-kerning: normal;
+  print-color-adjust: exact; -webkit-print-color-adjust: exact;
+}
+img { display: block }
+h1, h2, h3, p, li { text-box: trim-both cap alphabetic; font-weight: 400 }
 
-  /* ---------- 6 Contact (direction 1, blush and brown) ---------- */
-  .page--contact { background: #f1b5c2; color: #392e2b; }
-  .page--contact img { position: absolute; display: block; }
-  .page--contact .s-summer { width: 500px; right: -70px; top: -40px; transform: rotate(8deg); }
-  .page--contact .s-kebap { width: 250px; right: 70px; top: 390px; transform: rotate(-9deg); }
-  .page--contact .s-tabu { width: 440px; left: 1380px; bottom: -190px; transform: rotate(6deg); }
-  .page--contact .s-holy { width: 220px; left: 180px; bottom: -330px; transform: rotate(-8deg); }
-  .page--contact .big { position: absolute; font-family: 'Anton', Impact, sans-serif; font-weight: 400; line-height: 1; white-space: nowrap; transform-origin: 0 100%; }
-  .page--contact .site { left: 60px; top: 40px; font-size: 340px; transform: rotate(-3deg); }
-  .page--contact .mail { left: 110px; top: 470px; font-size: 150px; transform: rotate(2deg); }
-  .page--contact .label { position: absolute; left: 90px; top: 720px; width: 700px; padding: 34px 44px 40px; background: #392e2b; color: #f1b5c2; transform: rotate(-2deg); font-style: normal; }
-  .page--contact .label a { display: block; font-size: 40px; line-height: 1.4; }
-  .page--contact .addr { position: absolute; left: 900px; top: 740px; font-size: 32px; line-height: 1.35; transform: rotate(3deg); }
-  .page--contact .addr b { font-weight: 800; }
+.page {
+  position: relative; overflow: hidden; width: var(--pw); height: var(--ph); background: var(--paper);
+  break-after: page; page-break-after: always;
+}
+.grid {
+  position: absolute; left: var(--m); top: var(--m); width: var(--live-w); height: var(--live-h);
+  display: grid; grid-template-columns: repeat(12, var(--col)); grid-template-rows: repeat(12, var(--row));
+  gap: var(--gut);
+}
+.grid > * { align-self: start }
+
+/* Plates: the live box inside a plate keeps the same 108 margin from every plate edge */
+.plate { position: absolute; top: 0; width: var(--plate-w); height: var(--ph); overflow: hidden }
+.plate--left { left: 0 }
+.plate--right { left: calc(var(--pw) - var(--plate-w)) }
+.plate__live { position: absolute; inset: var(--m); display: flex; flex-direction: column; align-items: center }
+
+/* Type roles */
+.display { font-size: var(--t-display); line-height: 1; font-weight: 500; letter-spacing: -0.035em; margin-left: -0.06em }
+.title   { font-size: var(--t-title); line-height: var(--l-title); font-weight: 500; letter-spacing: -0.02em; margin-left: -0.02em }
+.sub     { font-size: var(--t-sub); line-height: var(--l-sub); font-weight: 500; letter-spacing: -0.01em }
+.body    { font-size: var(--t-body); line-height: var(--l-body); text-wrap: pretty }
+.lede    { color: var(--ink-2) }
+.meta    { font-size: var(--t-label); line-height: var(--l-label); color: var(--ink-2); text-wrap: pretty }
+.fig     { font-variant-numeric: tabular-nums lining-nums }
+.nb      { white-space: nowrap }
+
+.folio {
+  position: absolute; bottom: 48px; display: flex; justify-content: space-between;
+  font-size: var(--t-label); line-height: var(--l-label); color: var(--ink-2);
+}
+.folio span { text-box: trim-both cap alphabetic }
+.folio--full { left: var(--m); width: var(--live-w) }
+.folio--sheet { left: calc(var(--m) + 6 * var(--mod)); width: calc(6 * var(--col) + 5 * var(--gut)) }
+
+/* Sheet template for a case study (columns 7 to 12 beside a plate) */
+.case-head { grid-column: 7 / 13; grid-row: 1 / 3 }
+.case-head .lede { margin-top: 24px; text-wrap: balance }
+.case-what { grid-column: 7 / 10; grid-row: 3 / 7 }
+.case-part { grid-column: 10 / 13; grid-row: 3 / 7 }
+
+/* ---------- 1 · Cover ---------- */
+.page--cover .cv-plate { background: var(--hs-night) }
+.page--cover .cv-skins { height: 100%; width: auto }
+.page--cover .cv-name { grid-column: 1 / 7; grid-row: 1 / 3 }
+.page--cover .cv-line { grid-column: 1 / 7; grid-row: 3 / 5 }
+.page--cover .cv-foot { grid-row: 12 / 13; align-self: end }
+.page--cover .cv-foot--a { grid-column: 1 / 4 }
+.page--cover .cv-foot--b { grid-column: 4 / 7 }
+
+/* ---------- 2 · About ---------- */
+.page--about .ab-intro { grid-column: 1 / 10; grid-row: 1 / 6; text-wrap: balance }
+.page--about .ab-block { grid-row: 9 / 13 }
+.page--about .ab-block .meta { margin-bottom: 24px }
+.page--about .ab-edu { grid-column: 1 / 4 }
+.page--about .ab-loc { grid-column: 4 / 7 }
+.page--about .ab-work { grid-column: 7 / 12 }
+
+/* ---------- 3 · Tabum Ekstra ---------- */
+.page--tabum .tb-plate { background: var(--tb-cream) }
+.page--tabum .tb-live { justify-content: space-between }
+/* the wordmark's viewBox carries 50/760 empty space above the ink and 35/760 below; trim it so the
+   ink top sits on the plate margin */
+.page--tabum .tb-word { width: 456px; margin: -30px 0 -21px }
+.page--tabum .tb-fan { width: 648px; height: auto }
+.page--tabum .tb-figs { grid-column: 7 / 13; grid-row: 7 / 13; height: 100%; display: grid; grid-template-columns: repeat(3, calc(2 * var(--col) + var(--gut))); grid-template-rows: 1fr 1fr; gap: var(--gut); list-style: none }
+.page--tabum .tb-figs li { border-top: 1px solid var(--rule); padding-top: 24px; text-box: none }
+.page--tabum .tb-figs .fig { display: block; font-size: var(--t-title); line-height: var(--l-title); font-weight: 500; letter-spacing: -0.02em; text-box: trim-both cap alphabetic }
+.page--tabum .tb-figs .meta { display: block; margin-top: 16px; text-box: trim-both cap alphabetic }
+
+/* ---------- 4 · Tabum Ekstra 2.0 ---------- */
+.page--tabum2 .t2-head { grid-column: 1 / 7; grid-row: 1 / 3 }
+.page--tabum2 .t2-head .lede { margin-top: 24px }
+.page--tabum2 .t2-swatches { grid-column: 9 / 13; grid-row: 1 / 3; display: grid; grid-template-columns: repeat(4, var(--col)); column-gap: var(--gut); list-style: none }
+.page--tabum2 .t2-swatches li { text-box: none }
+.page--tabum2 .t2-chip { display: block; height: var(--row); border: 1px solid rgba(0,0,0,.08) }
+.page--tabum2 .t2-swatches .meta { display: block; margin-top: 16px; text-box: trim-both cap alphabetic }
+.page--tabum2 .t2-swatches .meta + .meta { margin-top: 8px }
+.page--tabum2 .t2-shots { position: absolute; left: var(--m); bottom: var(--m); display: flex; gap: var(--gut) }
+.page--tabum2 .t2-shots img { width: calc(2 * var(--col) + var(--gut)); height: auto; outline: 1px solid rgba(0,0,0,.08); outline-offset: -1px }  /* keeps the cream screenshot's edge on white paper */
+
+/* ---------- 5 · Holy Shift ---------- */
+.page--holy .hs-plate { background: var(--hs-night) }
+.page--holy .hs-live { justify-content: space-between }
+/* logo about 0.7 of the art width, as on the Tabum plate */
+.page--holy .hs-logo { width: 216px }
+.page--holy .hs-skins { width: 300px; height: auto }
+.page--holy .hs-shots { position: absolute; left: calc(var(--m) + 6 * var(--mod)); bottom: var(--m); display: flex; gap: var(--gut) }
+.page--holy .hs-shots img { width: 192px; height: auto }
+
+/* ---------- 6 · Other work ---------- */
+.page--work .wk-head { grid-column: 1 / 7; grid-row: 1 / 3 }
+.page--work .wk-mat { grid-row: 3 / 8; height: 100%; display: flex; justify-content: center; align-items: center; gap: 16px; padding: var(--gut) 0 }
+.page--work .wk-mat img { height: 100%; width: auto }
+.page--work .wk-mat--imp { grid-column: 1 / 4; background: #2b0003 }
+.page--work .wk-mat--lok { grid-column: 4 / 7; background: #21A55A }
+.page--work .wk-mat--aya { grid-column: 7 / 13; background: #1c2340 }
+.page--work .wk-text { grid-row: 8 / 11 }
+.page--work .wk-text--imp { grid-column: 1 / 4 }
+.page--work .wk-text--lok { grid-column: 4 / 7 }
+.page--work .wk-text--aya { grid-column: 7 / 12 }
+.page--work .wk-text .lede { margin-top: 20px }
+.page--work .wk-text .lede + .body { margin-top: 28px }
+/* Soon: a quiet band on rows 11-12, text only, on the same columns as the projects above */
+.page--work .wk-soon { grid-row: 11 / 13; height: 100%; border-top: 1px solid var(--rule); padding-top: 24px }
+.page--work .wk-soon .body { margin-top: 20px; max-width: calc(5 * var(--col) + 4 * var(--gut)); text-wrap: balance }
+.page--work .wk-soon--wide { grid-column: 7 / 13 }  /* rule runs to the plate's right edge; text keeps the five-column measure */
+.page--work .wk-soon--head .sub { color: var(--ink-2) }
+
+/* ---------- 8 · Contact ---------- */
+.page--contact .ct-name { grid-column: 1 / 9; grid-row: 1 / 3 }
+.page--contact .ct-place { grid-column: 1 / 7; grid-row: 3 / 5 }
+.page--contact .ct-mail { grid-column: 1 / 13; grid-row: 11 / 12 }
+.page--contact .ct-link { grid-row: 12 / 13; align-self: end }
+.page--contact .ct-link--a { grid-column: 1 / 4 }
+.page--contact .ct-link--b { grid-column: 4 / 7 }
+.page--contact .ct-link--c { grid-column: 7 / 10 }
 </style>
 </head>
 <body>
 
+<!-- 1 · Cover -->
 <section class="page page--cover">
-  <h1 class="wm" aria-label="Ediz Yılmaz"><span class="w1">ediz</span><span class="w2">yilmaz</span></h1>
-  <img class="s-holy" src="../public/landing/self-brand/holy-shift-characters-a.webp" alt="" />
-  <img class="s-food" src="../public/landing/self-brand/food-trip.webp" alt="" />
-  <img class="s-burger" src="../public/landing/self-brand/burger-streak.webp" alt="" />
-  <img class="s-ital" src="../public/landing/self-brand/eat-like-an-italian.webp" alt="" />
-  <img class="s-imp" src="../public/landing/self-brand/imposter.webp" alt="" />
-  <div class="label">
-    <p class="tag">Playful software, from sketch to store</p>
-    <p class="lede">I design and build products and apps with taste. Each one is mine from the first sketch to the store listing, and I keep tuning it after launch.</p>
-  </div>
-  <address class="addr">
-    <b>Ediz Yılmaz</b><br />
-    Computer Engineering,<br />Yeditepe University<br />
-    Istanbul, Türkiye<br />
-    edizyl.com
-  </address>
-</section>
-
-<section class="page page--tabum">
-  <div class="field">
-    <img class="fan" src="assets/tabu-cards-cutout.png" alt="Tabum Ekstra word cards" />
-    <p class="big"><span>players reached</span><b>18,000+</b></p>
-  </div>
-  <div class="side">
-    <header class="head">
-      <img class="mark" src="../public/tabu-ekstra/wordmark.svg" alt="Tabum Ekstra" />
-      <h2>2027 Kelimeleri<span>offline party word game for iOS</span></h2>
-    </header>
-    <dl class="list">
-      <div><dt>3,500+</dt><dd>active players</dd></div>
-      <div><dt>7%</dt><dd>average conversion, 13% in the first month</dd></div>
-      <div><dt>#8</dt><dd>peak in Turkey's Card Games chart</dd></div>
-      <div><dt>4.5<svg viewBox="0 0 24 24" role="img" aria-label="stars"><path d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5 1.4-7.1-5.3-5 7.2-.9z"/></svg></dt><dd>from 51 ratings in Turkey</dd></div>
-      <div><dt>2.0.5</dt><dd>version, November 2026</dd></div>
-      <div class="fact"><dt>stack</dt><dd>SwiftUI, StoreKit 2 + RevenueCat, AdMob, Firebase</dd></div>
-      <div class="fact"><dt>my part</dt><dd>product, SwiftUI code, monetization and analytics; shipped the 2.0 rebrand</dd></div>
-    </dl>
-    <div class="shots">
-      <img src="../public/screenshots/tabu-ekstra/1.jpg" alt="Tabum Ekstra App Store screen 1" />
-      <img src="../public/screenshots/tabu-ekstra/2.jpg" alt="Tabum Ekstra App Store screen 2" />
-      <img src="../public/screenshots/tabu-ekstra/3.jpg" alt="Tabum Ekstra App Store screen 3" />
-      <img src="../public/screenshots/tabu-ekstra/4.jpg" alt="Tabum Ekstra App Store screen 4" />
-      <img src="../public/screenshots/tabu-ekstra/5.jpg" alt="Tabum Ekstra App Store screen 5" />
-      <img src="../public/screenshots/tabu-ekstra/6.jpg" alt="Tabum Ekstra App Store screen 6" />
+  <div class="plate plate--right cv-plate">
+    <div class="plate__live">
+      <img class="cv-skins" src="assets/hs-skins-a.png" alt="Three Holy Shift skins: shadow mage, fire spirit and pink angel">
     </div>
   </div>
+  <div class="grid">
+    <h1 class="display cv-name">Ediz Yılmaz</h1>
+    <p class="title cv-line">Playful software,<br>from sketch to store</p>
+    <p class="body cv-foot cv-foot--a">Selected work, 2021–2026</p>
+    <p class="body cv-foot cv-foot--b">edizyl.com</p>
+  </div>
 </section>
 
+<!-- 2 · About -->
+<section class="page page--about">
+  <div class="grid">
+    <p class="title ab-intro">I design and build products and apps with taste. Each one is mine from the first sketch to the store listing, and I keep tuning it after launch. My products have been used by more than 20,000&nbsp;people.</p>
+    <div class="ab-block ab-edu">
+      <h2 class="meta">Education</h2>
+      <p class="body">Computer Engineering,<br>Yeditepe University</p>
+    </div>
+    <div class="ab-block ab-loc">
+      <h2 class="meta">Based in</h2>
+      <p class="body">Istanbul, Türkiye</p>
+    </div>
+    <div class="ab-block ab-work">
+      <h2 class="meta">How I work</h2>
+      <p class="body">I build apps in SwiftUI and games in Unity with C#. Payments run on StoreKit&nbsp;2 and RevenueCat, ads on AdMob and analytics on Firebase. I design in Figma, draw in Procreate and use AI tools along the way.</p>
+    </div>
+  </div>
+  <footer class="folio folio--full"><span>Ediz Yılmaz</span><span class="fig">2</span></footer>
+</section>
+
+<!-- 3 · Tabum Ekstra -->
+<section class="page page--tabum">
+  <div class="plate plate--left tb-plate">
+    <div class="plate__live tb-live">
+      <img class="tb-word" src="../public/tabu-ekstra/wordmark.svg" alt="Tabum ekstra wordmark">
+      <img class="tb-fan" src="../public/tabu-ekstra/cards.webp" alt="Three Tabum Ekstra word cards, the front one reading Altın oran">
+    </div>
+  </div>
+  <div class="grid">
+    <header class="case-head">
+      <h2 class="title">Tabum Ekstra: 2027 Kelimeleri</h2>
+      <p class="body lede">An iOS app in SwiftUI, released on 25 January 2026 and now on version 2.0.5.</p>
+    </header>
+    <p class="body case-what">An offline party word game with the words of 2027, in Turkish, German and English, for friends, family, school and campus groups.</p>
+    <p class="body case-part">My part: product, SwiftUI code, monetization with StoreKit&nbsp;2, RevenueCat and AdMob, analytics with Firebase, and the 2.0&nbsp;rebrand.</p>
+    <ul class="tb-figs">
+      <li><span class="fig">18,000+</span><span class="meta">players reached since launch</span></li>
+      <li><span class="fig">3,500+</span><span class="meta">active players</span></li>
+      <li><span class="fig">#8</span><span class="meta">peak in Turkey’s Card Games chart</span></li>
+      <li><span class="fig">7%</span><span class="meta">average conversion</span></li>
+      <li><span class="fig">13%</span><span class="meta">conversion in the first month</span></li>
+      <li><span class="fig">4.5</span><span class="meta">App Store rating in Turkey, from 51&nbsp;ratings</span></li>
+    </ul>
+  </div>
+  <footer class="folio folio--sheet"><span>Ediz Yılmaz</span><span class="fig">3</span></footer>
+</section>
+
+<!-- 4 · Tabum Ekstra 2.0 -->
+<section class="page page--tabum2">
+  <div class="grid">
+    <header class="t2-head">
+      <h2 class="title">The 2.0 rebrand</h2>
+      <p class="body lede">A cream base, ink type, pink and mint, and sticker-style cards, carried through the six App Store screenshots.</p>
+    </header>
+    <ul class="t2-swatches">
+      <li><span class="t2-chip" style="background: var(--tb-cream)"></span><span class="meta">Cream</span><span class="meta fig">#F9F2E4</span></li>
+      <li><span class="t2-chip" style="background: var(--tb-ink)"></span><span class="meta">Ink</span><span class="meta fig">#231630</span></li>
+      <li><span class="t2-chip" style="background: var(--tb-pink)"></span><span class="meta">Pink</span><span class="meta fig">#F23470</span></li>
+      <li><span class="t2-chip" style="background: var(--tb-mint)"></span><span class="meta">Mint</span><span class="meta fig">#35F2B4</span></li>
+    </ul>
+  </div>
+  <div class="t2-shots">
+    <img src="assets/tabum-hd/1.jpg" alt="App Store screenshot: the Tabum ekstra title with the card fan">
+    <img src="assets/tabum-hd/2.jpg" alt="App Store screenshot: the 2027 trend cards">
+    <img src="assets/tabum-hd/3.jpg" alt="App Store screenshot: classic fun, a column of word cards">
+    <img src="assets/tabum-hd/4.jpg" alt="App Store screenshot: Turkish, English and German cards">
+    <img src="assets/tabum-hd/5.jpg" alt="App Store screenshot: the game screen on pink">
+    <img src="assets/tabum-hd/6.jpg" alt="App Store screenshot: the game screen on mint">
+  </div>
+  <footer class="folio folio--full"><span>Ediz Yılmaz</span><span class="fig">4</span></footer>
+</section>
+
+<!-- 5 · Holy Shift -->
 <section class="page page--holy">
-  <img class="chars-a" src="../public/landing/self-brand/holy-shift-characters-a.webp" alt="" />
-  <img class="shot shot-1" src="../public/screenshots/holy-shift/1.jpg" alt="Holy Shift RIFT screen" />
-  <img class="shot shot-3" src="../public/screenshots/holy-shift/3.jpg" alt="Holy Shift SHIELD & STRIKE screen" />
-  <img class="chars-b" src="../public/landing/self-brand/holy-shift-characters-b.webp" alt="" />
-  <h2><img src="../public/holy-shift/logo-hs.svg" alt="Holy Shift" /><span>Cyber Reflex Game</span></h2>
-  <div class="label">
-    <p class="tag">A high-speed cyberpunk reflex game for iOS.</p>
-    <p class="lede">Unity 2022 LTS and C#, with custom URP shaders and post-processing. RIFT and SHIELD &amp; STRIKE mechanics. Version 2.5.1.</p>
+  <div class="plate plate--left hs-plate">
+    <div class="plate__live hs-live">
+      <img class="hs-logo" src="../public/holy-shift/logo-hs.svg" alt="Holy Shift logo">
+      <img class="hs-skins" src="assets/hs-skins-b.png" alt="Three Holy Shift skins: priest, hooded mage and reaper">
+    </div>
   </div>
-  <p class="fig f-skins"><span class="n">6+</span><span class="c">unlockable skins</span></p>
-  <p class="fig f-rate"><span class="n">5.0<svg viewBox="0 0 24 24" role="img" aria-label="stars"><path d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5 1.4-7.1-5.3-5 7.2-.9z"/></svg></span><span class="c">from 4 ratings</span></p>
+  <div class="grid">
+    <header class="case-head">
+      <h2 class="title">Holy Shift: Cyber Reflex Game</h2>
+      <p class="body lede">An iOS game in Unity 2022 LTS and C#, released on 4 December 2025 and now on version 2.5.1.</p>
+    </header>
+    <p class="body case-what">Tap to shift your color and match the incoming orbs, through RIFT bursts and SHIELD &amp; STRIKE multiplier windows, with 6+ skins to unlock.</p>
+    <p class="body case-part">My part: all of the code, with custom URP shaders, post-processing and deterministic spawn timing, plus Unity Ads, AdMob and Firebase. The art is mine too, made in Procreate with help from AI&nbsp;tools.</p>
+  </div>
+  <div class="hs-shots">
+    <img src="assets/holy-hd/1.jpg" alt="App Store screenshot: Tap. Shift. Survive.">
+    <img src="assets/holy-hd/2.jpg" alt="App Store screenshot: Chain huge combos">
+    <img src="assets/holy-hd/3.jpg" alt="App Store screenshot: Unlock your next look">
+    <img src="assets/holy-hd/4.jpg" alt="App Store screenshot: Survive the rift">
+  </div>
+  <footer class="folio folio--sheet"><span>Ediz Yılmaz</span><span class="fig">5</span></footer>
 </section>
 
-<section class="page page--more">
-  <img class="imp-art" src="../public/landing/self-brand/imposter.webp" alt="Imposter detective artwork" />
-  <img class="imp-shot" src="../public/screenshots/imposter/5.jpg" alt="Imposter pass-and-play role reveal screen" />
-  <img class="lok lok-1" src="../public/other-projects/lokal/l1.webp" alt="Lokal App Store visual, nearby places" />
-  <img class="lok lok-2" src="../public/other-projects/lokal/l2.webp" alt="Lokal App Store visual, local trends" />
-  <img class="lok lok-3" src="../public/other-projects/lokal/l3.webp" alt="Lokal App Store visual, cafe loyalty card" />
-  <img class="aya-cover" src="../public/other-projects/ayasofya/cover.webp" alt="Hagia Sophia: Sacred Wisdom Stone, the hero above flames" />
-  <img class="aya-menu" src="../public/other-projects/ayasofya/shot-1.webp" alt="Hagia Sophia: Sacred Wisdom Stone pixel-art main menu" />
-  <div class="proj p-imp">
-    <h3>Imposter</h3>
-    <p class="sub">iOS party game (2026)</p>
-    <p>A pass-and-play party game for one phone. I designed and built it in SwiftUI around a press-and-hold private reveal. Retired from the App Store.</p>
+<!-- 6 · Other work, with Soon as a band -->
+<section class="page page--work">
+  <div class="grid">
+    <h2 class="title wk-head">Other work</h2>
+    <div class="wk-mat wk-mat--imp">
+      <img src="../public/screenshots/imposter/1.jpg" alt="Imposter App Store screenshot: find the imposter">
+      <img src="../public/screenshots/imposter/5.jpg" alt="Imposter App Store screenshot: press and hold to reveal your role">
+    </div>
+    <div class="wk-mat wk-mat--lok">
+      <img src="../public/other-projects/lokal/l3.webp" alt="Lokal App Store visual: the stamp card">
+      <img src="../public/other-projects/lokal/l4.webp" alt="Lokal App Store visual: deals">
+    </div>
+    <div class="wk-mat wk-mat--aya">
+      <img src="../public/other-projects/ayasofya/shot-1.webp" alt="Hagia Sophia: Sacred Wisdom Stone, the pixel-art main menu">
+    </div>
+    <div class="wk-text wk-text--imp">
+      <h3 class="sub">Imposter</h3>
+      <p class="body lede">A 2026 SwiftUI app, now retired.</p>
+      <p class="body">A pass-and-play party game with a <span class="nb">press-and-hold</span> private role reveal, in English and Turkish.</p>
+    </div>
+    <div class="wk-text wk-text--lok">
+      <h3 class="sub">Lokal</h3>
+      <p class="body lede">Designed in Figma in 2026.</p>
+      <p class="body">A visual system for the store listing of a friend’s finished iOS app.</p>
+    </div>
+    <div class="wk-text wk-text--aya">
+      <h3 class="sub">Hagia Sophia: Sacred Wisdom Stone</h3>
+      <p class="body lede">A Unity game from 2021 that took 2nd place at BGM Game&nbsp;Jam.</p>
+      <p class="body">Made with friends over a weekend. I did the code and level design.</p>
+    </div>
+    <div class="wk-soon wk-soon--head wk-text--imp"><h3 class="sub">Soon</h3></div>
+    <div class="wk-soon wk-text--lok">
+      <h3 class="sub">Sportabu</h3>
+      <p class="body">Football tabu for two teams on one phone.</p>
+    </div>
+    <div class="wk-soon wk-soon--wide">
+      <h3 class="sub">Dost</h3>
+      <p class="body">A calm voice guide that helps older adults use their iPhone, one step at a time.</p>
+    </div>
   </div>
-  <div class="proj p-lok">
-    <h3>Lokal</h3>
-    <p class="sub">App Store visuals (2026)</p>
-    <p>An App Store visual system for a friend's iOS app, designed in Figma.</p>
-  </div>
-  <div class="proj p-aya">
-    <h3>Hagia Sophia</h3>
-    <p class="sub">Sacred Wisdom Stone (2021)</p>
-    <p>A Unity game jam game made with friends over one weekend. I did the code and level design. It came second at BGM Game Jam.</p>
-  </div>
+  <footer class="folio folio--full"><span>Ediz Yılmaz</span><span class="fig">6</span></footer>
 </section>
 
-<section class="page page--soon">
-  <img class="spt-img" src="assets/sportabu-menu.png" alt="Sportabu main menu" />
-  <img class="dost" src="assets/dost-happy.png" alt="Dost, the app's character" />
-  <div class="proj p-spt">
-    <h3>Sportabu</h3>
-    <p>Football tabu for two teams on one phone.</p>
-  </div>
-  <div class="proj p-dost">
-    <h3>Dost</h3>
-    <p>A calm voice guide that helps older adults use their iPhone, one step at a time.</p>
-  </div>
-  <p class="mark m-spt">soon</p>
-  <p class="mark m-dost">soon</p>
-</section>
-
+<!-- 8 · Contact -->
 <section class="page page--contact">
-  <img class="s-summer" src="../public/landing/self-brand/summer-words.webp" alt="" />
-  <img class="s-tabu" src="../public/landing/self-brand/tabu-ekstra.webp" alt="" />
-  <img class="s-kebap" src="../public/landing/self-brand/kebap-streak.webp" alt="" />
-  <img class="s-holy" src="../public/landing/self-brand/holy-shift-characters-b.webp" alt="" />
-  <h2 class="big site"><a href="https://edizyl.com">edizyl.com</a></h2>
-  <p class="big mail"><a href="mailto:edizyilmaz@icloud.com">edizyilmaz@icloud.com</a></p>
-  <address class="label">
-    <a href="https://www.linkedin.com/in/edizylm">linkedin.com/in/edizylm</a>
-    <a href="https://github.com/Edyx0">github.com/Edyx0</a>
-  </address>
-  <p class="addr"><b>Ediz Yılmaz</b><br />Computer Engineering,<br />Yeditepe University<br />Istanbul, Türkiye</p>
+  <div class="grid">
+    <h2 class="display ct-name">Ediz Yılmaz</h2>
+    <p class="sub ct-place lede">Computer Engineering, Yeditepe University<br>Istanbul, Türkiye</p>
+    <p class="title ct-mail">edizyilmaz@icloud.com</p>
+    <p class="body ct-link ct-link--a">edizyl.com</p>
+    <p class="body ct-link ct-link--b">linkedin.com/in/edizylm</p>
+    <p class="body ct-link ct-link--c">github.com/Edyx0</p>
+  </div>
 </section>
 
 </body>
