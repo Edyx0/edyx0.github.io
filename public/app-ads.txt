@@ -1,5 +1,5 @@
 # --- DIRECT ACCOUNTS ---
-ownerdomain=edyx0.github.io
+ownerdomain=edizyl.com
 google.com, pub-2939086332443158, DIRECT, f08c47fec0942fa0
 ironsrc.com, 626895, DIRECT, 56d3ff1452292f78
 unity.com, 3017511, DIRECT, 96cabb5fbdde37a7
