@@ -102,6 +102,7 @@ body {
   position: relative;
   isolation: isolate;
   flex: 1 0 auto;
+  padding-top: 76px;
   overflow-x: clip;
 }
 .legal-glow {
@@ -123,13 +124,15 @@ body {
 /* ---------- Header ---------- */
 
 .legal-bar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 30;
   border-bottom: 1px solid var(--hair);
-  background: rgba(255, 255, 255, .86);
+  background: rgba(255, 255, 255, .92);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  position: sticky;
-  top: 0;
-  z-index: 20;
+  transform: translate3d(0, 0, 0);
+  -webkit-transform: translate3d(0, 0, 0);
 }
 .legal-bar__row {
   display: flex;
