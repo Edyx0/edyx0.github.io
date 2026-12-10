@@ -22,7 +22,8 @@ const {
   themeColor = '#0e0c0a',
 } = Astro.props;
 const touchIcon = appleTouchIcon ?? favicon;
-const faviconType = favicon.endsWith('.png') ? 'image/png' : favicon.endsWith('.webp') ? 'image/webp' : 'image/svg+xml';
+const faviconPath = favicon.split('?')[0];
+const faviconType = faviconPath.endsWith('.png') ? 'image/png' : faviconPath.endsWith('.webp') ? 'image/webp' : 'image/svg+xml';
 
 const classes = [
   legal ? 'legal' : '',
