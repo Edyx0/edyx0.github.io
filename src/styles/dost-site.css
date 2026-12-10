@@ -1643,11 +1643,11 @@ a { color: inherit; text-decoration-thickness: 1.5px; text-underline-offset: .22
   .motion .scam-band__stage:not(.in) .scam-band__note { opacity: 0; transform: translateY(10px); }
 
   /* Scroll-triggered cinematic reveals across EVERY section */
-  .motion [data-reveal].in:not(.no-anim) { animation: reveal-up 1.05s var(--ease-expo) both; }
+  .motion [data-reveal].in:not(.no-anim) { animation: reveal-up .78s var(--ease-expo) both; }
   .motion .ko-circle.in:not(.no-anim) { animation: none; }
-  .motion .flow__step.in:not(.no-anim):nth-child(2) { animation-delay: .1s; }
-  .motion .flow__step.in:not(.no-anim):nth-child(3) { animation-delay: .2s; }
-  .motion .flow__step.in:not(.no-anim):nth-child(4) { animation-delay: .3s; }
+  .motion .flow__step.in:not(.no-anim):nth-child(2) { animation-delay: .07s; }
+  .motion .flow__step.in:not(.no-anim):nth-child(3) { animation-delay: .14s; }
+  .motion .flow__step.in:not(.no-anim):nth-child(4) { animation-delay: .21s; }
 
   /* Pen strokes draw smoothly when their section scrolls in */
   .motion [data-reveal] .draw-path {

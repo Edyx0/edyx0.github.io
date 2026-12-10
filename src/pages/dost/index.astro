@@ -232,7 +232,7 @@ const faqs = [
             <li class="flow__step" data-reveal>
               <div class="flow__visual" style={`--tilt: ${step.tilt}`}>
                 <div class="device"><div class="phone">
-                  <img src={step.img} width="720" height="1565" loading="lazy" alt={step.alt} />
+                  <img src={step.img} width="720" height="1565" decoding="async" alt={step.alt} />
                   {step.hasTapGlow && <span class="tap-light" aria-hidden="true"></span>}
                 </div></div>
                 <svg class="pen-svg" viewBox="0 0 240 502.6" aria-hidden="true" focusable="false">
@@ -305,7 +305,7 @@ const faqs = [
       <div class="wrap grid12 guards">
         <article class="guard" data-reveal>
           <div class="device"><div class="phone">
-            <img src="/dost/img/screen-18-private-code.webp" width="720" height="1565" loading="lazy"
+            <img src="/dost/img/screen-18-private-code.webp" width="720" height="1565" decoding="async"
                  alt="A bank’s code screen with Dost’s card at the top: “Screen sharing paused. I’ve closed my eyes. Type your code. I’ll look again when you’re done.”" />
           </div></div>
           <div>
@@ -316,7 +316,7 @@ const faqs = [
         </article>
         <article class="guard" data-reveal>
           <div class="device"><div class="phone">
-            <img src="/dost/img/screen-19-money-check.webp" width="720" height="1565" loading="lazy"
+            <img src="/dost/img/screen-19-money-check.webp" width="720" height="1565" decoding="async"
                  alt="A shop’s checkout with Dost’s card at the top: “This step spends money: £24.99 to Greenleaf Garden Shop,” with the buttons I meant to and Stop." />
           </div></div>
           <div>
@@ -348,7 +348,7 @@ const faqs = [
           <h2 id="scam-title" class="h2">Is this message safe? <span class="cocoa-line">Ask Dost.</span></h2>
           <p class="lead">Dost reads it with you and names what looks wrong: a rush to pay, a link that isn’t the real company, or a number you don’t&nbsp;know.</p>
           <div class="scam-pill">
-            <img src="/dost/img/orb-suspicious-320.webp" width="320" height="320" alt="" loading="lazy" />
+            <img src="/dost/img/orb-suspicious-320.webp" width="320" height="320" alt="" decoding="async" />
             <span>“This looks like a trick. Please don’t tap the link.”</span>
           </div>
         </div>
@@ -356,7 +356,7 @@ const faqs = [
         <div class="scam-band__stage" data-reveal>
           <div class="scam-band__phone">
             <div class="device"><div class="phone">
-              <img src="/dost/launch/fridge-notes/assets/screens/17-is-safe.webp" width="720" height="1565" loading="lazy"
+              <img src="/dost/launch/fridge-notes/assets/screens/17-is-safe.webp" width="720" height="1565" decoding="async"
                    alt="Dost’s scam check screen showing a suspicious delivery text and three plain-English warning signs." />
             </div></div>
           </div>
@@ -383,7 +383,7 @@ const faqs = [
 
           <div class="family-phone">
             <div class="device"><div class="phone">
-              <img src="/dost/img/screen-20-ask-family.webp" width="720" height="1565" loading="lazy"
+              <img src="/dost/img/screen-20-ask-family.webp" width="720" height="1565" decoding="async"
                    alt="Dost offering to ask David: We couldn’t finish it together. Shall I ask David? He’ll get a message and can call you on FaceTime." />
             </div></div>
             <svg class="pen-svg" viewBox="0 0 266 556" aria-hidden="true" focusable="false">
@@ -392,7 +392,7 @@ const faqs = [
           </div>
 
           <span class="orb-sticker orb-sticker--family" aria-hidden="true">
-            <img src="/dost/launch/fridge-notes/assets/orb/happy.webp" width="600" height="600" alt="" loading="lazy" />
+            <img src="/dost/launch/fridge-notes/assets/orb/happy.webp" width="600" height="600" alt="" decoding="async" />
           </span>
           <p class="pen-note family-arrow-note" aria-hidden="true">you get a message</p>
         </div>
@@ -526,7 +526,7 @@ const faqs = [
         <div class="faq__head" data-reveal>
           <h2 id="faq-title" class="h2">Plain answers.</h2>
           <p>Short answers in plain English, without the&nbsp;jargon.</p>
-          <img class="faq__orb" src="/dost/img/orb-wink-320.webp" width="320" height="320" alt="" loading="lazy" />
+          <img class="faq__orb" src="/dost/img/orb-wink-320.webp" width="320" height="320" alt="" decoding="async" />
         </div>
         <div class="faq__list" data-reveal>
           {faqs.map((item) => (
@@ -566,7 +566,7 @@ const faqs = [
             <text><textPath href="#seal-ring" startOffset="0" textLength="700" lengthAdjust="spacing">Be first to try Dost · Coming soon to iPhone · </textPath></text>
           </svg>
           <span class="orb-sticker orb-sticker--seal">
-            <img src="/dost/launch/fridge-notes/assets/orb/hello.webp" width="600" height="600" alt="" loading="lazy" />
+            <img src="/dost/launch/fridge-notes/assets/orb/hello.webp" width="600" height="600" alt="" decoding="async" />
           </span>
         </div>
       </div>
@@ -683,7 +683,16 @@ const faqs = [
           entry.target.classList.add('in');
           io.unobserve(entry.target);
         });
-      }, { rootMargin: '0px 0px -6% 0px' });
+      }, { rootMargin: '0px 0px 4% 0px' });
+
+      // Warm-decode all WebP screenshots & orbs right after first paint so scrolling never waits on images
+      window.setTimeout(() => {
+        document.querySelectorAll<HTMLImageElement>('img').forEach((img) => {
+          img.decode?.().catch(() => {});
+        });
+        const doneOrb = new Image();
+        doneOrb.src = '/dost/img/orb-happy-320.webp';
+      }, 150);
 
       document.querySelectorAll('[data-reveal]').forEach((el) => {
         if (el.getBoundingClientRect().top < window.innerHeight * 0.85) el.classList.add('in', 'no-anim');
