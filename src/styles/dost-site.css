@@ -537,9 +537,10 @@ a { color: inherit; text-decoration-thickness: 1.5px; text-underline-offset: .22
 .hero__tap-pulse {
   position: absolute;
   z-index: 4;
-  left: 5.5%;
-  bottom: 6.2%;
-  width: 11.5%;
+  left: 10.7%;
+  top: 91.73%;
+  translate: -50% -50%;
+  width: 13.5%;
   aspect-ratio: 1;
   border-radius: 50%;
   border: 2.5px solid var(--vermilion);
@@ -550,8 +551,8 @@ a { color: inherit; text-decoration-thickness: 1.5px; text-underline-offset: .22
 .hero__note-tap {
   position: absolute;
   z-index: 5;
-  left: 33%;
-  bottom: -44px;
+  left: 34%;
+  bottom: -46px;
   white-space: nowrap;
   rotate: -3deg;
 }
@@ -588,9 +589,10 @@ a { color: inherit; text-decoration-thickness: 1.5px; text-underline-offset: .22
 /* Soft Good Morning tap-light glow on Step 3 + button */
 .tap-light {
   position: absolute;
-  left: 6.6%;
-  bottom: 6.5%;
-  width: 14%;
+  left: 10.7%;
+  top: 91.74%;
+  translate: -50% -50%;
+  width: 15%;
   aspect-ratio: 1;
   border-radius: 50%;
   background: radial-gradient(circle, rgba(237, 57, 40, .55) 0%, rgba(237, 57, 40, 0) 70%);
