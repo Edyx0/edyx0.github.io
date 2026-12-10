@@ -1,0 +1,34 @@
+---
+import DostLayout from '../../../layouts/DostLayout.astro';
+import { dostLaunches } from '../../../data/dostLaunches';
+
+const previews: Record<string, string> = {
+  'good-morning': 'direction-a-good-morning',
+  signal: 'direction-b-signal',
+  'fridge-notes': 'direction-c-fridge-notes',
+  'after-dark': 'direction-d-after-dark',
+};
+---
+
+<DostLayout
+  title="Dost launch ideas — Ediz Yılmaz"
+  description="Four directions for Dost’s launch page, each a complete page with a working waitlist form."
+>
+  <section class="launches" aria-labelledby="launches-title">
+    <div class="wrap">
+      <h1 id="launches-title" class="display">Four ways to launch <span class="script">Dost.</span></h1>
+      <p class="lead">Each one is a complete landing page with the same working waitlist. They’re here to be tried on a real phone before one becomes the launch&nbsp;site.</p>
+      <ol class="launch-list">
+        {dostLaunches.map((launch) => (
+          <li>
+            <a href={`/dost/launch/${launch.slug}/`}>
+              <img src={`/dost/img/${previews[launch.slug]}.webp`} width="1200" height="630" alt="" loading="lazy" />
+              <span class="h3">{launch.name}</span>
+              <span class="caption">{launch.idea}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+</DostLayout>

@@ -1,0 +1,85 @@
+---
+// The /dost section: Dost's own brand inside the portfolio shell (site menu and smooth scroll come from Layout).
+import Layout from './Layout.astro';
+import '../styles/dost.css';
+
+interface Props {
+  title: string;
+  description: string;
+  showJoin?: boolean;
+  showHeader?: boolean;
+  minimalFooter?: boolean;
+}
+
+const {
+  title,
+  description,
+  showJoin = true,
+  showHeader = true,
+  minimalFooter = false,
+} = Astro.props;
+---
+
+<Layout
+  title={title}
+  description={description}
+  bodyClass="dost-page"
+  favicon="/dost/launch/signal/img/favicon-64.png"
+  appleTouchIcon="/dost/launch/after-dark/img/icon-180.png"
+  themeColor="#ffffff"
+>
+  <div class:list={['dost', minimalFooter && 'dost--standalone']}>
+    {showHeader && (
+      <header class="dost-bar">
+        <a class="wordmark" href="/dost/" aria-label="Dost, home">Dost</a>
+        <nav class="dost-bar__nav" aria-label="Dost">
+          <a class="dost-bar__index" href="/" data-open-menu aria-haspopup="dialog">Index</a>
+          {showJoin && <a class="btn btn-go btn-sm" href="/dost/signup/">Join the waitlist</a>}
+        </nav>
+      </header>
+    )}
+
+    <slot />
+
+    <footer class:list={['dost-foot', minimalFooter && 'dost-foot--minimal']}>
+      <div class="wrap dost-foot__inner">
+        <a class="wordmark" href="/dost/" aria-label="Dost, home">Dost</a>
+        {minimalFooter ? (
+          <p class="dost-foot__by dost-foot__by--right">© 2027 Dost</p>
+        ) : (
+          <>
+            <p class="dost-foot__by">A project by Ediz Yılmaz, 2027.</p>
+            <ul>
+              <li><a href="/dost/">Dost</a></li>
+              <li><a href="/dost/case-study/">Case study</a></li>
+              <li><a href="/dost/signup/">Join the waitlist</a></li>
+              <li><a href="/">All work</a></li>
+            </ul>
+          </>
+        )}
+      </div>
+    </footer>
+  </div>
+</Layout>
+
+<script>
+  // Scroll reveals: content is visible by default; .is-in only starts an entrance animation when motion is welcome.
+  const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+  if (motion.matches && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('dost-motion');
+    const seen = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-in');
+        seen.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px 8% 0px' });
+    // Only elements still below the fold animate, so nothing already on screen blinks.
+    document.querySelectorAll('.dost [data-reveal]').forEach((el) => {
+      if (el.getBoundingClientRect().top > window.innerHeight) seen.observe(el);
+      else el.classList.add('is-in', 'no-anim');
+    });
+  } else {
+    document.querySelectorAll('.dost [data-reveal]').forEach((el) => el.classList.add('is-in'));
+  }
+</script>

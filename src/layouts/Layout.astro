@@ -7,6 +7,9 @@ interface Props {
   description?: string;
   legal?: boolean;
   bodyClass?: string;
+  favicon?: string;
+  appleTouchIcon?: string;
+  themeColor?: string;
 }
 
 const {
@@ -14,7 +17,12 @@ const {
   description = 'Ediz Yılmaz — Computer Engineering student & iOS indie developer.',
   legal = false,
   bodyClass = '',
+  favicon = '/favicon-e-red.svg',
+  appleTouchIcon,
+  themeColor = '#0e0c0a',
 } = Astro.props;
+const touchIcon = appleTouchIcon ?? favicon;
+const faviconType = favicon.endsWith('.png') ? 'image/png' : favicon.endsWith('.webp') ? 'image/webp' : 'image/svg+xml';
 
 const classes = [
   legal ? 'legal' : '',
@@ -81,7 +89,7 @@ const logoDotLitByIndex = new Map(
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#0e0c0a" />
+    <meta name="theme-color" content={themeColor} />
     <link rel="canonical" href={canonicalURL.href} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
@@ -94,10 +102,10 @@ const logoDotLitByIndex = new Map(
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={previewImageURL.href} />
-    <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon-e-red.svg" />
-    <link rel="shortcut icon" type="image/svg+xml" href="/favicon-e-red.svg" />
-    <link rel="apple-touch-icon" href="/favicon-e-red.svg" />
-    <link rel="mask-icon" href="/favicon-e-red.svg" color="#e63e3e" />
+    <link rel="icon" type={faviconType} href={favicon} />
+    <link rel="shortcut icon" type={faviconType} href={favicon} />
+    <link rel="apple-touch-icon" href={touchIcon} />
+    {favicon.endsWith('.svg') && <link rel="mask-icon" href={favicon} color="#e63e3e" />}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Bitcount+Prop+Double:wght@400;500;600;700&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&family=JetBrains+Mono:wght@400;500;700&display=swap" />

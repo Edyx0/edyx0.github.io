@@ -1,0 +1,21 @@
+/* Shared by the Dost launch-idea pages: the test switcher. */
+
+.dw-switch {
+  position: fixed; z-index: 2147483000; left: 12px; bottom: 12px;
+  display: flex; align-items: center; gap: 4px; padding: 4px;
+  border-radius: 999px; background: #1e1413; color: #fff1e6;
+  box-shadow: 0 8px 24px -8px rgba(0, 0, 0, .45), 0 0 0 1px rgba(255, 241, 230, .14);
+  font: 600 1.1875rem/1 "Atkinson Hyperlegible Next", system-ui, sans-serif;
+}
+.dw-switch a, .dw-switch button {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; min-width: 44px; justify-content: center; padding: 0 14px;
+  border: 0; border-radius: 999px; background: none; color: inherit; font: inherit; text-decoration: none; cursor: pointer;
+}
+.dw-switch a:hover, .dw-switch button:hover { background: rgba(255, 241, 230, .12); }
+.dw-switch :focus-visible { outline: 3px solid #ffe0c9; outline-offset: 1px; }
+.dw-switch__now { padding: 0 8px; color: #d9c3b6; white-space: nowrap; }
+.dw-spacer { height: 80px; }
+@media (max-width: 640px) {
+  .dw-switch { left: 8px; right: 8px; bottom: 8px; justify-content: space-between; }
+  .dw-switch .dw-name { display: none; }
+}

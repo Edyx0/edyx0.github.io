@@ -1,0 +1,43 @@
+---
+// Serves each Dost launch direction exactly as designed (src/dost-launch/<slug>.html, assets in public/dost/launch/<slug>/),
+// adding only: noindex, the waitlist endpoint, the shared waitlist script and a test switcher.
+// Its relative paths (styles.css, img/…) need the trailing slash, which every link here and GitHub Pages provide.
+import { dostLaunches } from '../../../data/dostLaunches';
+
+export function getStaticPaths() {
+  return dostLaunches.map((launch) => ({ params: { slug: launch.slug } }));
+}
+
+const pages = import.meta.glob('../../../dost-launch/*.html', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const { slug } = Astro.params;
+const index = dostLaunches.findIndex((launch) => launch.slug === slug);
+const current = dostLaunches[index];
+const prev = dostLaunches[(index + dostLaunches.length - 1) % dostLaunches.length];
+const next = dostLaunches[(index + 1) % dostLaunches.length];
+const endpoint = import.meta.env.PUBLIC_DOST_WAITLIST_ENDPOINT?.trim() || '';
+const attr = (value: string) => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+
+const head = `
+  <meta name="robots" content="noindex">
+  <meta name="dost-waitlist-endpoint" content="${attr(endpoint)}">
+  <link rel="stylesheet" href="/dost/launch/waitlist.css">
+  <script src="/dost/launch/waitlist.js" defer></script>`;
+
+const switcher = `
+  <div class="dw-spacer" aria-hidden="true"></div>
+  <nav class="dw-switch" aria-label="Dost launch ideas, for testing">
+    <a href="/dost/launch/${prev.slug}/" aria-label="Previous idea: ${prev.name}">← <span class="dw-name">${prev.name}</span></a>
+    <a class="dw-switch__now" href="/dost/launch/" aria-label="All launch ideas (now showing ${current.name}, ${index + 1} of ${dostLaunches.length})">${current.name} · ${index + 1}/${dostLaunches.length}</a>
+    <a href="/dost/launch/${next.slug}/" aria-label="Next idea: ${next.name}"><span class="dw-name">${next.name}</span> →</a>
+    <button class="dw-switch__hide" type="button" aria-label="Hide this switcher">×</button>
+  </nav>
+`;
+
+const raw = pages[`../../../dost-launch/${slug}.html`];
+const charset = '<meta charset="utf-8">';
+if (!raw?.includes(charset) || !raw.includes('</body>')) throw new Error(`dost-launch/${slug}.html: expected ${charset} and </body>`);
+// Astro writes its own doctype, so the file's is dropped.
+const html = raw.replace(/^<!doctype html>\s*/i, '').replace(charset, charset + head).replace('</body>', `${switcher}</body>`);
+---
+
+<Fragment set:html={html} />

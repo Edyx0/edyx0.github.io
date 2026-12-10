@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dost: ask out loud, and Dost shows you the next step on your iPhone</title>
+  <meta name="description" content="Dost is a patient friend for your iPhone. Ask out loud, and it shows you the next step, one at a time, by voice and at the top of your screen. Coming soon to iPhone, in English first.">
+  <meta name="theme-color" content="#1E1413">
+  <meta name="color-scheme" content="dark">
+  <!-- TODO(deploy): og:image and og:url must be absolute URLs on the live domain. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Dost">
+  <meta property="og:title" content="Ask out loud. Dost shows you the next step.">
+  <meta property="og:description" content="A patient friend for your iPhone, any hour. Coming soon to iPhone, in English first.">
+  <meta property="og:image" content="og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The time 22:47 in huge type, with Dost’s glowing orb in place of the colon, and the line: Ask out loud. Dost shows you the next step.">
+  <meta property="og:locale" content="en_GB">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ask out loud. Dost shows you the next step.">
+  <meta name="twitter:description" content="A patient friend for your iPhone, any hour. Coming soon to iPhone, in English first.">
+  <meta name="twitter:image" content="og.png">
+  <link rel="icon" type="image/png" href="img/icon-180.png">
+  <link rel="apple-touch-icon" href="img/icon-180.png">
+  <link rel="preload" href="/dost/fonts/AtkinsonHyperlegibleNext.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="img/orb-listening-1400.webp" as="image">
+  <link rel="stylesheet" href="/dost/launch/tokens.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the main content</a>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="wordmark" href="#top" aria-label="Dost, back to the top">Dost</a>
+    <nav class="site-nav" aria-label="Sections">
+      <ul>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#safety">Safety</a></li>
+        <li><a href="#families">Families</a></li>
+        <li><a href="#faq">Questions</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--header" href="#join" data-focus="email-hero">Join the waitlist</a>
+  </header>
+
+  <main id="main">
+    <!-- Scene 1: the poster -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="clock" role="img" aria-label="It’s 22:47. Dost glows like a night light, awake and listening.">
+        <span class="clock__d">2</span><span class="clock__d clock__d--lit-r">2</span><span class="clock__colon">
+          <span class="clock__glow"></span>
+          <span class="clock__ring clock__ring--1"></span>
+          <span class="clock__ring clock__ring--2"></span>
+          <img class="clock__orb" src="img/orb-listening-1400.webp" alt="" width="1400" height="1400">
+          <img class="clock__orb clock__lid" src="img/orb-eyes-closed-1400.webp" alt="" width="1400" height="1400">
+        </span><span class="clock__d clock__d--lit-l">4</span><span class="clock__d">7</span>
+      </div>
+
+      <div class="hero__body grid">
+        <div class="hero__copy">
+          <p class="hero__slug">It’s late. You’d rather not wake anyone.</p>
+          <h1 id="hero-title"><span class="h1__a">Ask out loud.</span> <span class="h1__b">Dost shows you the next step.</span></h1>
+        </div>
+        <div class="hero__aside">
+          <p class="lede">A patient friend for your iPhone. Say what you’d like to do, and Dost talks you through it one step at a time, out loud and at the top of your screen.</p>
+          <form class="waitlist" id="join" novalidate data-success="We’ll email {email} when Dost is ready for iPhone.">
+            <label class="field-label" for="email-hero">Your email address</label>
+            <div class="field-row">
+              <input class="field" id="email-hero" name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" required aria-describedby="email-hero-note">
+              <button class="btn" type="submit">Join the waitlist</button>
+            </div>
+            <p class="form-note" id="email-hero-note">Coming soon to iPhone, in English first. We’ll only write about Dost.</p>
+            <p class="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+
+      <p class="billing">
+        <span class="billing__group"><span class="billing__name">Dost</span> <span class="billing__role">presents</span></span>
+        <span class="billing__group"><span class="billing__name">A patient friend</span></span>
+        <span class="billing__group"><span class="billing__role">starring</span> <span class="billing__name">You</span></span>
+        <span class="billing__group"><span class="billing__role">no jargon · no rush · no judgement</span></span>
+        <span class="billing__group"><span class="billing__name">Coming soon</span></span>
+      </p>
+    </section>
+
+    <!-- Scene 2: one task, four shots -->
+    <section class="how" id="how" aria-labelledby="how-title">
+      <div class="section-head grid">
+        <h2 id="how-title">One step. <span class="tone">Then the next.</span></h2>
+        <p class="lede">It’s 22:47 and Margaret wants to send David a photo of her roses. She does every tap herself. Dost shows her where.</p>
+      </div>
+
+      <ol class="shots" aria-label="Sending a photo with Dost, start to finish">
+        <li class="shot">
+          <p class="timecode"><time datetime="22:47:05">22:47:05</time></p>
+          <div class="phone"><img src="img/02-tap-to-talk.webp" alt="Dost resting on Margaret’s iPhone, ready to listen. It says: try saying “Send a photo to David”." width="780" height="1696"></div>
+          <h3>You say what you want</h3>
+          <p class="subtitle">“Send a photo to David.”</p>
+          <p>In your own words. No menus to learn, no special phrases.</p>
+        </li>
+        <li class="shot">
+          <p class="timecode"><time datetime="22:47:18">22:47:18</time></p>
+          <div class="phone"><img src="img/03-permission.webp" alt="Dost asks first: “To show you where to tap, I need to see your screen. Only while I’m helping you. Say ‘stop’ and I stop looking.”" width="780" height="1696"></div>
+          <h3>Dost asks to look</h3>
+          <p class="subtitle">“Show Dost my screen.”</p>
+          <p>It only looks while it’s helping, and only after you say yes.</p>
+        </li>
+        <li class="shot">
+          <p class="timecode"><time datetime="22:47:36">22:47:36</time></p>
+          <div class="phone"><img src="img/05-guiding.webp" alt="A step at the top of the screen, over Margaret’s messages: “Tap the plus sign at the bottom left.” Step 2 of 4." width="780" height="1696"></div>
+          <h3>One step at a time</h3>
+          <p class="subtitle">“Tap the plus sign at the bottom left.”</p>
+          <p>Said out loud and shown at the top of your screen. Ask it to say it again as often as you like.</p>
+        </li>
+        <li class="shot">
+          <p class="timecode"><time datetime="22:49:02">22:49:02</time></p>
+          <div class="phone"><img src="img/06-done.webp" alt="The photo of the roses, sent to David. Dost says: “Your photo is on its way. Nicely done.”" width="780" height="1696"></div>
+          <h3>Done, by you</h3>
+          <p class="subtitle">“Your photo is on its way. Nicely done.”</p>
+          <p>You opened the chat, chose the photo and pressed send.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Scene 3: lights down -->
+    <section class="safety" id="safety" aria-labelledby="safety-title">
+      <div class="safety__head grid">
+        <div class="safety__orb" aria-hidden="true">
+          <span class="safety__glow"></span>
+          <img class="safety__img safety__img--open" src="img/orb-listening-1400.webp" alt="" width="1400" height="1400">
+          <img class="safety__img safety__img--closed" src="img/orb-eyes-closed-2048.webp" alt="" width="2048" height="2048">
+        </div>
+        <div class="safety__intro">
+          <h2 id="safety-title">Passwords and codes? <span class="tone">Dost closes its eyes.</span></h2>
+          <p class="lede">Dost only looks at your screen while it’s helping, and only after you allow it. When a password or a code comes up, it closes its eyes until you’re done.</p>
+        </div>
+      </div>
+
+      <ul class="proofs grid">
+        <li class="proof">
+          <div class="phone phone--crop"><img src="img/18-private-code.webp" alt="A bank asks for a six-digit code. Dost’s card at the top says: “Screen sharing paused. I’ve closed my eyes.”" width="780" height="1696"></div>
+          <h3>Eyes closed for codes</h3>
+          <p class="subtitle">“I’ve closed my eyes. Type your code, I’ll look again when you’re done.”</p>
+          <p>Screen sharing pauses until you say “done”.</p>
+        </li>
+        <li class="proof">
+          <div class="phone phone--crop"><img src="img/19-money-check.webp" alt="At a garden shop checkout, Dost’s card says: “This step spends money: £24.99 to Greenleaf Garden Shop. Only tap Pay if you meant to buy this.”" width="780" height="1696"></div>
+          <h3>A check before any payment</h3>
+          <p class="subtitle">“This step spends money: £24.99 to Greenleaf Garden Shop.”</p>
+          <p>Dost never pays for you. You decide whether to tap Pay.</p>
+        </li>
+        <li class="proof">
+          <div class="phone phone--crop"><img src="img/17-is-safe.webp" alt="Dost reads a parcel text and says: “This looks like a trick. Please don’t tap the link.” It lists why: it rushes you to pay, the link isn’t the real Royal Mail, and it comes from an unknown number." width="780" height="1696"></div>
+          <h3>Signs of a trick, pointed out</h3>
+          <p class="subtitle">“This looks like a trick. Please don’t tap the link.”</p>
+          <p>Ask “Is this message safe?” and Dost tells you what looks wrong.</p>
+        </li>
+      </ul>
+
+      <div class="stop grid">
+        <p class="stop__word" aria-hidden="true">“Stop.”</p>
+        <div class="stop__copy">
+          <h3>Say “stop” and Dost stops looking.</h3>
+          <p>At any moment, in the middle of anything. Or tap Stop at the top of your screen. You’re in charge, always.</p>
+        </div>
+      </div>
+
+      <aside class="fineprint grid" aria-labelledby="pictures-title">
+        <h3 id="pictures-title">What happens to pictures of your screen</h3>
+        <p>Dost only looks while it’s helping, after you allow it. To work out the next step, pictures of your screen go to Dost’s server and to Anthropic’s Claude AI. They aren’t kept. What you say is turned into words by your iPhone’s own speech recognition.</p>
+      </aside>
+    </section>
+
+    <!-- Scene 4: two rooms, split screen -->
+    <section class="families" id="families" aria-labelledby="families-title">
+      <div class="section-head grid">
+        <h2 id="families-title">Set it up once. <span class="tone">Dost takes the ‘how do I…?’ calls.</span></h2>
+        <p class="lede">Mum doesn’t need you to do it for her. She needs someone to show her the next step. Dost talks your parent through their own iPhone, one step at a time, and checks with them before any payment.</p>
+      </div>
+
+      <div class="split">
+        <figure class="split__panel split__panel--day">
+          <figcaption>
+            <span class="slug">Sunday · 15:20</span>
+            <strong>David sets Dost up on Mum’s iPhone.</strong>
+            He leaves her a note. It’s hers: she decides what it sees.
+          </figcaption>
+          <div class="phone"><img src="img/10-note.webp" alt="David’s note on Margaret’s iPhone: “Mum, I’ve set up Dost for you. It’s yours: you decide what it sees. Love, David.” Below it, Dost says: “You’re in charge. Always.”" width="780" height="1696"></div>
+        </figure>
+        <figure class="split__panel split__panel--night">
+          <figcaption>
+            <span class="slug">Thursday · 23:10</span>
+            <strong>Stuck together? Dost can FaceTime David.</strong>
+            He gets a message and can call her on FaceTime. He only sees what she chooses to share.
+          </figcaption>
+          <div class="phone"><img src="img/20-ask-family.webp" alt="Dost offers help from David: “We couldn’t finish it together. Shall I ask David?” with a green Ask David button." width="780" height="1696"></div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Scene 5: end credits -->
+    <section class="credits" id="asks" aria-labelledby="asks-title">
+      <div class="section-head section-head--centre">
+        <h2 id="asks-title">Things people ask <span class="script">out loud</span></h2>
+        <p class="lede">Any hour, in your own words. A few examples:</p>
+      </div>
+      <div class="roll" data-roll>
+        <div class="roll__window">
+          <div class="roll__track">
+            <ol class="roll__list">
+              <li><time>22:47</time><span>Send a photo to David.</span></li>
+              <li><time>22:52</time><span>Is this message safe?</span></li>
+              <li><time>22:58</time><span>Make the text bigger.</span></li>
+              <li><time>23:06</time><span>Turn the ringer back on.</span></li>
+              <li><time>23:15</time><span>Add Jean’s new number.</span></li>
+              <li><time>23:24</time><span>How do I reply to this email?</span></li>
+              <li><time>23:39</time><span>Find my photos from Sunday.</span></li>
+              <li><time>23:51</time><span>Make the screen less bright.</span></li>
+              <li><time>00:08</time><span>Set an alarm for seven.</span></li>
+              <li><time>07:12</time><span>Join the video call with my sister.</span></li>
+              <li><time>07:40</time><span>Where’s the app with the bus times?</span></li>
+              <li><time>08:05</time><span>Share this recipe with Pat.</span></li>
+              <li><time>08:30</time><span>Pay for the parking.</span></li>
+              <li class="roll__end"><time>09:41</time><span>“Good morning, Margaret.”</span></li>
+            </ol>
+          </div>
+        </div>
+        <button class="roll__toggle" type="button" hidden>Pause the credits</button>
+      </div>
+    </section>
+
+    <!-- Scene 6: subtitle tracks -->
+    <section class="langs" id="languages" aria-labelledby="langs-title">
+      <div class="langs__grid grid">
+        <div class="langs__copy">
+          <h2 id="langs-title">English first. <span class="tone">Ask for your language.</span></h2>
+          <p class="lede">Dost speaks English at launch. Tell us which language you’d like next. The ones people ask for most come first.</p>
+          <form class="waitlist waitlist--lang" novalidate data-success="We’ve noted {language}. We’ll email {email} if it’s added.">
+            <label class="field-label" for="lang-name">Which language?</label>
+            <input class="field" id="lang-name" name="language" type="text" list="lang-list" autocomplete="off" placeholder="For example, Türkçe" required>
+            <datalist id="lang-list">
+              <option value="Türkçe"><option value="Deutsch"><option value="Español"><option value="Français"><option value="Polski"><option value="Italiano"><option value="Português"><option value="Nederlands"><option value="Ελληνικά"><option value="Українська">
+            </datalist>
+            <label class="field-label" for="email-lang">Your email address</label>
+            <div class="field-row">
+              <input class="field" id="email-lang" name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" required>
+              <button class="btn" type="submit">Ask for it</button>
+            </div>
+            <p class="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <div class="tracks">
+          <p class="tracks__title" id="tracks-title">“One step at a time” in other languages</p>
+          <ul class="tracks__list" aria-labelledby="tracks-title">
+            <li class="track track--on"><span class="track__lang">English</span><span class="track__line">“One step at a time.”</span><span class="track__state">At launch</span></li>
+            <li><button class="track" type="button" data-lang="Türkçe"><span class="track__lang">Türkçe</span><span class="track__line" lang="tr">“Adım adım.”</span><span class="track__state">Ask for it</span></button></li>
+            <li><button class="track" type="button" data-lang="Deutsch"><span class="track__lang">Deutsch</span><span class="track__line" lang="de">“Schritt für Schritt.”</span><span class="track__state">Ask for it</span></button></li>
+            <li><button class="track" type="button" data-lang="Español"><span class="track__lang">Español</span><span class="track__line" lang="es">“Paso a paso.”</span><span class="track__state">Ask for it</span></button></li>
+            <li><button class="track" type="button" data-lang="Français"><span class="track__lang">Français</span><span class="track__line" lang="fr">“Pas à pas.”</span><span class="track__state">Ask for it</span></button></li>
+            <li><button class="track" type="button" data-lang="Polski"><span class="track__lang">Polski</span><span class="track__line" lang="pl">“Krok po kroku.”</span><span class="track__state">Ask for it</span></button></li>
+            <li><button class="track" type="button" data-lang="Italiano"><span class="track__lang">Italiano</span><span class="track__line" lang="it">“Un passo alla volta.”</span><span class="track__state">Ask for it</span></button></li>
+          </ul>
+          <p class="tracks__note">Dost means “friend” in Turkish.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scene 7: plain answers -->
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <div class="faq__grid grid">
+        <h2 id="faq-title">Plain answers.</h2>
+        <div class="faq__list">
+          <details>
+            <summary>When can I get Dost?</summary>
+            <p>Soon. Dost is coming to iPhone, in English first. Join the waitlist and we’ll email you when it’s ready.</p>
+          </details>
+          <details>
+            <summary>Does Dost see everything on my phone?</summary>
+            <p>No. It only looks at your screen while it’s helping, after you allow it. It closes its eyes for passwords and codes, and when you say “stop”, it stops looking.</p>
+          </details>
+          <details>
+            <summary>Where do the pictures of my screen go?</summary>
+            <p>To work out the next step, pictures of your screen go to Dost’s server and to Anthropic’s Claude AI. They aren’t kept. What you say is turned into words by your iPhone’s own speech recognition.</p>
+          </details>
+          <details>
+            <summary>Can Dost tap or pay for me?</summary>
+            <p>No. You do the tapping, and Dost shows you where. Before any step that spends money, it checks with you first.</p>
+          </details>
+          <details>
+            <summary>Is it for me, or for my mum or dad?</summary>
+            <p>Either. Some people set it up for themselves, others for a parent. Whoever uses it is in charge of it.</p>
+          </details>
+          <details>
+            <summary>How much will it cost?</summary>
+            <p>We haven’t set the price yet. People on the waitlist will hear first.</p>
+          </details>
+          <details>
+            <summary>Will it work on my iPhone?</summary>
+            <p>Dost is made for iPhone. We’ll share exactly which models it works with before launch.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- The end card -->
+    <section class="finale" aria-labelledby="finale-title">
+      <img class="finale__orb" src="img/orb-hello-640.webp" alt="" width="640" height="640">
+      <h2 id="finale-title">Be first to try Dost.</h2>
+      <p class="lede">Coming soon to iPhone, in English first.</p>
+      <form class="waitlist waitlist--centre" novalidate data-success="We’ll email {email} when Dost is ready for iPhone.">
+        <label class="field-label" for="email-end">Your email address</label>
+        <div class="field-row">
+          <input class="field" id="email-end" name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" required>
+          <button class="btn" type="submit">Join the waitlist</button>
+        </div>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer__bar">
+      <!-- TODO(links): Privacy, Terms and Contact are placeholders until the pages exist. -->
+      <nav aria-label="Legal and contact">
+        <ul>
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Terms</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </nav>
+      <p>© 2026 Dost. iPhone is a trademark of Apple Inc.</p>
+    </div>
+    <p class="footer__mark" role="img" aria-label="Dost">Dost</p>
+  </footer>
+</body>
+</html>

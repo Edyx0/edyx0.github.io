@@ -1,0 +1,315 @@
+---
+import DostLayout from '../../layouts/DostLayout.astro';
+
+// Where sign-ups are POSTed as JSON: { email, language?, source }.
+// Unset means sign-ups are closed: the form says so instead of pretending to succeed.
+const endpoint = import.meta.env.PUBLIC_DOST_WAITLIST_ENDPOINT?.trim() || '';
+
+// Codes match dost-server's language requests (LANG_CODES); "other" is sent as "other:<name>".
+const languages = [
+  ['tr', 'Türkçe', 'Turkish'], ['de', 'Deutsch', 'German'], ['es', 'Español', 'Spanish'],
+  ['fr', 'Français', 'French'], ['it', 'Italiano', 'Italian'], ['pt', 'Português', 'Portuguese'],
+  ['nl', 'Nederlands', 'Dutch'], ['pl', 'Polski', 'Polish'], ['ru', 'Русский', 'Russian'],
+  ['uk', 'Українська', 'Ukrainian'], ['ar', 'العربية', 'Arabic'], ['hi', 'हिन्दी', 'Hindi'],
+  ['zh', '中文', 'Chinese'], ['ja', '日本語', 'Japanese'], ['ko', '한국어', 'Korean'],
+];
+---
+
+<DostLayout
+  title="Join the Dost waitlist"
+  description="Dost is coming soon to iPhone, in English first. Leave your email and we’ll write when it’s on the App Store."
+  showJoin={false}
+  showHeader={false}
+  minimalFooter={true}
+>
+  <section class="signup" aria-labelledby="signup-title" data-signup>
+    <div class="wrap signup-stack">
+      <figure class="signup-stage" aria-hidden="true">
+        <div class="signup-orb">
+          <div class="sunlight">
+            <div class="light-field"></div>
+            <div class="backlight"></div>
+            <svg class="rings" viewBox="-1000 -1000 2000 2000" focusable="false">
+              <circle r="236" /><circle r="380" /><circle r="608" /><circle r="973" />
+            </svg>
+          </div>
+          <img class="orb-listening" src="/dost/img/orb-listening-800.webp" width="800" height="800" alt="" fetchpriority="high" />
+          <img class="orb-happy" src="/dost/img/orb-happy-800.webp" width="800" height="800" alt="" loading="lazy" />
+        </div>
+
+        <div class="island-figure">
+          <div class="island-wrap"><div class="island">
+            <div class="island-top">
+              <img class="island-orb" src="/dost/img/orb-listening-320.webp" width="320" height="320" alt="" data-island-orb />
+              <p class="island-count" data-island-count>Step 1 of 1</p>
+            </div>
+            <p class="island-step" data-island-step>Leave your email, and I’ll write when I’m&nbsp;ready.</p>
+          </div></div>
+        </div>
+      </figure>
+
+      <div class="signup-copy">
+        <h1 id="signup-title" class="display signup-title">
+          Be first to try <span class="script">Dost.</span>
+        </h1>
+        <p class="lead signup-lead">Dost is coming soon to iPhone, in English first. Leave your email and we’ll write when it’s on the App&nbsp;Store.</p>
+
+        <form class="wl-form wl-form--inline" data-waitlist data-endpoint={endpoint} method="post" action={endpoint || undefined} novalidate>
+          <div class="wl-field">
+            <label class="wl-label" for="wl-email">Your email</label>
+            <div class="wl-row">
+              <input class="wl-input" id="wl-email" name="email" type="email" inputmode="email" autocomplete="email"
+                     autocapitalize="off" spellcheck="false" maxlength="254" placeholder="name@example.com" required
+                     aria-describedby="wl-email-error" />
+              <button class="btn btn-go wl-submit" type="submit">Join the waitlist</button>
+            </div>
+            <p class="wl-error" id="wl-email-error" hidden></p>
+          </div>
+
+          <p class="wl-status" role="alert" data-status hidden></p>
+        </form>
+
+        <div class="wl-done" data-done hidden>
+          <p class="wl-tag">On the list</p>
+          <h2 class="h2" tabindex="-1" data-done-title>You’re on the list. Nicely <span class="script">done.</span></h2>
+          <p class="wl-done-copy">We’ll write to <strong data-done-email></strong> when Dost is on the App&nbsp;Store.</p>
+
+          <form class="wl-lang-card" data-lang-form novalidate>
+            <div class="wl-field">
+              <label class="wl-label" for="wl-language">
+                Would you like Dost in another language?<span class="wl-optional">Optional</span>
+              </label>
+              <p class="wl-hint" id="wl-language-hint">Tell us yours and we’ll write when Dost speaks&nbsp;it.</p>
+              <div class="wl-lang-row">
+                <select class="wl-select" id="wl-language" name="language" aria-describedby="wl-language-hint wl-language-error">
+                  <option value="">Choose a language…</option>
+                  {languages.map(([code, native, english]) => (
+                    <option value={code} lang={code}>{native} · {english}</option>
+                  ))}
+                  <option value="other">Another language</option>
+                </select>
+                <button class="btn btn-go wl-lang-submit" type="submit">Request language</button>
+              </div>
+              <p class="wl-error" id="wl-language-error" hidden></p>
+            </div>
+
+            <div class="wl-field" data-other hidden>
+              <label class="wl-label" for="wl-other">Which language?</label>
+              <input class="wl-input" id="wl-other" name="other" type="text" maxlength="40" autocomplete="off"
+                     placeholder="For example, Punjabi" aria-describedby="wl-other-error" />
+              <p class="wl-error" id="wl-other-error" hidden></p>
+            </div>
+
+            <p class="wl-status" role="alert" data-lang-status hidden></p>
+          </form>
+
+          <p class="wl-done-language" data-done-language hidden></p>
+          <p class="wl-done-link"><a class="text-link" href="/dost/">See how Dost works</a></p>
+        </div>
+
+        <p class="wl-alt" data-alt><a class="text-link" href="/dost/">See how Dost works</a></p>
+      </div>
+    </div>
+  </section>
+</DostLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-waitlist]');
+  const langForm = document.querySelector<HTMLFormElement>('[data-lang-form]');
+  const section = document.querySelector<HTMLElement>('[data-signup]');
+
+  if (form && section) {
+    const email = form.querySelector<HTMLInputElement>('#wl-email')!;
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const done = section.querySelector<HTMLElement>('[data-done]')!;
+    const alt = section.querySelector<HTMLElement>('[data-alt]');
+    const getEndpoint = () => form.dataset.endpoint?.trim() ?? '';
+
+    const language = langForm?.querySelector<HTMLSelectElement>('#wl-language');
+    const otherField = langForm?.querySelector<HTMLElement>('[data-other]');
+    const other = langForm?.querySelector<HTMLInputElement>('#wl-other');
+    const langStatus = langForm?.querySelector<HTMLElement>('[data-lang-status]');
+    const langSubmit = langForm?.querySelector<HTMLButtonElement>('button[type="submit"]');
+    const doneLanguage = section.querySelector<HTMLElement>('[data-done-language]');
+
+    // Same shape the Dost server accepts: something@something.tld, no spaces, at most 254 characters.
+    const EMAIL = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
+    // Letters (any script), marks, spaces, apostrophes and hyphens, 1–40 characters, at least one letter.
+    const OTHER = /^(?=.*\p{L})[\p{L}\p{M} '’-]{1,40}$/u;
+
+    let joinedEmail = '';
+
+    const errorFor = (el: HTMLElement) => document.getElementById(`${el.id}-error`);
+    const setError = (el: HTMLElement, message: string) => {
+      const box = errorFor(el);
+      if (!box) return;
+      box.textContent = message;
+      box.hidden = !message;
+      if (message) el.setAttribute('aria-invalid', 'true');
+      else el.removeAttribute('aria-invalid');
+    };
+
+    const checkEmail = () => {
+      const v = email.value.trim();
+      if (!v) return 'Please enter your email address.';
+      if (v.length > 254 || !EMAIL.test(v)) return 'That email address doesn’t look quite right. Please check it, for example name@example.com.';
+      return '';
+    };
+
+    let tried = false;
+    const validateEmail = () => {
+      const msg = checkEmail();
+      setError(email, msg);
+      return msg ? email : null;
+    };
+
+    form.addEventListener('input', () => { if (tried) validateEmail(); });
+
+    const showStatus = (el: HTMLElement, message: string) => {
+      el.textContent = message;
+      el.hidden = false;
+    };
+
+    const succeed = (address: string) => {
+      joinedEmail = address;
+      form.hidden = true;
+      if (alt) alt.hidden = true;
+      section.classList.add('is-joined');
+      section.querySelector('[data-done-email]')!.textContent = address;
+      section.querySelector('[data-island-count]')!.textContent = 'Done';
+      section.querySelector('[data-island-step]')!.textContent = 'You’re on the list. Nicely done.';
+      section.querySelector<HTMLImageElement>('[data-island-orb]')!.src = '/dost/img/orb-happy-320.webp';
+      done.hidden = false;
+      section.querySelector<HTMLElement>('[data-done-title]')!.focus();
+    };
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      tried = true;
+      status.hidden = true;
+      const invalid = validateEmail();
+      if (invalid) {
+        invalid.focus();
+        return;
+      }
+      const endpoint = getEndpoint();
+      if (!endpoint) {
+        showStatus(status, 'Sign-ups aren’t open yet. Please come back soon.');
+        return;
+      }
+
+      const address = email.value.trim();
+      const payload = {
+        email: address,
+        source: 'edizyl.com/dost/signup',
+      };
+
+      submit.disabled = true;
+      submit.setAttribute('aria-busy', 'true');
+      submit.textContent = 'Joining…';
+      try {
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        if (response.ok) {
+          succeed(address);
+          return;
+        }
+        if (response.status === 429) showStatus(status, 'That’s a lot of tries from here. Please wait a few minutes and try again.');
+        else if (response.status >= 400 && response.status < 500) showStatus(status, 'We couldn’t add that address. Please check it and try again.');
+        else showStatus(status, 'Something went wrong on our side. Please try again in a minute.');
+      } catch {
+        showStatus(status, 'We couldn’t reach the waitlist. Please check your connection and try again.');
+      } finally {
+        submit.disabled = false;
+        submit.removeAttribute('aria-busy');
+        submit.textContent = 'Join the waitlist';
+      }
+    });
+
+    if (langForm && language && otherField && other && langStatus && langSubmit && doneLanguage) {
+      let langTried = false;
+
+      const validateLang = (): HTMLElement | null => {
+        if (!language.value) {
+          setError(language, 'Please choose a language first.');
+          setError(other, '');
+          return language;
+        }
+        setError(language, '');
+        if (language.value === 'other') {
+          const v = other.value.trim();
+          if (!v) {
+            setError(other, 'Please write the language you’d like.');
+            return other;
+          }
+          if (!OTHER.test(v)) {
+            setError(other, 'Please use letters only, up to 40 of them.');
+            return other;
+          }
+        }
+        setError(other, '');
+        return null;
+      };
+
+      language.addEventListener('change', () => {
+        otherField.hidden = language.value !== 'other';
+        if (langTried) validateLang();
+      });
+      other.addEventListener('input', () => { if (langTried) validateLang(); });
+
+      langForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        langTried = true;
+        langStatus.hidden = true;
+        const invalid = validateLang();
+        if (invalid) {
+          invalid.focus();
+          return;
+        }
+        const endpoint = getEndpoint();
+        if (!endpoint) {
+          showStatus(langStatus, 'Sign-ups aren’t open yet. Please come back soon.');
+          return;
+        }
+
+        const chosenCode = language.value === 'other' ? `other:${other.value.trim()}` : language.value;
+        const chosenLabel = language.value === 'other'
+          ? other.value.trim()
+          : language.selectedOptions[0].textContent!.split(' · ')[0];
+
+        langSubmit.disabled = true;
+        langSubmit.setAttribute('aria-busy', 'true');
+        langSubmit.textContent = 'Saving…';
+        try {
+          const response = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({
+              email: joinedEmail,
+              language: chosenCode,
+              source: 'edizyl.com/dost/signup#language',
+            }),
+          });
+          if (response.ok) {
+            langForm.hidden = true;
+            doneLanguage.textContent = `We’ve noted ${chosenLabel}, and we’ll tell you when Dost speaks it.`;
+            doneLanguage.hidden = false;
+            return;
+          }
+          if (response.status === 429) showStatus(langStatus, 'That’s a lot of tries from here. Please wait a few minutes and try again.');
+          else showStatus(langStatus, 'Something went wrong saving your language. Please try again in a minute.');
+        } catch {
+          showStatus(langStatus, 'We couldn’t reach the waitlist. Please check your connection and try again.');
+        } finally {
+          langSubmit.disabled = false;
+          langSubmit.removeAttribute('aria-busy');
+          langSubmit.textContent = 'Request language';
+        }
+      });
+    }
+  }
+</script>

@@ -1,0 +1,48 @@
+/* Dost brand tokens: fonts and colours from the iPhone app (Dost/App/Design/Theme.swift).
+   Import with <link rel="stylesheet" href="../../brand/tokens.css"> (paths are relative to this file). */
+
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("/dost/fonts/AtkinsonHyperlegibleNext.woff") format("woff");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Afacad";
+  src: url("/dost/fonts/Afacad.woff") format("woff");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Damion";
+  src: url("/dost/fonts/Damion-Regular.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Brand colours (exact app values) */
+  --dost-ink: #452b2b;
+  --dost-cocoa: #1e1413;
+  --dost-vermilion: #ed3928;
+  --dost-green: #267a68;
+  --dost-bisque: #ffe0c9;
+  --dost-peach: #ffd3b6;
+  --dost-cream: #fff1e6;
+  --dost-white: #ffffff;
+
+  /* Orb gradient stops, for glows and illustration */
+  --orb-1: #fff4ec;
+  --orb-2: #ffcfb0;
+  --orb-3: #f46a45;
+  --orb-4: #ed3928;
+  --orb-5: #b9271c;
+
+  /* Type families */
+  --font-ui: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-caption: "Afacad", "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  --font-script: "Damion", "Snell Roundhand", cursive;
+}

@@ -1,0 +1,971 @@
+---
+import 'lenis/dist/lenis.css';
+import '../../styles/dost-site.css';
+
+const endpoint = import.meta.env.PUBLIC_DOST_WAITLIST_ENDPOINT?.trim() || '';
+
+const steps = [
+  {
+    img: '/dost/img/screen-04-plan.webp',
+    tilt: '-1.3deg',
+    noteTilt: '-2deg',
+    note: 'or say it your own way',
+    title: 'Say what you want to do.',
+    text: '“Send a photo to David.” No menus, no jargon. Dost tells you how many steps it takes.',
+    alt: 'Dost’s plan for sending David a photo in four steps: open David’s chat, tap the plus, choose the photo, press send.',
+    mark: 'M16 152 C42 145 142 143 196 151 C214 155 214 196 188 202 C136 209 42 208 16 200 C4 196 4 159 18 152',
+  },
+  {
+    img: '/dost/img/screen-03-permission.webp',
+    tilt: '0.9deg',
+    noteTilt: '1.5deg',
+    note: 'nothing until you say yes',
+    title: 'Dost looks, with your permission.',
+    text: 'It asks before it looks at your screen, and only looks while it’s helping.',
+    alt: 'Dost asking permission: “To show you where to tap, I need to see your screen. Only while I’m helping you.” with a Show Dost my screen button.',
+    mark: 'M20 382 C48 374 152 373 206 379 C226 383 227 424 202 431 C150 438 52 437 22 430 C6 426 6 389 22 382',
+  },
+  {
+    img: '/dost/img/screen-05-guiding.webp',
+    tilt: '-0.8deg',
+    noteTilt: '-1.5deg',
+    note: 'just this one, for now',
+    title: 'One step at a time.',
+    text: 'Out loud, and at the top of your screen, over whatever app you’re using.',
+    alt: 'Messages on iPhone with Dost’s step card at the top: “Step 2 of 4. Tap the plus sign at the bottom left.”',
+    mark: 'M20 443 C31 437 44 442 46 455 C48 468 33 476 21 472 C9 468 8 449 21 443',
+    hasTapGlow: true,
+  },
+  {
+    img: '/dost/img/screen-06-done.webp',
+    tilt: '1.2deg',
+    noteTilt: '2deg',
+    note: 'all you',
+    titleHtml: 'Nicely <span class="script">done.</span>',
+    text: 'You did it yourself. Dost only showed you where.',
+    alt: 'A polaroid of red roses marked Sent and Dost smiling: “Your photo is on its way. Nicely done.”',
+    mark: 'M84 334 C122 332 162 334 198 331',
+  },
+];
+
+const tearLanguages = [
+  ['Türkçe', 'tr', '0.8deg'],
+  ['Español', 'es', '-0.8deg'],
+  ['Polski', 'pl', '1.4deg'],
+  ['Deutsch', 'de', '-1.3deg'],
+  ['Français', 'fr', '0.8deg'],
+  ['Italiano', 'it', '-0.9deg'],
+  ['Português', 'pt', '1.3deg'],
+  ['Another', '', '-1.2deg'],
+];
+
+const faqs = [
+  {
+    q: 'What does Dost see, and what happens to it?',
+    a: 'Only your screen, only while it’s helping you, and only after you’ve said yes. Pictures of your screen go to Dost’s server and to Anthropic’s Claude AI to work out the next step, and aren’t kept. What you say is turned into words by your iPhone’s own speech recognition.',
+    open: true,
+  },
+  {
+    q: 'Will it tap or pay for things for me?',
+    a: 'No. Dost shows you where to tap, and you do the tapping, so you stay in control. Before any step that spends money, Dost stops and checks with you first.',
+  },
+  {
+    q: 'What about passwords and bank codes?',
+    a: 'Dost closes its eyes. Whenever a password or code is on the screen, screen sharing pauses until you say you’re done.',
+  },
+  {
+    q: 'Can I set it up for my mum or dad?',
+    a: 'Yes. Set it up together on their iPhone and leave a short note on the screen. They stay in charge of what Dost sees, and if you’re both stuck, Dost can message you so you can help on FaceTime.',
+  },
+  {
+    q: 'How do I make it stop?',
+    a: 'Say “stop” at any moment, or tap Stop on the card at the top of your screen. Dost stops looking straight away.',
+  },
+  {
+    q: 'Which iPhones will it work on?',
+    a: 'Dost is made for iPhone. We’ll share the exact supported models and iOS versions when it launches on the App Store.',
+  },
+  {
+    q: 'When can I get it, and what will it cost?',
+    a: 'Soon, on the App Store, in English first. Join the waitlist and you’ll hear the day it’s ready.',
+  },
+];
+---
+
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dost — Ask out loud. Dost shows you the next step.</title>
+  <meta name="description" content="Dost is a patient friend for your iPhone. Say what you want to do, and Dost shows you where to tap, one step at a time, out loud and at the top of your screen." />
+  <meta name="theme-color" content="#ffffff" />
+  <meta name="color-scheme" content="light" />
+  <link rel="icon" type="image/png" href="/dost/launch/signal/img/favicon-64.png" />
+  <link rel="shortcut icon" type="image/png" href="/dost/launch/signal/img/favicon-64.png" />
+  <link rel="apple-touch-icon" href="/dost/launch/after-dark/img/icon-180.png" />
+  <link rel="preload" href="/dost/fonts/AtkinsonHyperlegibleNext.woff" as="font" type="font/woff" crossorigin />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Dost" />
+  <meta property="og:title" content="Dost — Ask out loud. Dost shows you the next step." />
+  <meta property="og:description" content="A patient friend for your iPhone. One step at a time, out loud and at the top of your screen. Coming soon." />
+  <meta property="og:image" content="/dost/img/direction-a-good-morning.webp" />
+  <script is:inline>
+    if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      document.documentElement.classList.add('motion');
+    }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+
+  <header class="masthead is-top" id="top" data-header>
+    <div class="wrap masthead__row">
+      <a class="wordmark" href="#top" aria-label="Dost, back to the top">Dost</a>
+      <nav class="masthead__nav" aria-label="Main">
+        <ul>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#safety">Safety</a></li>
+          <li><a href="#families">For families</a></li>
+          <li><a href="#faq">Questions</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn--sm" href="/dost/signup/">Join the waitlist</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 1. HERO: Good Morning sunrise + Plain Dynamic Island morph -> Expanded Step Card + Fridge Notes pen callouts -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap grid12 hero__grid">
+        <div class="hero__copy">
+          <p class="hero__greeting" data-greeting>Good morning.</p>
+          <h1 id="hero-title" class="display hero__title">
+            <span class="line">Ask out loud.</span>
+            <span class="line line--soft">Dost shows you <span class="nowrap hero__under">the next step.<svg class="pen-svg pen-svg--under" viewBox="0 0 420 34" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" class="draw-path" d="M6 16 C92 22 198 14 294 18 C346 20 390 21 412 19" /></svg></span></span>
+          </h1>
+          <p class="lead hero__lead">A patient friend for your iPhone. Say what you want to do, and Dost shows you where to tap, one step at a&nbsp;time.</p>
+
+          <form class="hero__form" data-waitlist-form data-endpoint={endpoint} data-source="dost-hero" novalidate>
+            <label class="field-label" for="email-hero">Your email</label>
+            <div class="field-row">
+              <input class="field" id="email-hero" name="email" type="email" inputmode="email" autocomplete="email"
+                     autocapitalize="off" spellcheck="false" maxlength="254" placeholder="name@example.com" required
+                     aria-describedby="hero-hint hero-msg" />
+              <button class="btn" type="submit">Join the waitlist</button>
+            </div>
+            <p class="form-hint" id="hero-hint">Coming soon to iPhone, in English first.</p>
+            <p class="form-msg" id="hero-msg" data-msg role="status" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <figure class="hero__stage">
+          <div class="sunlight" aria-hidden="true">
+            <div class="sunlight__field"></div>
+            <div class="sunlight__core"></div>
+            <svg class="sunlight__rings" viewBox="-1000 -1000 2000 2000" focusable="false">
+              <circle r="240" /><circle r="390" /><circle r="610" /><circle r="920" />
+            </svg>
+          </div>
+
+          <div class="hero__compose">
+            <!-- Starts as a plain Dynamic Island pill, then blooms outward into the full step card -->
+            <div class="island hero__island" role="img" aria-label="Dost’s step card at the top of the screen: Step 2 of 4. Tap the plus sign at the bottom left. Buttons: Say it again, and Stop.">
+              <div class="island__top">
+                <img class="island__orb" src="/dost/img/orb-listening-320.webp" width="320" height="320" alt="" fetchpriority="high" />
+                <p class="island__count">Step 2 of 4</p>
+              </div>
+              <p class="island__step">Tap the plus sign at the bottom&nbsp;left</p>
+              <div class="island__actions" aria-hidden="true">
+                <span class="island__pill island__pill--soft">Say it again</span>
+                <span class="island__pill island__pill--dark">Stop</span>
+              </div>
+            </div>
+
+            <!-- Fridge Notes curved pen arrow + handwritten margin label -->
+            <svg class="hero__arrow-top" viewBox="0 0 60 44" aria-hidden="true" focusable="false">
+              <path pathLength="1" class="draw-path" d="M52 12 C34 8 18 14 4 22 M14 14 L4 22 L15 28" />
+            </svg>
+            <p class="pen-note hero__note-top" aria-hidden="true">the next step, right at the top of your screen</p>
+
+            <div class="hero__phone-wrap">
+              <div class="device"><div class="phone"><div class="phone__screen">
+                <img src="/dost/img/screen-05-guiding.webp" width="720" height="1565" fetchpriority="high"
+                     alt="Messages on iPhone, with David’s chat open and the plus button at the bottom left." />
+                <!-- Clean Messages header masking the static card underneath so only the plain Dynamic Island shows before expansion -->
+                <div class="phone__topbar" aria-hidden="true">
+                  <div class="phone__status">
+                    <span>9:41</span>
+                    <span class="phone__status-icons"><i class="sig"></i><i class="bat"></i></span>
+                  </div>
+                  <div class="phone__contact">
+                    <span class="phone__avatar">D</span>
+                    <span class="phone__contact-name">David</span>
+                  </div>
+                </div>
+              </div></div></div>
+
+              <!-- Hand-drawn vermilion loop + Signal tap-ring pulse on the + button + arrow down to "tap here" -->
+              <span class="hero__tap-pulse" aria-hidden="true"></span>
+              <svg class="hero__tap-svg" viewBox="0 0 300 628" aria-hidden="true" focusable="false">
+                <path pathLength="1" class="draw-path" d="M24 554 C37 547 52 553 54 567 C56 581 38 590 25 585 C12 580 11 560 25 554" />
+                <path pathLength="1" class="draw-path" d="M98 654 C76 644 54 622 41 593 M35 606 L41 593 L52 600" />
+              </svg>
+              <p class="pen-note hero__note-tap" aria-hidden="true">tap here</p>
+            </div>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 2. HOW IT WORKS: Good Morning's 4-phone flow + subtle tilts + Shantell Sans margin notes -->
+    <section class="how" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="grid12 section-head" data-reveal>
+          <h2 id="how-title" class="h2 section-head__title">One step. <span class="soft">Then the&nbsp;next.</span></h2>
+          <p class="lead section-head__lead">Dost works like a patient friend sitting beside you. You say what you want. It looks, if you let it. Then it shows you one step at a time, at your&nbsp;pace.</p>
+        </div>
+
+        <ol class="flow" aria-label="Sending a photo to David in four steps">
+          {steps.map((step, i) => (
+            <li class="flow__step" data-reveal>
+              <div class="flow__visual" style={`--tilt: ${step.tilt}`}>
+                <div class="device"><div class="phone">
+                  <img src={step.img} width="720" height="1565" loading="lazy" alt={step.alt} />
+                  {step.hasTapGlow && <span class="tap-light" aria-hidden="true"></span>}
+                </div></div>
+                <svg class="pen-svg" viewBox="0 0 240 502" aria-hidden="true" focusable="false">
+                  <path pathLength="1" class="draw-path" d={step.mark} />
+                </svg>
+              </div>
+              <p class="pen-note flow__pen-note" style={`--note-tilt: ${step.noteTilt}`} aria-hidden="true">{step.note}</p>
+              <div class="flow__body">
+                <span class="flow__n" aria-hidden="true">{i + 1}</span>
+                {step.titleHtml ? <h3 class="h3" set:html={step.titleHtml} /> : <h3 class="h3">{step.title}</h3>}
+                <p>{step.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE STEP CARD: Good Morning centerpiece + pill-open scroll choreography -->
+    <section class="moment" aria-labelledby="moment-title">
+      <div class="wrap">
+        <div class="moment__head" data-reveal>
+          <h2 id="moment-title" class="h2">Each step, right where you’re&nbsp;looking.</h2>
+          <p class="lead">Dost says each step out loud and shows it at the top of your screen, over whatever app you’re in. You tap, and Dost moves on to the next&nbsp;one.</p>
+        </div>
+
+        <div class="moment__stage" data-reveal>
+          <div class="sunlight" aria-hidden="true">
+            <div class="sunlight__field"></div>
+            <div class="sunlight__core"></div>
+          </div>
+
+          <div class="moment__card-wrap">
+            <div class="island" data-island aria-live="polite">
+              <div class="island__top">
+                <img class="island__orb" src="/dost/img/orb-listening-320.webp" width="320" height="320" alt="" data-island-orb />
+                <p class="island__count" data-island-count>Step 2 of 4</p>
+              </div>
+              <p class="island__step" data-island-step>Tap the plus sign at the bottom&nbsp;left</p>
+              <div class="island__actions" aria-hidden="true">
+                <span class="island__pill island__pill--soft" data-pill-a>Say it again</span>
+                <span class="island__pill island__pill--dark" data-pill-b>Stop</span>
+              </div>
+            </div>
+
+            <svg class="moment__pointer-arrow" viewBox="0 0 36 28" aria-hidden="true" focusable="false">
+              <path pathLength="1" class="draw-path" d="M32 6 C20 6 12 10 3 16 M12 10 L3 16 L13 21" />
+            </svg>
+            <p class="pen-note moment__pointer" aria-hidden="true">the card from the top of your screen, shown larger</p>
+          </div>
+
+          <div class="moment__controls">
+            <span class="pen-note moment__try" aria-hidden="true">try it</span>
+            <button class="text-btn" type="button" data-island-next>Show the next step</button>
+          </div>
+
+          <p class="caption moment__says-label">You can say, at any step:</p>
+          <ul class="moment__says">
+            <li>“Say it again.”</li>
+            <li>“Show me where.”</li>
+            <li>“Stop.”</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SAFETY & HOUSE RULES: Crisp editorial + Fridge Notes annotated proof screens -->
+    <section class="safety" id="safety" aria-labelledby="safety-title">
+      <div class="wrap grid12 safety__grid">
+        <div class="safety__copy" data-reveal>
+          <h2 id="safety-title" class="h2">You’re in charge. <span class="soft">Always.</span></h2>
+          <p class="lead">It’s your phone. These are the rules Dost keeps on it, every&nbsp;time.</p>
+
+          <ul class="rules">
+            <li>
+              <svg class="rules__check" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="3" y="4" width="30" height="30" /><path d="M9 20c3 3 5 6 7 9 5-10 12-19 21-25" /></svg>
+              <div>
+                <h3 class="h3">I close my eyes for passwords and codes.</h3>
+                <p>When a password or code is on the screen, Dost stops looking until you say you’re&nbsp;done.</p>
+              </div>
+            </li>
+            <li>
+              <svg class="rules__check" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="3" y="4" width="30" height="30" /><path d="M9 20c3 3 5 6 7 9 5-10 12-19 21-25" /></svg>
+              <div>
+                <h3 class="h3">I check with you before any payment.</h3>
+                <p>If a step spends money, Dost stops, tells you how much and to whom, and waits. It never pays for&nbsp;you.</p>
+              </div>
+            </li>
+            <li>
+              <svg class="rules__check" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="3" y="4" width="30" height="30" /><path d="M9 20c3 3 5 6 7 9 5-10 12-19 21-25" /></svg>
+              <div>
+                <h3 class="h3">I point out the signs of a scam.</h3>
+                <p>Ask “is this message safe?” and Dost names what looks wrong, in plain&nbsp;words.</p>
+              </div>
+            </li>
+          </ul>
+
+          <div class="privacy-box">
+            <h3>What happens to the pictures of your screen</h3>
+            <p>Dost only looks while it’s helping, after you allow it. Pictures of your screen go to Dost’s server and to Anthropic’s Claude AI to work out the next step, and aren’t kept. Speech is turned into words by your iPhone’s own speech recognition.</p>
+          </div>
+        </div>
+
+        <div class="proofs">
+          <figure class="proof" data-reveal>
+            <div class="proof__frame proof__frame--code" style="--tilt: 1.4deg">
+              <img src="/dost/img/screen-18-private-code.webp" width="720" height="1565" loading="lazy"
+                   alt="On a bank code screen, Dost’s card says: Screen sharing paused. I’ve closed my eyes. Type your code. I’ll look again when you’re done." />
+              <svg class="pen-svg" viewBox="0 0 300 212" aria-hidden="true" focusable="false">
+                <path pathLength="1" class="draw-path" d="M22 60 C28 44 64 42 74 64 C82 84 64 104 42 102 C18 100 12 76 24 58" />
+              </svg>
+            </div>
+            <figcaption class="pen-note proof__note" style="--note-tilt: 2deg">eyes shut while you type a code</figcaption>
+          </figure>
+
+          <figure class="proof" data-reveal>
+            <div class="proof__frame proof__frame--money" style="--tilt: -1.1deg">
+              <img src="/dost/img/screen-19-money-check.webp" width="720" height="1565" loading="lazy"
+                   alt="At checkout, Dost’s card says: This step spends money: £24.99 to Greenleaf Garden Shop. Only tap Pay if you meant to buy this." />
+              <svg class="pen-svg" viewBox="0 0 300 248" aria-hidden="true" focusable="false">
+                <path pathLength="1" class="draw-path" d="M72 60 C114 48 242 50 264 68 C275 78 265 98 240 102 C184 108 104 104 72 93 C58 87 60 66 76 59" />
+              </svg>
+            </div>
+            <figcaption class="pen-note proof__note" style="--note-tilt: -1.5deg">asks before you pay</figcaption>
+          </figure>
+
+          <figure class="proof" data-reveal>
+            <div class="proof__frame proof__frame--scam" style="--tilt: 0.9deg">
+              <img src="/dost/launch/fridge-notes/assets/screens/17-is-safe.webp" width="720" height="1565" loading="lazy"
+                   alt="Dost checking a suspicious message: This looks like a trick. Please don’t tap the link, listing three plain-English warning signs." />
+              <svg class="pen-svg" viewBox="0 0 300 316" aria-hidden="true" focusable="false">
+                <path pathLength="1" class="draw-path" d="M312 192 C304 226 286 248 256 262 M266 250 L256 262 L270 264" />
+              </svg>
+            </div>
+            <figcaption class="pen-note proof__note" style="--note-tilt: 1.5deg">the warning signs, in plain words</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. MONUMENTAL STOP BEAT: After Dark deliberate typographic bleed + scroll-linked shift -->
+    <section class="stop-band" data-stop-band aria-labelledby="stop-title">
+      <div class="wrap grid12 stop-band__grid">
+        <div class="stop-band__copy" data-reveal>
+          <h2 id="stop-title" class="h2">Say “stop” and Dost stops&nbsp;looking.</h2>
+          <p>At any moment, in the middle of anything. Or tap Stop at the top of your screen. You’re in charge,&nbsp;always.</p>
+        </div>
+        <p class="stop-band__word" data-stop-word aria-hidden="true">“Stop.”</p>
+      </div>
+    </section>
+
+    <!-- 6. URGENT SCAM WARNING BEAT: Signal's thematic committed Vermilion -->
+    <section class="scam-band" aria-labelledby="scam-title">
+      <div class="wrap grid12 scam-band__grid">
+        <div class="scam-band__copy" data-reveal>
+          <h2 id="scam-title" class="h2">Is this message safe? <span class="cocoa-line">Ask Dost.</span></h2>
+          <p class="lead">Dost reads it with you and names what looks wrong: a rush to pay, a link that isn’t the real company, or a number you don’t&nbsp;know.</p>
+          <div class="scam-pill">
+            <img src="/dost/img/orb-suspicious-320.webp" width="320" height="320" alt="" loading="lazy" />
+            <span>“This looks like a trick. Please don’t tap the link.”</span>
+          </div>
+        </div>
+
+        <div class="scam-band__stage" data-reveal>
+          <div class="scam-band__phone">
+            <div class="device"><div class="phone">
+              <img src="/dost/launch/fridge-notes/assets/screens/17-is-safe.webp" width="720" height="1565" loading="lazy"
+                   alt="Dost’s scam check screen showing a suspicious delivery text and three plain-English warning signs." />
+            </div></div>
+          </div>
+          <div class="scam-band__callout" aria-hidden="true">
+            <svg class="scam-band__arrow" viewBox="0 0 54 38" focusable="false">
+              <path pathLength="1" class="draw-path" d="M48 10 C32 8 18 14 4 24 M15 17 L4 24 L16 29" />
+            </svg>
+            <p class="pen-note scam-band__note">flags the rush, the link &amp; the sender</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FOR FAMILIES: Fridge Notes halftone dot backdrop + handwritten note + orb sticker -->
+    <section class="families" id="families" aria-labelledby="families-title">
+      <div class="wrap grid12 families__grid">
+        <div class="families__art" data-reveal>
+          <figure class="family-note">
+            <blockquote>
+              <p>Mum — I’ve set up Dost for you. It’s yours: you decide what it sees.</p>
+            </blockquote>
+            <figcaption class="family-note__sig">Love, David</figcaption>
+          </figure>
+
+          <div class="family-phone">
+            <div class="device"><div class="phone">
+              <img src="/dost/img/screen-20-ask-family.webp" width="720" height="1565" loading="lazy"
+                   alt="Dost offering to ask David: We couldn’t finish it together. Shall I ask David? He’ll get a message and can call you on FaceTime." />
+            </div></div>
+            <svg class="pen-svg" viewBox="0 0 266 556" aria-hidden="true" focusable="false">
+              <path pathLength="1" class="draw-path" d="M214 584 C206 554 198 510 184 446 M195 454 L184 446 L181 459" />
+            </svg>
+          </div>
+
+          <span class="orb-sticker orb-sticker--family" aria-hidden="true">
+            <img src="/dost/launch/fridge-notes/assets/orb/happy.webp" width="600" height="600" alt="" loading="lazy" />
+          </span>
+          <p class="pen-note family-arrow-note" aria-hidden="true">you get a message</p>
+        </div>
+
+        <div class="families__copy" data-reveal>
+          <h2 id="families-title" class="h2">Be there for every tap, without being on the&nbsp;phone.</h2>
+          <p class="lead">Dost talks your parent through their own iPhone, one step at a time, and checks with them before any&nbsp;payment.</p>
+          <ul class="family-points">
+            <li><strong>Set it up once.</strong> Dost takes the “how do I…?” calls.</li>
+            <li><strong>Stuck together?</strong> Dost can bring you in. You get a message, and you can call them on FaceTime.</li>
+            <li><strong>They stay in charge.</strong> Your mum or dad decides what Dost sees. You only see what they choose to share.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. THINGS PEOPLE ASK: The ONE tactile Dost Green paper sheet + yellow sticky note -->
+    <section class="asks" aria-labelledby="asks-title">
+      <div class="asks__edge asks__edge--top" aria-hidden="true"><i></i></div>
+      <div class="asks__edge asks__edge--bottom" aria-hidden="true"><i></i></div>
+      <div class="wrap grid12 asks__grid">
+        <div class="asks__head" data-reveal>
+          <h2 id="asks-title" class="h2">Ask it the way you’d ask a&nbsp;friend.</h2>
+          <p>Things people ask Dost. Any words will&nbsp;do.</p>
+          <p class="sticky-note" data-reveal>Say it however it comes out.</p>
+        </div>
+        <ul class="asks__list" data-reveal>
+          <li>“Send a photo to David.”</li>
+          <li class="is-light">“Make the text bigger.”</li>
+          <li class="is-circled">
+            <span class="ko-circle" data-reveal>
+              “Is this message safe?”
+              <svg class="pen-svg pen-svg--ko" viewBox="0 0 400 80" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                <path pathLength="1" class="draw-path" d="M72 9 C150 1 300 -1 368 9 C401 15 404 62 362 72 C282 82 118 81 40 72 C3 66 -3 21 42 12 C74 6 112 4 152 3" />
+              </svg>
+            </span>
+          </li>
+          <li class="is-light">“Change my wallpaper.”</li>
+          <li>“How do I answer a video call?”</li>
+          <li class="is-light">“Turn the ringer up.”</li>
+          <li>“Block this number.”</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 9. LANGUAGES: Fridge Notes tear-off flyer (no email clutter below; auto-saves if email entered above, else blurred modal) -->
+    <section class="langs" id="languages" aria-labelledby="langs-title">
+      <div class="wrap grid12">
+        <div class="langs__wrap" data-language-section data-endpoint={endpoint}>
+          <div class="flyer" data-reveal>
+            <div class="flyer__top">
+              <div class="flyer__copy">
+                <h2 id="langs-title" class="h2">English first. <span>Ask for your language.</span></h2>
+                <p>Dost speaks English when it launches. Tear off the language your family needs, and we’ll write when Dost can speak&nbsp;it.</p>
+              </div>
+              <p class="sticky-note sticky-note--friend" data-reveal>Dost means “friend” in Turkish.</p>
+            </div>
+
+            <fieldset class="tabs">
+              <legend>Tear off a language</legend>
+              <div class="tabs__row">
+                <svg class="scissors" viewBox="0 0 56 36" aria-hidden="true" focusable="false">
+                  <ellipse cx="9" cy="9" rx="7" ry="6" />
+                  <ellipse cx="9" cy="27" rx="7" ry="6" />
+                  <path d="M15 12 L54 30 M15 24 L54 6" />
+                  <circle cx="27" cy="18" r="1.6" />
+                </svg>
+                {tearLanguages.map(([name, langAttr, tilt]) => (
+                  <label class="tab" style={`--tilt: ${tilt}`}>
+                    <input type="radio" name="language" value={name === 'Another' ? 'other' : name} />
+                    {langAttr ? <span lang={langAttr}>{name}</span> : <span>{name}</span>}
+                    <svg class="tab__tick" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+                      <path d="M7 21c3 3 6 7 7 10 5-10 12-19 22-26" />
+                    </svg>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="flyer__status">
+            <p class="form-msg" id="msg-lang" data-lang-inline-msg role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Blurred-backdrop modal when a visitor tears off a language without having entered an email above -->
+    <dialog class="lang-modal" data-lang-modal aria-labelledby="lang-modal-title">
+      <div class="lang-modal__inner">
+        <button class="lang-modal__close" type="button" data-modal-close aria-label="Close">×</button>
+
+        <div class="lang-modal__head">
+          <img class="lang-modal__orb" src="/dost/img/orb-listening-320.webp" width="320" height="320" alt="" data-modal-orb />
+          <span class="lang-modal__tag" data-modal-tag>Türkçe</span>
+        </div>
+
+        <h3 class="h3 lang-modal__title" id="lang-modal-title" data-modal-title>Where should we write?</h3>
+        <p class="lang-modal__lead" data-modal-lead>Leave your email and we’ll write the day Dost speaks this&nbsp;language.</p>
+
+        <form class="lang-modal__form" data-modal-form novalidate>
+          <div data-modal-other-wrap hidden>
+            <label class="field-label" for="modal-lang-other">Which language?</label>
+            <input class="field" id="modal-lang-other" name="language_other" type="text" maxlength="40" autocomplete="off" placeholder="For example, Punjabi" />
+          </div>
+
+          <div data-modal-email-wrap>
+            <label class="field-label" for="modal-lang-email">Your email</label>
+            <input class="field" id="modal-lang-email" name="email" type="email" inputmode="email" autocomplete="email"
+                   autocapitalize="off" spellcheck="false" maxlength="254" placeholder="name@example.com" required />
+          </div>
+
+          <p class="form-msg" data-modal-msg role="status" aria-live="polite"></p>
+
+          <div class="lang-modal__actions">
+            <button class="btn" type="submit" data-modal-submit>Ask for my language</button>
+          </div>
+        </form>
+
+        <div class="lang-modal__done" data-modal-done hidden>
+          <span class="lang-modal__done-pill">✓ Noted</span>
+          <p data-modal-done-text></p>
+          <button class="btn btn--sm" type="button" data-modal-close>Done</button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- 10. FAQ: Plain Answers -->
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap grid12 faq__grid">
+        <div class="faq__head" data-reveal>
+          <h2 id="faq-title" class="h2">Plain answers.</h2>
+          <p>Short answers in plain English, without the&nbsp;jargon.</p>
+          <img class="faq__orb" src="/dost/img/orb-wink-320.webp" width="320" height="320" alt="" loading="lazy" />
+        </div>
+        <div class="faq__list" data-reveal>
+          {faqs.map((item) => (
+            <details open={item.open}>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. CLOSING: Cocoa Back Cover + Good Morning Orb Warmth + Circular Seal + Giant Dost Wordmark -->
+    <section class="closing" id="join" aria-labelledby="closing-title">
+      <div class="wrap grid12 closing__grid">
+        <div class="closing__copy" data-reveal>
+          <h2 id="closing-title" class="h2">Coming soon to&nbsp;iPhone.</h2>
+          <p class="lead">Be first to try Dost. Leave your email and we’ll write when it’s&nbsp;ready.</p>
+          <form class="closing__form" data-waitlist-form data-endpoint={endpoint} data-source="dost-closing" novalidate>
+            <label class="field-label" for="email-end">Your email</label>
+            <div class="field-row">
+              <input class="field" id="email-end" name="email" type="email" inputmode="email" autocomplete="email"
+                     autocapitalize="off" spellcheck="false" maxlength="254" placeholder="name@example.com" required
+                     aria-describedby="msg-end" />
+              <button class="btn" type="submit">Join the waitlist</button>
+            </div>
+            <p class="form-msg" id="msg-end" data-msg role="status" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <div class="closing__art" aria-hidden="true">
+          <div class="closing__glow"></div>
+          <svg class="seal" viewBox="0 0 300 300" focusable="false">
+            <defs><path id="seal-ring" d="M150 150 m-112 0 a112 112 0 1 1 224 0 a112 112 0 1 1 -224 0" /></defs>
+            <circle cx="150" cy="150" r="138" />
+            <circle cx="150" cy="150" r="88" />
+            <text><textPath href="#seal-ring" startOffset="0" textLength="700" lengthAdjust="spacing">Be first to try Dost · Coming soon to iPhone · </textPath></text>
+          </svg>
+          <span class="orb-sticker orb-sticker--seal">
+            <img src="/dost/launch/fridge-notes/assets/orb/hello.webp" width="600" height="600" alt="" loading="lazy" />
+          </span>
+        </div>
+      </div>
+
+      <footer class="wrap colophon">
+        <p class="colophon__mark" data-reveal aria-hidden="true">Dost</p>
+        <div class="colophon__bar">
+          <small>© 2027 Dost · A patient friend for your iPhone. iPhone and FaceTime are trademarks of Apple Inc.</small>
+          <ul class="colophon__links">
+            <li><a href="/dost/signup/">Waitlist</a></li>
+            <li><a href="#how">How it works</a></li>
+            <li><a href="#safety">Safety</a></li>
+            <li><a href="#faq">Questions</a></li>
+          </ul>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    import Lenis from 'lenis';
+
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: no-preference)');
+
+    // 1. Heavy, cinematic smooth scroll (Lenis, tuned like the portfolio's weighted glide)
+    let lenis: Lenis | null = null;
+    const mountLenis = () => {
+      lenis?.destroy();
+      lenis = null;
+      if (!motionQuery.matches) {
+        document.documentElement.classList.remove('lenis', 'lenis-smooth');
+        return;
+      }
+      lenis = new Lenis({
+        autoRaf: true,
+        duration: 1.32,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
+        syncTouch: false,
+        wheelMultiplier: 0.9,
+        anchors: {
+          duration: 1.25,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        },
+      });
+    };
+    mountLenis();
+    motionQuery.addEventListener('change', mountLenis);
+
+    // 2. Time-aware greeting (Good Morning)
+    const greeting = document.querySelector<HTMLElement>('[data-greeting]');
+    if (greeting) {
+      const h = new Date().getHours();
+      greeting.textContent = h >= 18 ? 'Good evening.' : h >= 12 ? 'Good afternoon.' : 'Good morning.';
+    }
+
+    // 3. Header scroll state (transparent over sunrise -> frosted hairline once scrolled)
+    const header = document.querySelector<HTMLElement>('[data-header]');
+    const syncHeader = () => header?.classList.toggle('is-top', window.scrollY <= 10);
+    syncHeader();
+    window.addEventListener('scroll', syncHeader, { passive: true });
+
+    // 4. Cinematic scroll reveals (visible by default; .in fires motion as sections enter)
+    if (document.documentElement.classList.contains('motion') && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        });
+      }, { rootMargin: '0px 0px -6% 0px' });
+
+      document.querySelectorAll('[data-reveal]').forEach((el) => {
+        if (el.getBoundingClientRect().top < window.innerHeight * 0.85) el.classList.add('in', 'no-anim');
+        else io.observe(el);
+      });
+    } else {
+      document.querySelectorAll('[data-reveal]').forEach((el) => el.classList.add('in', 'no-anim'));
+    }
+
+    // 5. Deliberate scroll-linked typographic shift on the monumental "Stop." band
+    const stopBand = document.querySelector<HTMLElement>('[data-stop-band]');
+    const stopWord = document.querySelector<HTMLElement>('[data-stop-word]');
+    if (stopBand && stopWord && motionQuery.matches) {
+      let ticking = false;
+      const updateStopShift = () => {
+        ticking = false;
+        const rect = stopBand.getBoundingClientRect();
+        const vh = window.innerHeight || 900;
+        const progress = Math.max(-0.5, Math.min(1.5, (vh - rect.top) / (vh + rect.height)));
+        // Drifts deliberately from +56px right to -64px left across the viewport
+        const shift = (0.5 - progress) * 110;
+        stopWord.style.setProperty('--stop-shift', `${shift.toFixed(1)}px`);
+      };
+      const onStopScroll = () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(updateStopShift);
+      };
+      updateStopShift();
+      window.addEventListener('scroll', onStopScroll, { passive: true });
+      window.addEventListener('resize', onStopScroll, { passive: true });
+    }
+
+    // 6. Interactive Dynamic Island step card
+    const island = document.querySelector<HTMLElement>('[data-island]');
+    const nextBtn = document.querySelector<HTMLButtonElement>('[data-island-next]');
+    if (island && nextBtn) {
+      const plan = [
+        { count: 'Step 1 of 4', text: 'Open David’s chat' },
+        { count: 'Step 2 of 4', text: 'Tap the plus sign at the bottom left' },
+        { count: 'Step 3 of 4', text: 'Choose the photo of the roses' },
+        { count: 'Step 4 of 4', text: 'Press send' },
+        { count: 'Done', text: 'Your photo is on its way. Nicely done.', pills: ['Something else', 'That’s all'] },
+      ];
+      const countEl = island.querySelector('[data-island-count]')!;
+      const stepEl = island.querySelector('[data-island-step]')!;
+      const pillA = island.querySelector('[data-pill-a]')!;
+      const pillB = island.querySelector('[data-pill-b]')!;
+      const orbEl = island.querySelector<HTMLImageElement>('[data-island-orb]')!;
+      let idx = 1;
+
+      nextBtn.addEventListener('click', () => {
+        idx = (idx + 1) % plan.length;
+        const item = plan[idx];
+        island.classList.add('is-changing');
+        window.setTimeout(() => {
+          countEl.textContent = item.count;
+          stepEl.textContent = item.text;
+          const [a, b] = item.pills ?? ['Say it again', 'Stop'];
+          pillA.textContent = a;
+          pillB.textContent = b;
+          orbEl.src = item.pills ? '/dost/img/orb-happy-320.webp' : '/dost/img/orb-listening-320.webp';
+          nextBtn.textContent = item.pills ? 'Start again' : 'Show the next step';
+          island.classList.remove('is-changing');
+        }, motionQuery.matches ? 220 : 0);
+      });
+    }
+
+    // 7. Waitlist & Smart Tear-Off Language Flow (auto-saves if email entered above; else blurred Dost modal)
+    const EMAIL_RE = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
+    const OTHER_RE = /^(?=.*\p{L})[\p{L}\p{M} '’-]{1,40}$/u;
+    let rememberedEmail = '';
+
+    const getKnownEmail = () => {
+      if (rememberedEmail && EMAIL_RE.test(rememberedEmail)) return rememberedEmail;
+      for (const id of ['email-hero', 'email-end']) {
+        const el = document.getElementById(id) as HTMLInputElement | null;
+        const v = el?.value.trim() || '';
+        if (EMAIL_RE.test(v)) return v;
+      }
+      return '';
+    };
+
+    const sendSignup = async (endpoint: string, payload: Record<string, string>) => {
+      if (!endpoint) return { ok: false, message: 'Sign-ups aren’t open yet. Please come back soon.' };
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        if (res.ok) return { ok: true, message: '' };
+        if (res.status === 429) return { ok: false, message: 'That’s a lot of tries from here. Please wait a few minutes and try again.' };
+        if (res.status >= 400 && res.status < 500) return { ok: false, message: 'We couldn’t add that address. Please check it and try again.' };
+        return { ok: false, message: 'Something went wrong on our side. Please try again in a minute.' };
+      } catch {
+        return { ok: false, message: 'We couldn’t reach the waitlist. Please check your connection and try again.' };
+      }
+    };
+
+    document.querySelectorAll<HTMLFormElement>('[data-waitlist-form]').forEach((form) => {
+      const input = form.querySelector<HTMLInputElement>('input[type="email"]')!;
+      const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+      const msg = form.querySelector<HTMLElement>('[data-msg]')!;
+      const src = form.dataset.source || 'dost';
+
+      input.addEventListener('change', () => {
+        const v = input.value.trim();
+        if (EMAIL_RE.test(v)) rememberedEmail = v;
+      });
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const address = input.value.trim();
+        msg.className = 'form-msg';
+        if (!address || !EMAIL_RE.test(address)) {
+          input.setAttribute('aria-invalid', 'true');
+          msg.textContent = 'Please enter a valid email address, like name@example.com.';
+          msg.classList.add('is-error');
+          input.focus();
+          return;
+        }
+        rememberedEmail = address;
+        input.removeAttribute('aria-invalid');
+        btn.disabled = true;
+        btn.textContent = 'Joining…';
+        const result = await sendSignup(form.dataset.endpoint?.trim() || '', { email: address, source: `edizyl.com/dost#${src}` });
+        btn.disabled = false;
+        btn.textContent = 'Join the waitlist';
+        if (result.ok) {
+          msg.textContent = `You’re on the list. We’ll write to ${address} when Dost is ready.`;
+          msg.classList.add('is-ok');
+          input.value = '';
+        } else {
+          msg.textContent = result.message;
+          msg.classList.add('is-error');
+        }
+      });
+    });
+
+    const langSection = document.querySelector<HTMLElement>('[data-language-section]');
+    const modal = document.querySelector<HTMLDialogElement>('[data-lang-modal]');
+    if (langSection && modal) {
+      const inlineMsg = langSection.querySelector<HTMLElement>('[data-lang-inline-msg]')!;
+      const modalForm = modal.querySelector<HTMLFormElement>('[data-modal-form]')!;
+      const modalOrb = modal.querySelector<HTMLImageElement>('[data-modal-orb]')!;
+      const modalTag = modal.querySelector<HTMLElement>('[data-modal-tag]')!;
+      const modalTitle = modal.querySelector<HTMLElement>('[data-modal-title]')!;
+      const modalLead = modal.querySelector<HTMLElement>('[data-modal-lead]')!;
+      const modalOtherWrap = modal.querySelector<HTMLElement>('[data-modal-other-wrap]')!;
+      const modalOther = modal.querySelector<HTMLInputElement>('#modal-lang-other')!;
+      const modalEmailWrap = modal.querySelector<HTMLElement>('[data-modal-email-wrap]')!;
+      const modalEmail = modal.querySelector<HTMLInputElement>('#modal-lang-email')!;
+      const modalMsg = modal.querySelector<HTMLElement>('[data-modal-msg]')!;
+      const modalSubmit = modal.querySelector<HTMLButtonElement>('[data-modal-submit]')!;
+      const modalDone = modal.querySelector<HTMLElement>('[data-modal-done]')!;
+      const modalDoneText = modal.querySelector<HTMLElement>('[data-modal-done-text]')!;
+
+      let activeTabValue = '';
+
+      const setInline = (text: string, isError = false) => {
+        inlineMsg.className = isError ? 'form-msg is-error' : 'form-msg is-ok';
+        inlineMsg.textContent = text;
+      };
+
+      const closeModal = () => {
+        if (modal.open) modal.close();
+      };
+
+      modal.querySelectorAll('[data-modal-close]').forEach((btn) => btn.addEventListener('click', closeModal));
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+
+      const openLangModal = (tabValue: string, knownEmail: string) => {
+        activeTabValue = tabValue;
+        const isOther = tabValue === 'other';
+        modalOrb.src = '/dost/img/orb-listening-320.webp';
+        modalTag.textContent = isOther ? 'Another language' : tabValue;
+        modalTitle.textContent = isOther
+          ? (knownEmail ? 'Which language?' : 'Ask for your language.')
+          : 'Where should we write?';
+        modalLead.textContent = isOther
+          ? (knownEmail
+              ? `Tell us which language you need and we’ll write to ${knownEmail} when Dost speaks it.`
+              : 'Tell us which language your family needs and leave your email.')
+          : `Leave your email and we’ll write the day Dost speaks ${tabValue}.`;
+
+        modalOtherWrap.hidden = !isOther;
+        modalOther.value = '';
+        modalOther.removeAttribute('aria-invalid');
+
+        modalEmailWrap.hidden = Boolean(isOther && knownEmail);
+        modalEmail.value = knownEmail;
+        modalEmail.removeAttribute('aria-invalid');
+
+        modalSubmit.textContent = isOther ? 'Ask for my language' : `Ask for ${tabValue}`;
+        modalMsg.className = 'form-msg';
+        modalMsg.textContent = '';
+        modalForm.hidden = false;
+        modalDone.hidden = true;
+
+        modal.showModal();
+        (isOther ? modalOther : modalEmail).focus();
+      };
+
+      const submitLanguageRequest = async (languageName: string, emailAddress: string) => {
+        const ep = langSection.dataset.endpoint?.trim() || '';
+        return sendSignup(ep, {
+          email: emailAddress,
+          language: `other:${languageName}`,
+          source: 'edizyl.com/dost#language',
+        });
+      };
+
+      langSection.querySelectorAll<HTMLInputElement>('input[name="language"]').forEach((radio) => {
+        radio.addEventListener('click', async () => {
+          const val = radio.value;
+          const knownEmail = getKnownEmail();
+
+          if (val !== 'other' && knownEmail) {
+            setInline(`Saving ${val} for ${knownEmail}…`);
+            const result = await submitLanguageRequest(val, knownEmail);
+            if (result.ok) {
+              setInline(`✓ Noted: ${val}. We’ll write to ${knownEmail} when Dost speaks it.`);
+            } else {
+              setInline(result.message, true);
+            }
+            return;
+          }
+
+          openLangModal(val, knownEmail);
+        });
+      });
+
+      modalForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        modalMsg.className = 'form-msg';
+        modalMsg.textContent = '';
+
+        let chosenLang = activeTabValue;
+        if (activeTabValue === 'other') {
+          const custom = modalOther.value.trim();
+          if (!custom || !OTHER_RE.test(custom)) {
+            modalOther.setAttribute('aria-invalid', 'true');
+            modalMsg.textContent = 'Please write the language you’d like (letters only).';
+            modalMsg.classList.add('is-error');
+            modalOther.focus();
+            return;
+          }
+          modalOther.removeAttribute('aria-invalid');
+          chosenLang = custom;
+        }
+
+        const address = (modalEmailWrap.hidden ? getKnownEmail() : modalEmail.value.trim());
+        if (!address || !EMAIL_RE.test(address)) {
+          modalEmail.setAttribute('aria-invalid', 'true');
+          modalMsg.textContent = 'Please enter a valid email address, like name@example.com.';
+          modalMsg.classList.add('is-error');
+          modalEmail.focus();
+          return;
+        }
+        modalEmail.removeAttribute('aria-invalid');
+        rememberedEmail = address;
+
+        modalSubmit.disabled = true;
+        modalSubmit.textContent = 'Saving…';
+        const result = await submitLanguageRequest(chosenLang, address);
+        modalSubmit.disabled = false;
+        modalSubmit.textContent = activeTabValue === 'other' ? 'Ask for my language' : `Ask for ${chosenLang}`;
+
+        if (result.ok) {
+          modalOrb.src = '/dost/img/orb-happy-320.webp';
+          modalTag.textContent = chosenLang;
+          modalTitle.textContent = 'Nicely done.';
+          modalLead.textContent = '';
+          modalForm.hidden = true;
+          modalDoneText.textContent = `We’ve noted ${chosenLang}, and we’ll write to ${address} when Dost speaks it.`;
+          modalDone.hidden = false;
+          setInline(`✓ Noted: ${chosenLang}. We’ll write to ${address} when Dost speaks it.`);
+        } else {
+          modalMsg.textContent = result.message;
+          modalMsg.classList.add('is-error');
+        }
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,427 @@
+---
+import DostLayout from '../../layouts/DostLayout.astro';
+
+// Real app screens only. 23-plans (draft prices) and 17-is-safe (names a real company) stay out.
+const flow = [
+  {
+    img: '03-permission',
+    title: 'Ask, and allow.',
+    text: 'You say what you want. Dost asks to see the screen, and only looks while it’s helping.',
+    alt: 'Dost on a dark screen: “To show you where to tap, I need to see your screen. Only while I’m helping you. Say ‘stop’ and I stop looking.”',
+  },
+  {
+    img: '04-plan',
+    title: 'A plan you can see.',
+    text: '“Let’s send David a photo. It takes 4 steps.” No surprises about what comes next.',
+    alt: 'Dost’s plan for sending David a photo, in four steps: open David’s chat, tap the plus, choose the photo, press send.',
+  },
+  {
+    img: '05-guiding',
+    title: 'One step at a time.',
+    text: 'Each step is said out loud and shown at the top of the screen, over the app you’re in.',
+    alt: 'Messages, with Dost’s card at the top of the screen: “Step 2 of 4. Tap the plus sign at the bottom left.”',
+  },
+  {
+    img: '06-done',
+    title: 'Done.',
+    text: '“Your photo is on its way. Nicely done.” Dost says what you did, so you can do it again.',
+    alt: 'A polaroid of red roses marked “Sent”, and Dost smiling: “Your photo is on its way. Nicely done.”',
+  },
+];
+
+const poses = [
+  ['hello', 'Hello'], ['listening', 'Listening'], ['thinking', 'Thinking'], ['searching', 'Looking'],
+  ['pointing', 'Pointing'], ['curious', 'Curious'], ['eyes-closed', 'Eyes closed'], ['suspicious', 'Suspicious'],
+  ['worried', 'Worried'], ['exclamation', 'Careful'], ['surprised', 'Surprised'], ['proud', 'Proud'],
+  ['cheer', 'Cheering'], ['happy', 'Happy'], ['wink', 'Wink'], ['resting', 'Resting'],
+];
+
+const swatches = [
+  { name: 'Ink', hex: '#452B2B', color: '#452b2b', role: 'Every word. Never pure black.' },
+  { name: 'Vermilion', hex: '#ED3928', color: '#ed3928', role: 'Dost himself. Never body text.' },
+  { name: 'Dost green', hex: '#267A68', color: '#267a68', role: 'Means go. The main action only.' },
+  { name: 'Cocoa', hex: '#1E1413', color: '#1e1413', role: 'Private moments and the step card.' },
+  { name: 'Peach', hex: '#FFD3B6', color: '#ffd3b6', role: 'Warmth, always cast by the orb’s light.' },
+  { name: 'White', hex: '#FFFFFF', color: '#ffffff', role: 'The canvas. Not cream.' },
+];
+
+const gallery = [
+  { img: '10-note', caption: 'A note from the family member who set it up.', alt: 'A handwritten-style note: “Mum, I’ve set up Dost for you. It’s yours: you decide what it sees. Love, David.”' },
+  { img: '11-practice', caption: 'A practice round. Nothing changes on the phone.', alt: 'A practice screen: “Let’s practise once. Tap the green button,” with a large green Tap button.' },
+  { img: '13-show-where', caption: '“Show me where.” Dost circles the spot.', alt: 'The Wallpaper screen in Settings, with the Settings back button circled and the note “tap here”.' },
+  { img: '20-ask-family', caption: 'Stuck together? Dost offers to ask David.', alt: 'Dost and David’s photo: “We couldn’t finish it together. Shall I ask David?” with an Ask David button.' },
+  { img: '22-settings', caption: 'Settings, in plain words.', alt: 'Dost’s settings: when it should listen, how fast it talks, offer help when stuck, voice and language.' },
+  { img: '24-moves', caption: 'Every move and face in the orb’s library.', alt: 'A screen listing the orb’s moves and faces, with Dost idle at the top.' },
+];
+
+const directions = [
+  { slug: 'good-morning', img: 'a-good-morning', name: 'Good Morning', idea: 'The orb as the morning sun on a true white page.', alt: 'The Good Morning direction: a white page with peach light spreading from the orb on a phone.' },
+  { slug: 'signal', img: 'b-signal', name: 'Signal', idea: 'Station signage. Vermilion, and one instruction at a time.', alt: 'The Signal direction: white type on vermilion with Dost’s dark step card.' },
+  { slug: 'fridge-notes', img: 'c-fridge-notes', name: 'Fridge Notes', idea: 'A two-ink riso zine of notes, tape and marker circles.', alt: 'The Fridge Notes direction: a phone taped to a printed poster, its next step circled in red marker.' },
+  { slug: 'after-dark', img: 'd-after-dark', name: 'After Dark', idea: '22:47, and Dost is the only light in the room.', alt: 'The After Dark direction: a huge 22:47 on cocoa, with the orb as the colon.' },
+];
+---
+
+<DostLayout
+  title="Dost — Ediz Yılmaz"
+  description="Case study: Dost, a voice-first iPhone helper that shows people over 65 the next step, out loud and at the top of the screen."
+>
+  <!-- Hero: the orb on the phone is the only light; its rings and glow leave the phone. -->
+  <section class="hero" aria-labelledby="dost-title">
+    <div class="wrap grid12 hero-grid">
+      <div class="hero-copy">
+        <p class="hero-kicker">Dost · iPhone app · Case study</p>
+        <h1 id="dost-title" class="display">
+          <span class="line">Ask out loud.</span>
+          <span class="line soft">Dost shows you the next&nbsp;step.</span>
+        </h1>
+        <p class="lead hero-lead">A voice-first helper for people over 65. With their permission, Dost looks at the iPhone screen and says the next step out loud, one step at a&nbsp;time.</p>
+        <div class="hero-actions">
+          <a class="btn btn-go" href="/dost/signup/">Join the waitlist</a>
+          <a class="text-link text-link--down" href="#how">See how it works</a>
+        </div>
+      </div>
+
+      <figure class="hero-figure">
+        <div class="sunlight" aria-hidden="true">
+          <div class="light-field"></div>
+          <div class="backlight"></div>
+          <svg class="rings" viewBox="-1000 -1000 2000 2000" focusable="false">
+            <circle r="236" /><circle r="380" /><circle r="608" /><circle r="973" />
+          </svg>
+        </div>
+        <div class="device"><div class="phone">
+          <img src="/dost/img/screen-01-listening.webp" width="720" height="1565" fetchpriority="high"
+               alt="Dost on iPhone, listening. It says “Good morning, Margaret” and asks “What can I help with?”, with three ideas: send a photo to David, make the text bigger, is this message safe?" />
+        </div></div>
+      </figure>
+    </div>
+  </section>
+
+  <div class="facts">
+    <div class="wrap">
+      <dl>
+        <div><dt>Role</dt><dd>Founder. Product, design, iOS app, server and brand.</dd></div>
+        <div><dt>Platform</dt><dd>iPhone, in English first.</dd></div>
+        <div><dt>Status</dt><dd>Built. Coming soon to the App&nbsp;Store.</dd></div>
+        <div><dt>Year</dt><dd>2026</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <!-- The brief: who it's for. -->
+  <section class="brief" aria-labelledby="brief-title">
+    <div class="wrap grid12">
+      <h2 id="brief-title" class="h2" data-reveal>Two people, <span class="soft">one purchase.</span></h2>
+      <div class="brief-people">
+        <article class="person" data-reveal>
+          <img src="/dost/img/orb-hello-320.webp" width="320" height="320" alt="" loading="lazy" />
+          <h3 class="h3">The person who uses it</h3>
+          <p>Over 65, and on their iPhone every day for messages, photos, calls and banking. They get stuck on the steps in between: attaching a photo, a setting, a code that came by text, a message that might be a scam. They are capable adults who don’t want to be made to feel slow.</p>
+        </article>
+        <article class="person" data-reveal>
+          <img src="/dost/img/orb-curious-320.webp" width="320" height="320" alt="" loading="lazy" />
+          <h3 class="h3">The person who pays</h3>
+          <p>Usually their son or daughter, living somewhere else and busy, who is the family’s tech support today. They worry about scams, and they want their parent to manage alone without another rushed phone&nbsp;call.</p>
+        </article>
+      </div>
+      <p class="job say" data-reveal><span class="soft">The job</span>Get through the next step on your own iPhone, now, without asking anyone and without being talked&nbsp;down&nbsp;to.</p>
+    </div>
+  </section>
+
+  <!-- How it works: the one real numbered sequence on the page. -->
+  <section class="how" id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="grid12 section-head">
+        <h2 id="how-title" class="h2" data-reveal>One step. <span class="soft">Then the&nbsp;next.</span></h2>
+        <p class="lead" data-reveal>Dost works like a patient friend sitting beside you. Ask out loud, let it look, and it shows you one step at a time, at your&nbsp;pace.</p>
+      </div>
+
+      <ol class="flow" aria-label="Sending David a photo, in four screens" tabindex="0" data-lenis-prevent>
+        {flow.map((step, i) => (
+          <li class="flow-step" data-reveal>
+            <div class="device"><div class="phone">
+              <img src={`/dost/img/screen-${step.img}.webp`} width="720" height="1565" loading="lazy" alt={step.alt} />
+            </div></div>
+            <div class="flow-text">
+              <span class="flow-n" aria-hidden="true">{i + 1}</span>
+              <h3 class="h3">{i === 3 ? <span class="script">Done.</span> : step.title}</h3>
+              <p>{step.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <!-- The micro-moment: the step card from the top of the screen, opening like the island does. -->
+      <div class="moment">
+        <h2 class="h2" data-reveal>Each step, right where you’re&nbsp;looking.</h2>
+        <p class="lead" data-reveal>The card lives at the top of the screen and on the Lock Screen, so the next step is always in view. Nothing moves on until you&nbsp;do.</p>
+        <div class="moment-stage" data-reveal>
+          <div class="sunlight" aria-hidden="true">
+            <div class="light-field"></div>
+            <div class="backlight"></div>
+          </div>
+          <figure class="island-figure">
+            <div class="island-wrap"><div class="island" data-island aria-live="polite">
+              <div class="island-top">
+                <img class="island-orb" src="/dost/img/orb-listening-320.webp" width="320" height="320" alt="" decoding="async" data-island-orb />
+                <p class="island-count" data-island-count>Step 2 of 4</p>
+              </div>
+              <p class="island-step" data-island-step>Tap the plus sign at the bottom&nbsp;left</p>
+              <div class="island-actions" aria-hidden="true">
+                <span class="island-pill island-pill--again">Say it again</span>
+                <span class="island-pill island-pill--stop">Stop</span>
+              </div>
+            </div></div>
+            <figcaption class="caption">The card from the top of the screen, shown larger.</figcaption>
+          </figure>
+          <button class="text-button" type="button" data-island-next hidden>Show the next step</button>
+        </div>
+        <p class="caption says-label">You can say, at any step:</p>
+        <ul class="says">
+          <li>“Say it again.”</li>
+          <li>“Show me where.”</li>
+          <li>“Stop.”</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- After dark: trust. The one cocoa view, like the app's private screens. -->
+  <section class="night" aria-labelledby="night-title">
+    <div class="wrap grid12 night-head">
+      <div class="night-orb" data-reveal aria-hidden="true">
+        <div class="glow"></div>
+        <img class="orb-open" src="/dost/img/orb-listening-800.webp" width="800" height="800" alt="" loading="lazy" />
+        <img class="orb-closed" src="/dost/img/orb-eyes-closed-800.webp" width="800" height="800" alt="" loading="lazy" />
+      </div>
+      <div class="night-copy">
+        <h2 id="night-title" class="h2" data-reveal>It knows when to <span class="script">look away.</span></h2>
+        <p class="lead" data-reveal>Seeing someone’s screen is a lot to ask. So trust was the design problem, not a feature list. Dost only looks while it’s helping, after you allow&nbsp;it.</p>
+      </div>
+    </div>
+
+    <div class="wrap grid12 guards">
+      <article class="guard" data-reveal>
+        <div class="device"><div class="phone">
+          <img src="/dost/img/screen-18-private-code.webp" width="720" height="1565" loading="lazy"
+               alt="A bank’s code screen with Dost’s card at the top: “Screen sharing paused. I’ve closed my eyes. Type your code. I’ll look again when you’re done.”" />
+        </div></div>
+        <div>
+          <h3 class="h3">Passwords and codes</h3>
+          <p>Dost closes its eyes and stops looking until you’re&nbsp;done.</p>
+          <q>I’ve closed my eyes. Type your code, I’ll look again when you’re done.</q>
+        </div>
+      </article>
+      <article class="guard" data-reveal>
+        <div class="device"><div class="phone">
+          <img src="/dost/img/screen-19-money-check.webp" width="720" height="1565" loading="lazy"
+               alt="A shop’s checkout with Dost’s card at the top: “This step spends money: £24.99 to Greenleaf Garden Shop,” with the buttons I meant to and Stop." />
+        </div></div>
+        <div>
+          <h3 class="h3">Payments</h3>
+          <p>Before any step that spends money, Dost stops and checks with you, and says exactly how much and to&nbsp;whom.</p>
+          <q>Only tap Pay if you meant to buy this. I never pay for you.</q>
+        </div>
+      </article>
+
+      <div class="lines">
+        <div data-reveal>
+          <h3 class="h3">Scams</h3>
+          <p class="say">“This looks like a trick. Please don’t tap the&nbsp;link.”</p>
+          <p class="muted">Dost’s scam check is never allowed to call a message safe. The most it will say is that it sees no obvious warning signs, because scammers copy real companies&nbsp;well.</p>
+        </div>
+        <div data-reveal>
+          <h3 class="h3">Stopping</h3>
+          <p class="stop-word" aria-hidden="true">Stop.</p>
+          <p class="muted">Say “stop” at any moment, or press Stop on the card, and Dost stops&nbsp;looking.</p>
+        </div>
+      </div>
+
+      <p class="privacy-note muted" data-reveal>What happens to screen pictures: they go to Dost’s server and to Anthropic’s Claude AI to work out the next step, and aren’t kept. Speech is turned into words with the iPhone’s own speech recognition.</p>
+    </div>
+  </section>
+
+  <!-- The system: designed for arm's length. -->
+  <section class="system" aria-labelledby="system-title">
+    <div class="wrap">
+      <div class="grid12 section-head">
+        <h2 id="system-title" class="h2" data-reveal>Made to be read at arm’s&nbsp;length.</h2>
+        <p class="lead" data-reveal>Many people who use Dost hold the phone far away with large text turned on. Every choice in the app starts&nbsp;there.</p>
+      </div>
+
+      <div class="grid12 type-spec" data-reveal>
+        <p class="type-aa" aria-hidden="true">A<span>a</span></p>
+        <dl class="type-list">
+          <div>
+            <dt>Atkinson Hyperlegible Next</dt>
+            <dd>From the Braille Institute, drawn so that look-alike letters can’t be confused. Headlines at 800, reading text at 400 and never below 19&nbsp;px here.</dd>
+          </div>
+          <div>
+            <dt class="as-caption">Afacad</dt>
+            <dd>Small captions and labels, a quieter second voice.</dd>
+          </div>
+          <div>
+            <dt class="as-script">Dost</dt>
+            <dd>Damion, for the wordmark and at most one warm word per screen, like “done”.</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="system-block grid12 twin" data-reveal>
+        <div class="twin-copy">
+          <h3 class="h3">Every button has a spoken twin.</h3>
+          <p>Under each button the app says what you could say instead, so nobody has to hunt for the right thing to tap. Buttons are at least 64 points tall, and the main action is always the green one.</p>
+        </div>
+        <div class="twin-demo" role="img" aria-label="Example from the app: a green Open Messages button, with ‘Or just say go’ underneath.">
+          <span class="btn btn-go" aria-hidden="true">Open Messages</span>
+          <span class="twin-or" aria-hidden="true">Or just say “go”</span>
+        </div>
+      </div>
+
+      <div class="system-block" data-reveal>
+        <h3 class="h3">Warmth from light, not from beige.</h3>
+        <p>Six colours, each with one job. The warm tints only ever appear as light coming from the orb.</p>
+        <ul class="swatches">
+          {swatches.map((s) => (
+            <li class="swatch">
+              <div class="swatch-chip" style={`background:${s.color}`} aria-hidden="true"></div>
+              <h4>{s.name}</h4>
+              <code>{s.hex}</code>
+              <p>{s.role}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="system-block" data-reveal>
+        <h3 class="h3">A face that shows what it’s doing.</h3>
+        <p>Dost is a glossy orb with 25 poses. It listens, thinks, closes its eyes for a code and looks worried when something seems wrong, so people can follow along without reading. Here are&nbsp;16.</p>
+        <ul class="poses">
+          {poses.map(([file, label]) => (
+            <li class="pose">
+              <img src={`/dost/img/orb-${file}-320.webp`} width="320" height="320" alt="" loading="lazy" />
+              <span class="caption">{label}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="system-block" data-reveal>
+        <h3 class="h3">More of the app</h3>
+        <p>Real screens from the build, as they are.</p>
+        <ul class="gallery" aria-label="More Dost screens" tabindex="0" data-lenis-prevent>
+          {gallery.map((g) => (
+            <li>
+              <figure>
+                <div class="device"><div class="phone">
+                  <img src={`/dost/img/screen-${g.img}.webp`} width="720" height="1565" loading="lazy" alt={g.alt} />
+                </div></div>
+                <figcaption class="caption">{g.caption}</figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Built end to end. -->
+  <section class="build" aria-labelledby="build-title">
+    <div class="wrap">
+      <div class="grid12 section-head">
+        <h2 id="build-title" class="h2" data-reveal>Built end to&nbsp;end.</h2>
+        <p class="lead" data-reveal>One founder, every layer: the product, the iPhone app, the server and the&nbsp;brand.</p>
+      </div>
+
+      <div class="stack">
+        <article data-reveal>
+          <h3 class="h3">The iPhone app</h3>
+          <p>Swift and SwiftUI. Steps are spoken with the iPhone’s own voices and shown at the top of the screen and on the Lock Screen through Live&nbsp;Activities.</p>
+        </article>
+        <article data-reveal>
+          <h3 class="h3">The server</h3>
+          <p>A Cloudflare Worker in TypeScript works out each step from a picture of the screen, and runs a separate scam check that is never allowed to say&nbsp;“safe”.</p>
+        </article>
+        <article data-reveal>
+          <h3 class="h3">Choosing the model</h3>
+          <p>An evaluation harness runs saved cases through the production code with different models and grades every reply, so the choice rests on&nbsp;results.</p>
+        </article>
+        <article data-reveal>
+          <h3 class="h3">The brand</h3>
+          <p>The colours, type and orb come straight from the app. For the launch site I made four complete directions, each its own working&nbsp;page.</p>
+        </article>
+      </div>
+
+      <div class="system-block" data-reveal>
+        <h3 class="h3">Four directions for the launch site</h3>
+        <p>Each is a full landing page with a working waitlist. Open one to try&nbsp;it.</p>
+        <div class="directions" tabindex="0" role="group" aria-label="Four launch site directions" data-lenis-prevent>
+          {directions.map((d) => (
+            <figure>
+              <a href={`/dost/launch/${d.slug}/`}>
+                <img src={`/dost/img/direction-${d.img}.webp`} width="1200" height="630" loading="lazy" alt={d.alt} />
+                <figcaption class="caption"><strong>{d.name}</strong>{d.idea}</figcaption>
+              </a>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing: the orb sets, the waitlist opens. -->
+  <section class="close" aria-labelledby="close-title">
+    <div class="close-orb" aria-hidden="true">
+      <div class="sunlight">
+        <div class="backlight"></div>
+        <svg class="rings" viewBox="-1000 -1000 2000 2000" focusable="false">
+          <circle r="236" /><circle r="380" /><circle r="608" /><circle r="973" />
+        </svg>
+      </div>
+      <img src="/dost/img/orb-hello-800.webp" width="800" height="800" alt="" loading="lazy" />
+    </div>
+    <div class="wrap">
+      <h2 id="close-title" class="h2" data-reveal>Coming soon to&nbsp;iPhone.</h2>
+      <p class="lead" data-reveal style="margin-inline:auto">In English first. Leave your email and you’ll hear the day Dost is on the App&nbsp;Store.</p>
+      <a class="btn btn-go" href="/dost/signup/">Join the waitlist</a>
+    </div>
+  </section>
+</DostLayout>
+
+<script>
+  // The step card: walk through the real four-step plan on request. It never advances by itself.
+  const island = document.querySelector<HTMLElement>('[data-island]');
+  const next = document.querySelector<HTMLButtonElement>('[data-island-next]');
+  if (island && next) {
+    const motionOK = window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
+    const steps = [
+      { count: 'Step 1 of 4', text: 'Open David’s chat' },
+      { count: 'Step 2 of 4', text: 'Tap the plus sign at the bottom left' },
+      { count: 'Step 3 of 4', text: 'Choose the photo of the roses' },
+      { count: 'Step 4 of 4', text: 'Press send' },
+      { count: 'Done', text: 'Your photo is on its way. Nicely done.', pills: ['Something else', 'That’s all'] },
+    ];
+    const count = island.querySelector('[data-island-count]')!;
+    const step = island.querySelector('[data-island-step]')!;
+    const pills = island.querySelectorAll('.island-pill');
+    const orb = island.querySelector<HTMLImageElement>('[data-island-orb]')!;
+    let i = 1;
+    next.hidden = false;
+    next.addEventListener('click', () => {
+      i = (i + 1) % steps.length;
+      const s = steps[i];
+      island.classList.add('is-changing');
+      window.setTimeout(() => {
+        count.textContent = s.count;
+        step.textContent = s.text;
+        const [a, b] = s.pills ?? ['Say it again', 'Stop'];
+        pills[0].textContent = a;
+        pills[1].textContent = b;
+        orb.src = s.pills ? '/dost/img/orb-happy-320.webp' : '/dost/img/orb-listening-320.webp';
+        next.textContent = s.pills ? 'Start again' : 'Show the next step';
+        island.classList.remove('is-changing');
+      }, motionOK ? 280 : 0);
+    });
+  }
+</script>

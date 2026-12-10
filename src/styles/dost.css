@@ -1,0 +1,762 @@
+/* ============================================================
+   DOST — the /dost section of edizyl.com
+   Dost's own system (from the iPhone app and marketing/brand/tokens.css):
+   ink #452B2B, cocoa #1E1413, vermilion #ED3928 (the orb only), dost green #267A68 (go).
+   Atkinson Hyperlegible Next (voice) · Afacad (captions) · Damion (wordmark).
+   Everything is scoped to body.dost-page / .dost so the rest of the site is untouched.
+   Contrast (WCAG): ink on white 12.9:1, ink-muted 7.5:1, ink-soft 5.3:1 (display sizes only),
+   white on green 5.2:1, cream on cocoa 16.3:1, night-muted on cocoa 10.7:1.
+   ============================================================ */
+
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("/dost/fonts/AtkinsonHyperlegibleNext.woff") format("woff");
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Afacad";
+  src: url("/dost/fonts/Afacad.woff") format("woff");
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Damion";
+  src: url("/dost/fonts/Damion-Regular.woff") format("woff");
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* ---------- Page shell: undo the portfolio's dark editorial defaults ---------- */
+
+/* global.css pins html/body to 16px; 100% lets the reader's own text size through. */
+html:has(> body.dost-page),
+body.dost-page {
+  font-size: 100%;
+  background: #fff;
+  color: #452b2b;
+}
+body.dost-page > .grain,
+body.dost-page > header.site { display: none; }
+body.dost-page main { max-width: none; margin: 0; padding: 0; }
+
+.dost {
+  --ink: #452b2b;
+  --ink-soft: #7d6662;
+  --ink-muted: #654d4a;
+  --cocoa: #1e1413;
+  --vermilion: #ed3928;
+  --go: #267a68;
+  --go-deep: #1f6858;
+  --bisque: #ffe0c9;
+  --peach: #ffd3b6;
+  --cream: #fff1e6;
+  --night-muted: #d9c3b6;
+  --hair: rgba(69, 43, 43, .14);
+  --hair-strong: rgba(69, 43, 43, .45);
+  --bezel: #17100f;
+
+  --font-ui: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-caption: "Afacad", "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  --font-script: "Damion", "Snell Roundhand", cursive;
+
+  --t-display: clamp(2.75rem, 1.73rem + 4.19vw, 5.5rem);
+  --t-h2: clamp(2.25rem, 1.62rem + 2.6vw, 4rem);
+  --t-say: clamp(1.75rem, 1.4rem + 1.4vw, 2.75rem);
+  --t-h3: clamp(1.375rem, 1.25rem + .5vw, 1.625rem);
+  --t-lead: clamp(1.375rem, 1.3rem + .38vw, 1.625rem);
+  --t-body: clamp(1.1875rem, 1.14rem + .19vw, 1.3125rem);
+  --t-small: 1.1875rem; /* 19px: the floor for any text in this section */
+
+  --gutter: clamp(20px, 5vw, 64px);
+  --gap: clamp(16px, 2vw, 24px);
+  --section: clamp(5.5rem, 3.9rem + 6.5vw, 10rem);
+  --bar-h: 88px;
+
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --ease-loop: cubic-bezier(.65, 0, .35, 1);
+
+  /* One light direction: up and to the left, so shadows fall down and to the right. */
+  --shadow-device: 0 0 0 1px rgba(69, 43, 43, .10), 32px 44px 80px -34px rgba(69, 43, 43, .42), 10px 16px 30px -14px rgba(69, 43, 43, .24);
+  --shadow-card: drop-shadow(18px 26px 34px rgba(30, 20, 19, .26)) drop-shadow(4px 8px 10px rgba(30, 20, 19, .16));
+  /* Orb light: peach core to bisque to white, eased so the field never shows an edge. */
+  --light: radial-gradient(closest-side,
+    rgba(255, 207, 176, .95) 0%, rgba(255, 211, 182, .82) 12%, rgba(255, 218, 193, .64) 24%,
+    rgba(255, 224, 201, .48) 36%, rgba(255, 232, 215, .34) 48%, rgba(255, 238, 226, .22) 60%,
+    rgba(255, 243, 235, .12) 72%, rgba(255, 248, 243, .05) 84%, rgba(255, 255, 255, 0) 100%);
+  --light-strong: radial-gradient(closest-side,
+    rgba(255, 196, 160, 1) 0%, rgba(255, 205, 172, .92) 14%, rgba(255, 214, 187, .78) 28%,
+    rgba(255, 224, 201, .6) 42%, rgba(255, 233, 217, .42) 56%, rgba(255, 241, 230, .25) 70%,
+    rgba(255, 248, 242, .1) 84%, rgba(255, 255, 255, 0) 100%);
+
+  position: relative;
+  color: var(--ink);
+  background: #fff;
+  font-family: var(--font-ui);
+  font-size: var(--t-body);
+  font-weight: 400;
+  line-height: 1.55;
+  font-kerning: normal;
+  overflow-x: clip;
+}
+
+.dost *, .dost *::before, .dost *::after { box-sizing: border-box; }
+.dost [hidden] { display: none !important; }
+.dost ::selection { background: var(--peach); color: var(--ink); }
+.dost :where(h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote) { margin: 0; padding: 0; }
+/* global.css styles bare h1–h3, p and footer for the editorial pages; reset them here. */
+.dost :is(h1, h2, h3, h4) { font-family: inherit; font-variation-settings: normal; }
+.dost p { color: inherit; font-size: inherit; }
+.dost footer.dost-foot { max-width: none; margin: 0; }
+.dost footer.dost-foot::before { content: none; }
+.dost :where(ul, ol) { list-style: none; }
+.dost img { display: block; max-width: 100%; height: auto; }
+.dost a, .dost a:hover {
+  color: inherit;
+  background: none;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .22em;
+}
+.dost :focus-visible { outline: 3px solid var(--go); outline-offset: 3px; border-radius: 8px; }
+.dost .night :focus-visible { outline-color: var(--bisque); }
+
+.dost .wrap { width: min(100% - 2 * var(--gutter), 1240px); margin-inline: auto; }
+.dost .grid12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
+
+/* ---------- Type ---------- */
+
+.dost .display { font-size: var(--t-display); font-weight: 800; line-height: 1.02; letter-spacing: -.03em; text-wrap: balance; }
+.dost .display .line { display: block; }
+.dost .h2 { font-size: var(--t-h2); font-weight: 800; line-height: 1.05; letter-spacing: -.025em; text-wrap: balance; }
+.dost .h3 { font-size: var(--t-h3); font-weight: 800; line-height: 1.2; letter-spacing: -.012em; }
+.dost .soft { color: var(--ink-soft); }
+.dost .lead { font-size: var(--t-lead); line-height: 1.45; max-width: 34ch; text-wrap: pretty; }
+.dost p { text-wrap: pretty; max-width: 62ch; }
+.dost .caption { font-family: var(--font-caption); font-size: var(--t-small); font-weight: 500; line-height: 1.4; letter-spacing: .005em; color: var(--ink-muted); }
+.dost .script { font-family: var(--font-script); font-weight: 400; letter-spacing: 0; }
+.dost .say { font-size: var(--t-say); font-weight: 800; line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; }
+
+/* ---------- Header and footer ---------- */
+
+.dost-bar {
+  position: absolute; z-index: 10; inset: 0 0 auto;
+  height: var(--bar-h);
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  width: min(100% - 2 * var(--gutter), 1240px); margin-inline: auto;
+}
+.dost .wordmark {
+  font-family: var(--font-script); font-size: 2.25rem; line-height: 1; color: var(--ink);
+  text-decoration: none; padding: 6px 4px 2px;
+}
+.dost .wordmark:hover { text-decoration: none; }
+.dost-bar__nav { display: flex; align-items: center; gap: clamp(16px, 2.6vw, 32px); }
+.dost-bar__index { font-weight: 700; font-size: var(--t-small); text-decoration: none !important; display: inline-flex; align-items: center; min-height: 48px; gap: 8px; }
+.dost-bar__index::before { content: "←"; transition: translate .24s var(--ease-out); }
+.dost-bar__index:hover::before { translate: -3px 0; }
+
+.dost-foot { border-top: 1px solid var(--hair-strong); padding-block: 40px 56px; }
+.dost-foot__inner { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 16px 32px; }
+.dost-foot__by { font-size: var(--t-small); color: var(--ink-muted); margin-right: auto; }
+.dost-foot .wordmark { margin-right: 16px; }
+.dost-foot ul { display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: var(--t-small); }
+.dost-foot ul a { display: inline-flex; min-height: 48px; align-items: center; }
+
+/* ---------- Buttons ---------- */
+
+.dost .btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 60px; padding: 0 32px; border: 0; border-radius: 999px;
+  font: 800 var(--t-small)/1.1 var(--font-ui); letter-spacing: -.005em;
+  text-decoration: none; cursor: pointer;
+  transition: background-color .2s ease, translate .2s var(--ease-out);
+}
+.dost .btn-go, .dost .btn-go:hover { background: var(--go); color: #fff; text-decoration: none; }
+.dost .btn-go:hover { background: var(--go-deep); }
+.dost .btn-go:active { translate: 0 1px; }
+.dost .btn-sm { min-height: 52px; padding: 0 24px; }
+.dost .btn[disabled] { cursor: progress; opacity: .8; }
+.dost .text-button, .dost .text-link {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 2px;
+  border: 0; background: none; color: var(--ink); font: 700 var(--t-body)/1.2 var(--font-ui); cursor: pointer;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .28em;
+}
+.dost .text-button::after, .dost .text-link::after { content: "→"; display: inline-block; transition: translate .24s var(--ease-out); }
+.dost .text-button:hover::after, .dost .text-link:hover::after { translate: 4px 0; }
+.dost .text-link--down::after { content: "↓"; }
+.dost .text-link--down:hover::after { translate: 0 3px; }
+
+/* ---------- The drawn phone (generic, no brand marks) ---------- */
+
+.dost .device { container-type: inline-size; position: relative; }
+.dost .phone {
+  position: relative; padding: 3cqw; border-radius: 15.5cqw;
+  background: var(--bezel);
+  box-shadow: var(--shadow-device), inset 0 0 0 1px rgba(255, 255, 255, .07);
+}
+.dost .phone img { width: 100%; aspect-ratio: 1206 / 2622; object-fit: cover; border-radius: 12.5cqw; background: #fff; }
+
+/* ---------- Orb light and listening rings ---------- */
+
+.dost .sunlight { position: absolute; z-index: 0; width: 0; height: 0; pointer-events: none; }
+.dost .light-field, .dost .backlight, .dost .rings { position: absolute; left: 0; top: 0; translate: -50% -50%; border-radius: 50%; }
+.dost .light-field { width: calc(var(--orb-light, 400px) * 3.8); aspect-ratio: 1; background: var(--light-strong); }
+.dost .backlight { width: calc(var(--orb-light, 400px) * 1.9); aspect-ratio: 1; background: var(--light); }
+.dost .rings { max-width: none; width: calc(var(--orb-light, 400px) * 4.96); height: calc(var(--orb-light, 400px) * 4.96); overflow: visible; }
+.dost .rings circle { fill: none; stroke: var(--go); stroke-width: 1; vector-effect: non-scaling-stroke; transform-box: fill-box; transform-origin: center; }
+.dost .rings circle:nth-child(1) { stroke-opacity: .26; }
+.dost .rings circle:nth-child(2) { stroke-opacity: .2; }
+.dost .rings circle:nth-child(3) { stroke-opacity: .15; }
+.dost .rings circle:nth-child(4) { stroke-opacity: .11; }
+
+/* ---------- The step card (the app's Dynamic Island card, rebuilt with real text) ---------- */
+
+.dost .island-wrap { filter: var(--shadow-card); }
+.dost .island { position: relative; width: 100%; padding: 20px; border-radius: 34px; background: var(--cocoa); color: #fff; }
+.dost .island-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.dost .island-orb { width: 96px; height: 96px; margin: -20px 0 -20px -20px; }
+.dost .island-count { margin: 4px 6px 0 0; font: 600 1.25rem/1 var(--font-caption); letter-spacing: .01em; font-variant-numeric: tabular-nums; color: #cdbfba; }
+.dost .island-step { margin: 14px 6px 22px; font-size: clamp(1.625rem, 1.45rem + .8vw, 2.25rem); font-weight: 800; line-height: 1.12; letter-spacing: -.018em; text-wrap: balance; }
+.dost .island-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.dost .island-pill { display: flex; align-items: center; justify-content: center; min-height: 60px; padding: 0 16px; border-radius: 999px; font-size: var(--t-small); font-weight: 800; letter-spacing: -.01em; text-align: center; }
+.dost .island-pill--again { background: var(--bisque); color: var(--ink); }
+.dost .island-pill--stop { background: #3a2e2c; color: #fff; }
+.dost .island-step, .dost .island-count, .dost .island-actions { transition: opacity .28s var(--ease-out), transform .28s var(--ease-out); }
+.dost .island.is-changing :is(.island-step, .island-count, .island-actions) { opacity: 0; transform: translateY(6px); }
+
+/* =================================================================
+   CASE STUDY  (/dost/)
+   ================================================================= */
+
+/* ---------- Hero: the orb inside the phone is the light source ---------- */
+
+.dost .hero { position: relative; isolation: isolate; overflow: clip; padding-top: calc(var(--bar-h) + clamp(16px, 4vh, 56px)); border-bottom: 1px solid var(--hair-strong); }
+.dost .hero-grid { min-height: min(calc(100svh - var(--bar-h)), 900px); align-items: end; }
+.dost .hero-copy { grid-column: 1 / span 7; align-self: center; position: relative; z-index: 2; padding-bottom: clamp(48px, 8vh, 96px); }
+.dost .hero-kicker { font-family: var(--font-caption); font-size: var(--t-lead); font-weight: 500; color: var(--ink-muted); margin-bottom: 16px; }
+.dost .hero-lead { margin-top: 30px; max-width: 31ch; }
+.dost .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 40px; }
+.dost .hero-figure {
+  --pw: clamp(250px, 27vw, 400px);
+  --orb-light: var(--pw);
+  grid-column: 8 / span 5; justify-self: center;
+  position: relative; width: var(--pw); height: calc(var(--pw) * 1.62);
+}
+.dost .hero-figure .device { position: relative; z-index: 1; }
+/* Sits exactly on the orb inside the screen: 3% bezel + 33.1% of the screen height. */
+.dost .hero-figure .sunlight { left: 50%; top: calc(var(--pw) * .7073); }
+
+.dost .facts { padding-block: 36px; border-bottom: 1px solid var(--hair); }
+.dost .facts dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px var(--gap); }
+.dost .facts dt { font-family: var(--font-caption); font-size: var(--t-small); font-weight: 500; color: var(--ink-muted); }
+.dost .facts dd { margin-top: 8px; font-weight: 700; line-height: 1.35; max-width: 24ch; }
+
+/* ---------- The brief ---------- */
+
+.dost .brief { padding-block: var(--section); }
+.dost .brief .h2 { grid-column: 1 / span 5; }
+.dost .brief-people { grid-column: 7 / span 6; display: grid; gap: 40px; }
+.dost .person { display: grid; grid-template-columns: 72px 1fr; gap: 4px 20px; align-items: start; }
+.dost .person img { grid-row: span 2; width: 72px; height: 72px; margin-top: -8px; }
+.dost .person p { margin-top: 8px; }
+.dost .job { grid-column: 1 / -1; margin-top: clamp(64px, 8vw, 120px); padding-top: clamp(32px, 4vw, 48px); border-top: 1px solid var(--hair-strong); max-width: 24ch; }
+.dost .job .soft { display: block; font-size: var(--t-lead); letter-spacing: 0; font-weight: 500; font-family: var(--font-caption); margin-bottom: 12px; color: var(--ink-muted); }
+
+/* ---------- How it works ---------- */
+
+.dost .how { padding-block: var(--section) calc(var(--section) * .7); }
+.dost .section-head { align-items: end; margin-bottom: clamp(56px, 7vw, 104px); }
+.dost .section-head .h2 { grid-column: 1 / span 6; }
+.dost .section-head .lead { grid-column: 8 / span 5; }
+.dost .flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gap); }
+.dost .flow-step .device { width: min(100%, 250px); }
+.dost .flow-text { position: relative; margin-top: 40px; padding-top: 66px; padding-right: 8px; }
+.dost .flow-text p { margin-top: 10px; max-width: 26ch; }
+.dost .flow-n {
+  position: absolute; top: 0; left: 0; width: 46px; height: 46px; border-radius: 50%;
+  display: grid; place-items: center; background: #fff; box-shadow: inset 0 0 0 1.5px var(--ink);
+  font: 600 1.3125rem/1 var(--font-caption); font-variant-numeric: tabular-nums;
+}
+/* The track between numbers, like the app's own plan. */
+.dost .flow-text::before { content: ""; position: absolute; top: 23px; left: 46px; right: calc(-1 * var(--gap)); height: 1px; background: var(--hair-strong); }
+.dost .flow-step:last-child .flow-text::before { display: none; }
+.dost .flow .script { font-size: 1.35em; line-height: .8; color: var(--ink); }
+
+.dost .moment { position: relative; isolation: isolate; display: grid; justify-items: center; text-align: center; margin-top: var(--section); }
+.dost .moment .h2 { max-width: 15ch; }
+.dost .moment > .lead { margin-top: 28px; max-width: 33ch; }
+.dost .moment-stage { position: relative; display: grid; justify-items: center; width: 100%; margin-top: clamp(48px, 6vw, 88px); }
+/* z-index -1 keeps the light behind the heading above it (.moment isolates it). */
+.dost .moment-stage .sunlight { z-index: -1; left: calc(50% - min(50%, 280px) + 62px); top: 62px; --orb-light: min(740px, 120vw); }
+.dost .moment-stage .light-field { display: none; }
+.dost .island-figure { width: min(100%, 560px); text-align: left; }
+.dost .island-figure figcaption { margin-top: 24px; text-align: center; }
+.dost .says-label { margin-top: clamp(40px, 5vw, 64px); }
+.dost .says { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px clamp(24px, 3.4vw, 52px); margin-top: 8px; }
+.dost .says li { font-size: var(--t-lead); font-weight: 800; letter-spacing: -.012em; line-height: 1.3; }
+
+/* ---------- After dark: privacy and safety ---------- */
+
+.dost .night {
+  position: relative; isolation: isolate; overflow: clip;
+  padding-block: var(--section);
+  background: var(--cocoa); color: var(--cream);
+  line-height: 1.6;
+}
+.dost .night .h2, .dost .night .h3 { color: #fff; }
+.dost .night .caption, .dost .night .muted { color: var(--night-muted); }
+.dost .night-head { align-items: center; }
+.dost .night-orb { grid-column: 1 / span 5; position: relative; width: min(100%, 440px); aspect-ratio: 1; justify-self: center; }
+.dost .night-orb .glow {
+  position: absolute; inset: -55%; border-radius: 50%; z-index: -1;
+  background: radial-gradient(closest-side, rgba(237, 57, 40, .42), rgba(244, 106, 69, .15) 55%, rgba(30, 20, 19, 0));
+  transition: opacity 1.6s var(--ease-out);
+}
+.dost .night-orb img { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity .7s var(--ease-out); }
+.dost .night-orb .orb-open { opacity: 0; }
+.dost .night-copy { grid-column: 7 / span 6; }
+.dost .night-copy .lead { margin-top: 28px; }
+.dost .night .script { font-size: 1.22em; line-height: .9; color: var(--peach); font-weight: 400; letter-spacing: 0; }
+
+.dost .guards { margin-top: clamp(72px, 9vw, 128px); row-gap: clamp(56px, 6vw, 88px); }
+.dost .guard { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: var(--gap) clamp(20px, 3vw, 40px); align-items: center; }
+.dost .guard:nth-child(1) { grid-column: 1 / span 6; }
+.dost .guard:nth-child(2) { grid-column: 7 / span 6; }
+.dost .guard .phone { box-shadow: 0 0 0 1px rgba(255, 255, 255, .12), 0 40px 80px -30px rgba(0, 0, 0, .7); }
+.dost .guard p { margin-top: 12px; }
+.dost .guard q, .dost .line-quote { display: block; margin-top: 16px; font-weight: 700; color: #fff; quotes: "“" "”"; }
+
+.dost .lines { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); border-top: 1px solid rgba(255, 241, 230, .22); padding-top: clamp(40px, 5vw, 64px); }
+.dost .lines .say { color: #fff; margin-top: 14px; max-width: 18ch; }
+.dost .lines p { margin-top: 16px; max-width: 40ch; }
+.dost .stop-word { font-size: clamp(4.5rem, 2rem + 10vw, 10rem); font-weight: 800; line-height: .9; letter-spacing: -.045em; color: #fff; margin-top: 10px; }
+.dost .privacy-note { grid-column: 1 / span 8; padding-top: 32px; border-top: 1px solid rgba(255, 241, 230, .22); }
+
+/* ---------- The system ---------- */
+
+.dost .system { padding-block: var(--section); }
+.dost .system-block { margin-top: clamp(64px, 8vw, 120px); padding-top: clamp(32px, 4vw, 48px); border-top: 1px solid var(--hair); }
+.dost .system-block > .h3 + p { margin-top: 12px; }
+
+.dost .type-spec { align-items: end; }
+.dost .type-aa { grid-column: 1 / span 5; font-size: clamp(7rem, 4rem + 13vw, 15rem); font-weight: 800; line-height: .82; letter-spacing: -.05em; }
+.dost .type-aa span { font-weight: 300; color: var(--ink-soft); }
+.dost .type-list { grid-column: 7 / span 6; display: grid; gap: 28px; }
+.dost .type-list dt { font-size: var(--t-h3); font-weight: 800; letter-spacing: -.01em; line-height: 1.2; }
+.dost .type-list dt.as-caption { font-family: var(--font-caption); font-weight: 600; letter-spacing: 0; }
+.dost .type-list dt.as-script { font-family: var(--font-script); font-weight: 400; font-size: 2.25rem; line-height: 1; letter-spacing: 0; }
+.dost .type-list dd { margin-top: 8px; }
+
+.dost .twin { align-items: center; }
+.dost .twin-copy { grid-column: 1 / span 6; }
+.dost .twin-copy p { margin-top: 12px; }
+.dost .twin-demo { grid-column: 8 / span 5; display: grid; gap: 12px; justify-items: center; padding: 40px 32px; border-radius: 40px; background: radial-gradient(120% 90% at 50% 0%, #fff4ec, var(--cream)); }
+.dost .twin-demo .btn { width: 100%; max-width: 340px; min-height: 68px; font-size: 1.375rem; pointer-events: none; }
+.dost .twin-demo .twin-or { font-weight: 700; font-size: var(--t-small); }
+
+.dost .swatches { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--gap); margin-top: 32px; }
+.dost .swatch-chip { aspect-ratio: 1; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--hair); }
+.dost .swatch h4 { margin: 16px 0 0; font-size: var(--t-small); font-weight: 800; }
+.dost .swatch code { font-family: var(--font-caption); font-size: var(--t-small); color: var(--ink-muted); }
+.dost .swatch p { font-size: var(--t-small); margin-top: 4px; line-height: 1.4; }
+
+.dost .poses { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 28px var(--gap); margin-top: 40px; }
+.dost .pose { display: grid; justify-items: center; gap: 4px; text-align: center; }
+.dost .pose img { width: 100%; max-width: 132px; aspect-ratio: 1; }
+
+.dost .gallery {
+  display: grid; grid-auto-flow: column; grid-auto-columns: clamp(200px, 19vw, 248px);
+  gap: clamp(20px, 2.4vw, 32px); margin-top: 40px; padding: 8px var(--gutter) 40px;
+  margin-inline: calc(-1 * var(--gutter));
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter);
+  scrollbar-width: thin; scrollbar-color: var(--hair-strong) transparent;
+}
+.dost .gallery li { scroll-snap-align: start; }
+.dost .gallery figcaption { margin-top: 18px; }
+
+/* ---------- Built end to end ---------- */
+
+.dost .build { padding-block: var(--section); border-top: 1px solid var(--hair); }
+.dost .stack { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px var(--gap); }
+.dost .stack article { padding-top: 24px; border-top: 1.5px solid var(--ink); }
+.dost .stack p { margin-top: 12px; }
+.dost .directions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); margin-top: 40px; }
+.dost .directions img { width: 100%; aspect-ratio: 1200 / 630; object-fit: cover; border-radius: 18px; box-shadow: var(--shadow-device); }
+.dost .directions figcaption { margin-top: 18px; }
+.dost .directions a, .dost .directions a:hover { display: block; text-decoration: none; }
+.dost .directions a:hover strong { text-decoration: underline; text-underline-offset: .2em; }
+.dost .directions figcaption strong { display: block; font-size: var(--t-body); color: var(--ink); font-family: var(--font-ui); font-weight: 800; }
+
+/* ---------- Closing ---------- */
+
+.dost .close { position: relative; isolation: isolate; overflow: clip; padding-block: var(--section); text-align: center; display: grid; justify-items: center; }
+.dost .close-orb { position: relative; width: clamp(150px, 16vw, 220px); aspect-ratio: 1; margin-bottom: 32px; }
+.dost .close-orb .sunlight { left: 50%; top: 50%; --orb-light: clamp(260px, 30vw, 420px); }
+.dost .close-orb img { position: relative; z-index: 1; }
+.dost .close .wrap { position: relative; z-index: 2; }
+.dost .close .lead { margin-top: 24px; }
+.dost .close .btn { margin-top: 40px; }
+
+/* =================================================================
+   SIGN-UP  (/dost/signup/)
+   ================================================================= */
+
+.dost--standalone {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+.dost--standalone .signup {
+  flex: 1 0 auto;
+  display: grid;
+  place-items: center;
+}
+.dost .dost-foot--minimal {
+  padding-block: 20px 24px;
+  border-top-color: var(--hair);
+}
+.dost .dost-foot--minimal .wordmark {
+  font-size: 1.875rem;
+}
+.dost .dost-foot--minimal .dost-foot__inner {
+  align-items: center;
+}
+.dost .dost-foot__by--right {
+  margin-right: 0;
+  margin-left: auto;
+}
+@media (max-height: 760px) and (min-width: 901px) {
+  .dost .signup { padding-block: 16px; }
+  .dost .signup-stack { gap: 18px; }
+  .dost .signup-orb { width: 108px; }
+  .dost .signup-title { font-size: clamp(2.4rem, 3.2vw, 3.5rem); }
+  .dost .wl-form { margin-top: 18px; }
+  .dost .wl-alt { margin-top: 14px; }
+  .dost .dost-foot--minimal { padding-block: 14px 16px; }
+}
+
+.dost .signup {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding-block: clamp(28px, 4.5vh, 56px) clamp(28px, 4.5vh, 52px);
+}
+.dost .signup-stack {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: clamp(24px, 3.2vh, 36px);
+  width: min(100% - 2 * var(--gutter), 740px);
+}
+.dost .signup-stage {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  width: min(100%, 460px);
+}
+.dost .signup-orb {
+  position: relative;
+  width: clamp(112px, 12vw, 152px);
+  aspect-ratio: 1;
+}
+.dost .signup-orb .sunlight {
+  left: 50%;
+  top: 50%;
+  --orb-light: clamp(220px, 26vw, 340px);
+}
+.dost .signup-orb .rings circle:nth-child(1) { stroke-opacity: .34; }
+.dost .signup-orb .rings circle:nth-child(2) { stroke-opacity: .24; }
+.dost .signup-orb .rings circle:nth-child(3) { stroke-opacity: .16; }
+.dost .signup-orb .rings circle:nth-child(4) { stroke-opacity: .10; }
+.dost .signup-orb img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  transition: opacity .5s var(--ease-out);
+}
+.dost .signup-orb .orb-happy { opacity: 0; }
+.dost .is-joined .signup-orb .orb-happy { opacity: 1; }
+.dost .is-joined .signup-orb .orb-listening { opacity: 0; }
+.dost .is-joined .signup-title,
+.dost .is-joined .signup-lead { display: none; }
+.dost .is-joined .wl-done { margin-top: 0; }
+
+.dost .signup-stage .island-figure {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 430px);
+  margin-top: -10px;
+  text-align: left;
+}
+.dost .signup-stage .island {
+  padding: 18px 20px;
+  border-radius: 28px;
+}
+.dost .signup-stage .island-orb {
+  width: 72px;
+  height: 72px;
+  margin: -14px 0 -14px -14px;
+}
+.dost .signup-stage .island-count {
+  font-size: 1.0625rem;
+}
+.dost .signup-stage .island-step {
+  margin: 10px 4px 4px;
+  font-size: clamp(1.25rem, 1.12rem + .45vw, 1.5625rem);
+  line-height: 1.18;
+}
+
+.dost .signup-copy {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  width: 100%;
+}
+.dost .signup-title {
+  font-size: clamp(2.5rem, 1.75rem + 3.1vw, 4.35rem);
+  line-height: 1.04;
+}
+.dost .signup-title .script {
+  font-size: 1.12em;
+  line-height: .85;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.dost .signup-lead {
+  margin-top: 16px;
+  max-width: 40ch;
+  font-size: clamp(1.1875rem, 1.1rem + .3vw, 1.375rem);
+}
+
+.dost .wl-form {
+  margin-top: 28px;
+  display: grid;
+  gap: 16px;
+  width: 100%;
+  max-width: 36rem;
+  text-align: left;
+}
+.dost .wl-field { display: grid; gap: 8px; }
+.dost .wl-label { font-weight: 700; font-size: var(--t-small); }
+.dost .wl-optional { font-family: var(--font-caption); font-weight: 500; color: var(--ink-muted); margin-left: 8px; }
+.dost .wl-hint { font-size: var(--t-small); color: var(--ink-muted); line-height: 1.45; }
+.dost .wl-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: stretch;
+}
+.dost .wl-input, .dost .wl-select {
+  width: 100%; min-height: 60px; padding: 0 22px;
+  border: 1.5px solid #8f7a76; border-radius: 14px;
+  background: #fff; color: var(--ink);
+  font: 500 1.1875rem/1.2 var(--font-ui);
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.dost .wl-select {
+  appearance: none; padding-right: 52px; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10' viewBox='0 0 16 10'%3E%3Cpath d='M1.5 1.5 8 8l6.5-6.5' fill='none' stroke='%23452b2b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 20px center;
+}
+.dost .wl-input::placeholder { color: var(--ink-muted); opacity: 1; }
+.dost .wl-input:hover, .dost .wl-select:hover { border-color: var(--ink); }
+.dost .wl-input:focus-visible, .dost .wl-select:focus-visible { outline: none; border-color: var(--go); box-shadow: 0 0 0 3px rgba(38, 122, 104, .32); border-radius: 14px; }
+.dost .wl-input[aria-invalid="true"], .dost .wl-select[aria-invalid="true"] { border-color: var(--vermilion); border-width: 2px; }
+.dost .wl-error, .dost .wl-status {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: var(--t-small); font-weight: 700; line-height: 1.4; color: var(--ink);
+}
+.dost .wl-error[hidden], .dost .wl-status[hidden] { display: none; }
+/* The "!" mark carries the error, not the colour alone. */
+.dost .wl-error::before, .dost .wl-status::before {
+  content: "!"; flex: none; width: 24px; height: 24px; margin-top: 1px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--vermilion); color: #fff; font-size: 1rem; font-weight: 800; line-height: 1;
+}
+.dost .wl-status { padding: 14px 18px; border-radius: 14px; background: #fff1ee; box-shadow: inset 0 0 0 1px rgba(237, 57, 40, .35); }
+.dost .wl-submit { min-width: 210px; white-space: nowrap; }
+
+.dost .wl-done {
+  margin-top: 28px;
+  width: 100%;
+  max-width: 36rem;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+}
+.dost .wl-done .h2 { font-size: clamp(1.875rem, 1.5rem + 1.5vw, 2.75rem); }
+.dost .wl-done .h2:focus { outline: none; }
+.dost .wl-done-copy { max-width: 42ch; }
+.dost .wl-tag { display: inline-flex; align-items: center; gap: 10px; min-height: 38px; padding: 0 18px; border-radius: 999px; background: var(--go); color: #fff; font-weight: 800; font-size: var(--t-small); }
+.dost .wl-tag::before { content: ""; width: 12px; height: 7px; border: solid #fff; border-width: 0 0 2.5px 2.5px; rotate: -45deg; translate: 0 -2px; }
+
+.dost .wl-lang-card {
+  margin-top: 8px;
+  width: 100%;
+  padding: 22px 24px;
+  border-radius: 16px;
+  border: 1px solid var(--hair-strong);
+  background: #fff;
+  text-align: left;
+  display: grid;
+  gap: 16px;
+}
+.dost .wl-lang-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: stretch;
+  margin-top: 4px;
+}
+.dost .wl-lang-submit { white-space: nowrap; padding: 0 24px; }
+.dost .wl-done-language {
+  margin-top: 4px;
+  padding: 14px 20px;
+  border-radius: 14px;
+  background: #edf5f3;
+  color: var(--ink);
+  font-weight: 700;
+}
+.dost .wl-done-link { margin-top: 6px; }
+.dost .wl-alt { margin-top: 22px; }
+.dost .wl-alt .text-link { display: inline-flex; }
+
+/* =================================================================
+   LAUNCH IDEAS  (/dost/launch/)
+   ================================================================= */
+
+.dost .launches { padding: calc(var(--bar-h) + clamp(24px, 6vh, 72px)) 0 var(--section); }
+.dost .launches .lead { margin-top: 24px; max-width: 40ch; }
+.dost .launch-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 4vw, 56px) var(--gap); margin-top: clamp(48px, 6vw, 88px); }
+.dost .launch-list a, .dost .launch-list a:hover { display: grid; gap: 8px; text-decoration: none; }
+.dost .launch-list img { width: 100%; aspect-ratio: 1200 / 630; object-fit: cover; border-radius: 20px; box-shadow: var(--shadow-device); margin-bottom: 12px; transition: translate .3s var(--ease-out); }
+.dost .launch-list a:hover img { translate: 0 -4px; }
+.dost .launch-list a:hover .h3 { text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1.5px; }
+
+/* =================================================================
+   Responsive
+   ================================================================= */
+
+@media (max-width: 1100px) {
+  .dost .poses { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .dost .stack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dost .guard { grid-template-columns: minmax(0, 180px) minmax(0, 1fr); }
+}
+
+@media (max-width: 900px) {
+  .dost { --bar-h: 80px; }
+  .dost .grid12 > * { grid-column: 1 / -1 !important; }
+  .dost .hero-grid { min-height: 0; }
+  .dost .hero-copy { padding-bottom: 48px; }
+  .dost .hero-figure { --pw: min(68vw, 300px); height: calc(var(--pw) * 1.3); }
+  .dost .facts dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dost .brief-people { margin-top: 40px; }
+  .dost .section-head .lead { margin-top: 24px; }
+  /* The four-step flow becomes a row you can swipe, with the next phone peeking in. */
+  .dost .flow {
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(66vw, 250px);
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter);
+    margin-inline: calc(-1 * var(--gutter)); padding: 4px var(--gutter) 24px;
+  }
+  .dost .flow-step { scroll-snap-align: start; }
+  .dost .night-orb { width: min(64vw, 320px); margin-bottom: 40px; }
+  .dost .guard { grid-template-columns: minmax(0, 160px) minmax(0, 1fr); }
+  .dost .guards { row-gap: 56px; }
+  .dost .lines { grid-template-columns: 1fr; gap: 56px; }
+  .dost .type-list { margin-top: 32px; }
+  .dost .twin-demo { margin-top: 32px; }
+  .dost .swatches { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 32px; }
+  .dost .directions { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(80vw, 420px); overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(-1 * var(--gutter)); padding: 4px var(--gutter) 24px; scroll-padding-inline: var(--gutter); }
+  .dost .directions figure { scroll-snap-align: start; }
+  .dost .signup-orb { width: 112px; }
+  .dost .signup-orb .sunlight { --orb-light: 220px; }
+}
+
+@media (max-width: 600px) {
+  .dost .wordmark { font-size: 2rem; }
+  .dost-bar__nav .btn { display: none; }
+  .dost .hero-actions .btn { width: 100%; }
+  .dost .guard { grid-template-columns: 1fr; }
+  .dost .guard .device { width: min(100%, 220px); }
+  .dost .stack { grid-template-columns: 1fr; }
+  .dost .launch-list { grid-template-columns: 1fr; }
+  .dost .poses { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .dost .swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dost .swatch-chip { width: 88px; }
+  .dost .island { padding: 16px; border-radius: 26px; }
+  .dost .island-orb { width: 64px; height: 64px; margin: -12px 0 -12px -12px; }
+  .dost .island-actions { gap: 8px; }
+  .dost .island-pill { padding: 0 10px; }
+  .dost .twin-demo { padding: 32px 20px; }
+  .dost .wl-row, .dost .wl-lang-row { grid-template-columns: 1fr; }
+  .dost .wl-submit, .dost .wl-lang-submit { width: 100%; }
+  .dost .wl-lang-card { padding: 18px; }
+  .dost .dost-foot--minimal .dost-foot__inner { flex-direction: row; justify-content: space-between; }
+  .dost .dost-foot:not(.dost-foot--minimal) .dost-foot__inner { flex-direction: column; align-items: flex-start; }
+}
+
+@media (max-width: 400px) {
+  .dost .facts dl { grid-template-columns: 1fr; }
+}
+
+/* =================================================================
+   Motion: only when the reader welcomes it. Without it every view is already in its final state.
+   ================================================================= */
+
+@media (prefers-reduced-motion: no-preference) {
+  .dost .light-field, .dost .backlight { animation: dost-dawn 1.9s var(--ease-out) both; }
+  .dost .backlight { animation-delay: .15s; }
+  .dost .rings circle { animation: dost-ring-in 1.8s var(--ease-out) both; }
+  .dost .rings circle:nth-child(2) { animation-delay: .12s; }
+  .dost .rings circle:nth-child(3) { animation-delay: .24s; }
+  .dost .rings circle:nth-child(4) { animation-delay: .36s; }
+  .dost .rings { animation: dost-breathe 6s var(--ease-loop) 2s infinite alternate; }
+  .dost .signup-orb > img { animation: dost-orb-float 5.5s var(--ease-loop) 1.6s infinite alternate; }
+
+  .dost .hero-copy > *, .dost .signup-copy > :not(.wl-done) { animation: dost-lift 1s var(--ease-out) both; }
+  .dost .hero-copy > :nth-child(2), .dost .signup-copy > :nth-child(2) { animation-delay: .1s; }
+  .dost .hero-copy > :nth-child(3), .dost .signup-copy > :nth-child(3) { animation-delay: .22s; }
+  .dost .hero-copy > :nth-child(4), .dost .signup-copy > :nth-child(4) { animation-delay: .32s; }
+  .dost .hero-figure .device { animation: dost-rise 1.4s var(--ease-out) .3s both; }
+  .dost .signup-stage .island { animation: dost-island-open 1.05s var(--ease-out) .35s both; }
+  .dost .signup-stage .island > * { animation: dost-fade-up .65s var(--ease-out) .85s both; }
+
+  /* Reveals only animate content that is visible by default. JS adds .is-in just before it scrolls into view. */
+  .dost-motion .dost [data-reveal].is-in:not(.no-anim) { animation: dost-reveal 1.1s var(--ease-out) both; }
+  .dost-motion .dost .flow-step.is-in:nth-child(2) { animation-delay: .09s; }
+  .dost-motion .dost .flow-step.is-in:nth-child(3) { animation-delay: .18s; }
+  .dost-motion .dost .flow-step.is-in:nth-child(4) { animation-delay: .27s; }
+
+  /* The step card opens like the island does: a pill that grows into the card. */
+  .dost-motion .dost .moment-stage.is-in .island { animation: dost-island-open 1.1s var(--ease-out) .2s both; }
+  .dost-motion .dost .moment-stage.is-in .island > * { animation: dost-fade-up .7s var(--ease-out) .8s both; }
+
+  /* Lights down: Dost is listening, then closes its eyes and the glow dims. */
+  .dost-motion .dost .night-orb:not(.is-in) .orb-open { opacity: 1; }
+  .dost-motion .dost .night-orb:not(.is-in) .orb-closed { opacity: 0; }
+  .dost-motion .dost .night-orb.is-in .orb-open { transition-delay: .9s; }
+  .dost-motion .dost .night-orb.is-in .orb-closed { transition-delay: .9s; }
+  .dost-motion .dost .night-orb.is-in .glow { opacity: .55; transition-delay: 1.1s; }
+
+  .dost .pose img { transition: translate .5s var(--ease-out); }
+  .dost .pose:hover img { translate: 0 -4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dost *, .dost *::before, .dost *::after { transition: none !important; }
+}
+
+@keyframes dost-reveal { from { opacity: 0; transform: translateY(28px); } }
+@keyframes dost-dawn { from { opacity: 0; scale: .9; } to { opacity: 1; scale: 1; } }
+@keyframes dost-orb-float { from { transform: translateY(0); } to { transform: translateY(-5px); } }
+@keyframes dost-ring-in { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: scale(1); } }
+@keyframes dost-breathe { from { scale: 1; } to { scale: 1.03; } }
+@keyframes dost-lift { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes dost-rise { from { opacity: 0; transform: translateY(48px); } to { opacity: 1; transform: none; } }
+@keyframes dost-fade-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes dost-island-open {
+  from { clip-path: inset(0 30% calc(100% - 64px) 30% round 32px); }
+  to { clip-path: inset(0 0 0 0 round 34px); }
+}

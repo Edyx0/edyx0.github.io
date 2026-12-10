@@ -1,0 +1,1644 @@
+/* ==========================================================================
+   DOST — Unified Product Launch Site (Cinematic Motion & Craft)
+   Daylight white (#FFFFFF) + warm orb light, Atkinson Hyperlegible Next,
+   vivid vermilion (#ED3928) Shantell Sans pen annotations, warm post-it yellow
+   (#FFEA8E) details, Lenis heavy smooth scroll, and rich scroll choreography.
+   ========================================================================== */
+
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("/dost/fonts/AtkinsonHyperlegibleNext.woff") format("woff");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Afacad";
+  src: url("/dost/fonts/Afacad.woff") format("woff");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Damion";
+  src: url("/dost/fonts/Damion-Regular.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Shantell Sans";
+  src: url("/dost/launch/fonts/ShantellSans-latin.woff2") format("woff2");
+  font-weight: 300 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Shantell Sans";
+  src: url("/dost/launch/fonts/ShantellSans-latin-ext.woff2") format("woff2");
+  font-weight: 300 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  --ink: #452b2b;
+  --ink-soft: #7a635f;
+  --ink-muted: #614946;
+  --cocoa: #1e1413;
+  --vermilion: #ed3928;
+  --vermilion-err: #c2281a;
+  --go: #267a68;
+  --go-deep: #1d6253;
+  --go-tint: #edf5f3;
+  --sticky: #ffea8e;
+  --sticky-hover: #fff8d6;
+  --bisque: #ffe0c9;
+  --peach: #ffd3b6;
+  --cream: #fff1e6;
+  --paper: #ffffff;
+  --bezel: #17100f;
+  --hair: rgba(69, 43, 43, .14);
+  --hair-strong: rgba(69, 43, 43, .32);
+
+  --font-ui: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-caption: "Afacad", "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  --font-script: "Damion", "Snell Roundhand", cursive;
+  --font-pen: "Shantell Sans", "Atkinson Hyperlegible Next", system-ui, sans-serif;
+
+  --t-display: clamp(2.85rem, 1.85rem + 3.8vw, 5.25rem);
+  --t-h2: clamp(2.25rem, 1.55rem + 2.5vw, 3.85rem);
+  --t-h3: clamp(1.375rem, 1.24rem + .5vw, 1.6875rem);
+  --t-lead: clamp(1.25rem, 1.15rem + .42vw, 1.5625rem);
+  --t-body: clamp(1.1875rem, 1.14rem + .18vw, 1.28rem);
+  --t-small: 1.1875rem;
+
+  --gutter: clamp(24px, 5vw, 72px);
+  --gap: clamp(20px, 2.2vw, 32px);
+  --section: clamp(92px, 10vw, 152px);
+
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-loop: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --shadow-device: 0 0 0 1px rgba(69, 43, 43, .08), 0 30px 60px -26px rgba(30, 20, 19, .4), 0 12px 24px -12px rgba(30, 20, 19, .22);
+  --shadow-card: 0 26px 50px -18px rgba(30, 20, 19, .38), 0 8px 16px -6px rgba(30, 20, 19, .24);
+  --shadow-sheet: 0 1px 2px rgba(30, 20, 19, .08), 0 24px 44px -24px rgba(30, 20, 19, .26);
+
+  --orb-light-strong: radial-gradient(closest-side,
+    rgba(255, 198, 160, .95) 0%, rgba(255, 211, 182, .78) 18%,
+    rgba(255, 224, 201, .52) 38%, rgba(255, 236, 222, .25) 60%,
+    rgba(255, 248, 242, .08) 80%, rgba(255, 255, 255, 0) 100%);
+  --orb-light-soft: radial-gradient(closest-side,
+    rgba(255, 207, 176, .84) 0%, rgba(255, 222, 198, .48) 32%,
+    rgba(255, 238, 226, .18) 64%, rgba(255, 255, 255, 0) 100%);
+}
+
+/* ---------- Base ---------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overflow-x: clip; }
+html.lenis, html.lenis body { height: auto; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: var(--t-body);
+  font-weight: 420;
+  line-height: 1.55;
+  font-kerning: normal;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+[hidden] { display: none !important; }
+::selection { background: var(--peach); color: var(--ink); }
+
+h1, h2, h3 { font-weight: 800; text-wrap: balance; }
+p { text-wrap: pretty; }
+a { color: inherit; text-decoration-thickness: 1.5px; text-underline-offset: .22em; }
+:focus-visible { outline: 3px solid var(--go); outline-offset: 3px; border-radius: 6px; }
+
+.wrap { width: min(100% - 2 * var(--gutter), 1240px); margin-inline: auto; }
+.grid12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
+
+.skip {
+  position: absolute; left: 16px; top: -200px; z-index: 40;
+  background: var(--ink); color: #fff; padding: 14px 20px; border-radius: 12px;
+  font-weight: 700; text-decoration: none;
+}
+.skip:focus { top: 16px; }
+
+/* ---------- Shared Typography ---------- */
+
+.display { font-size: var(--t-display); line-height: 1.01; letter-spacing: -0.03em; }
+.h2 { font-size: var(--t-h2); line-height: 1.04; letter-spacing: -0.025em; }
+.h3 { font-size: var(--t-h3); line-height: 1.2; letter-spacing: -0.015em; }
+.lead { font-size: var(--t-lead); line-height: 1.44; font-weight: 440; max-width: 36ch; }
+.soft { color: var(--ink-soft); }
+.script { font-family: var(--font-script); font-weight: 400; letter-spacing: 0; }
+.caption { font-family: var(--font-caption); font-size: var(--t-small); font-weight: 500; color: var(--ink-muted); line-height: 1.4; }
+.nowrap { white-space: nowrap; }
+
+/* Vivid vermilion handwritten human margin voice (matching Fridge Notes) */
+.pen-note {
+  font-family: var(--font-pen);
+  font-weight: 600;
+  font-variation-settings: "INFM" 95, "BNCE" 45;
+  font-size: clamp(1.28rem, 1.08rem + .58vw, 1.56rem);
+  line-height: 1.14;
+  color: var(--vermilion);
+  text-wrap: balance;
+  text-shadow: 2px 0 #fff, -2px 0 #fff, 0 2px #fff, 0 -2px #fff;
+}
+
+.pen-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.pen-svg path {
+  fill: none;
+  stroke: var(--vermilion);
+  stroke-width: 3.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Buttons & Inputs ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 58px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--go);
+  color: #fff;
+  font: 750 var(--t-small)/1.1 var(--font-ui);
+  letter-spacing: -.005em;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .2s ease, translate .18s var(--ease-out), box-shadow .22s var(--ease-out);
+}
+.btn:hover { background: var(--go-deep); translate: 0 -1px; }
+.btn:active { translate: 0 1px; }
+.btn:disabled { cursor: progress; opacity: .82; }
+.btn--sm { min-height: 48px; padding: 0 22px; }
+
+.text-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: 700 var(--t-body)/1.2 var(--font-ui);
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: .26em;
+}
+.text-btn::after { content: "→"; display: inline-block; transition: translate .24s var(--ease-out); }
+.text-btn:hover::after { translate: 4px 0; }
+
+.field-label { display: block; margin-bottom: 8px; font-weight: 700; font-size: var(--t-small); }
+.field-row { display: flex; flex-wrap: wrap; gap: 12px; }
+.field {
+  flex: 1 1 240px;
+  min-width: 0;
+  min-height: 58px;
+  padding: 0 22px;
+  border: 1.5px solid #8f7a76;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--ink);
+  font: 500 1.1875rem/1.2 var(--font-ui);
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.field::placeholder { color: var(--ink-muted); opacity: 1; }
+.field:hover { border-color: var(--ink); }
+.field:focus-visible { outline: none; border-color: var(--go); box-shadow: 0 0 0 3px rgba(38, 122, 104, .32); }
+.field[aria-invalid="true"] { border-color: var(--vermilion); border-width: 2px; }
+
+.form-hint { margin-top: 10px; font-size: var(--t-small); color: var(--ink-muted); }
+.form-msg { margin-top: 10px; font-size: var(--t-small); font-weight: 700; }
+.form-msg:empty { display: none; }
+.form-msg.is-error { color: var(--vermilion-err); }
+.form-msg.is-error::before { content: "! "; font-weight: 800; }
+.form-msg.is-ok { color: var(--go); }
+
+/* ---------- Phone Frame & Dynamic Island Card ---------- */
+
+.device { container-type: inline-size; position: relative; }
+.phone {
+  position: relative;
+  padding: 3.4cqw;
+  border-radius: 15.6cqw;
+  background: var(--bezel);
+  box-shadow: var(--shadow-device), inset 0 0 0 1px rgba(255, 255, 255, .08);
+}
+.phone__screen {
+  position: relative;
+  border-radius: 12.2cqw;
+  overflow: hidden;
+  background: #fff;
+}
+.phone img {
+  width: 100%;
+  aspect-ratio: 1206 / 2622;
+  object-fit: cover;
+  border-radius: 12.2cqw;
+  background: #fff;
+}
+.phone__screen img { border-radius: 0; }
+
+/* Clean iOS Messages header masking the baked-in card on hero screen BEFORE Dynamic Island blooms */
+.phone__topbar {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 30.5%;
+  background: linear-gradient(to bottom, #ffffff 0%, #ffffff 82%, rgba(255, 255, 255, .96) 94%, rgba(255, 255, 255, 0) 100%);
+  padding: 5.2cqw 7.2cqw 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  pointer-events: none;
+  z-index: 2;
+}
+.phone__status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 8.2cqw;
+  font: 700 4.5cqw/1 var(--font-ui);
+  color: #1c1917;
+  letter-spacing: -.01em;
+}
+.phone__status-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.8cqw;
+}
+.phone__status-icons i {
+  display: inline-block;
+  background: #1c1917;
+  border-radius: 1px;
+}
+.phone__status-icons .sig { width: 4.5cqw; height: 2.8cqw; clip-path: polygon(0 65%, 22% 65%, 22% 100%, 0 100%, 36% 40%, 58% 40%, 58% 100%, 36% 100%, 74% 0, 100% 0, 100% 100%, 74% 100%); }
+.phone__status-icons .bat { width: 6.4cqw; height: 3.1cqw; border-radius: 1cqw; }
+
+.phone__contact {
+  margin-top: 6.5cqw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5cqw;
+  padding-bottom: 3.5cqw;
+  border-bottom: 1px solid rgba(69, 43, 43, .08);
+}
+.phone__avatar {
+  width: 11cqw;
+  height: 11cqw;
+  border-radius: 50%;
+  background: #e6dfd9;
+  color: #5b4946;
+  display: grid;
+  place-items: center;
+  font: 700 4.8cqw/1 var(--font-ui);
+}
+.phone__contact-name {
+  font: 600 4.2cqw/1 var(--font-ui);
+  color: #1c1917;
+}
+
+.island {
+  position: relative;
+  width: 100%;
+  padding: 20px 22px;
+  border-radius: 30px;
+  background: var(--cocoa);
+  color: #fff;
+  box-shadow: var(--shadow-card), inset 0 0 0 1px rgba(255, 255, 255, .08);
+}
+.island__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.island__orb { width: 80px; height: 80px; margin: -16px 0 -16px -16px; }
+.island__count {
+  margin: 4px 2px 0 0;
+  font: 600 1.125rem/1 var(--font-caption);
+  letter-spacing: .01em;
+  font-variant-numeric: tabular-nums;
+  color: #d6c5bc;
+}
+.island__step {
+  margin: 12px 2px 18px;
+  font-size: clamp(1.375rem, 1.18rem + .75vw, 1.95rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -.018em;
+  text-wrap: balance;
+}
+.island__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.island__pill {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 52px; padding: 0 14px; border-radius: 999px;
+  font-size: 1.0625rem; font-weight: 800; letter-spacing: -.01em;
+}
+.island__pill--soft { background: var(--bisque); color: var(--ink); }
+.island__pill--dark { background: #382c2a; color: #fff; }
+
+/* Orb sunlight & concentric breathing listening rings */
+.sunlight { position: absolute; z-index: 0; width: 0; height: 0; pointer-events: none; }
+.sunlight__field, .sunlight__core, .sunlight__rings {
+  position: absolute; left: 0; top: 0; translate: -50% -50%; border-radius: 50%;
+}
+.sunlight__field { width: calc(var(--light-size, 420px) * 3.1); aspect-ratio: 1; background: var(--orb-light-strong); }
+.sunlight__core { width: calc(var(--light-size, 420px) * 1.6); aspect-ratio: 1; background: var(--orb-light-soft); }
+.sunlight__rings { max-width: none; width: calc(var(--light-size, 420px) * 3.9); height: calc(var(--light-size, 420px) * 3.9); overflow: visible; }
+.sunlight__rings circle { fill: none; stroke: var(--go); stroke-width: 1; vector-effect: non-scaling-stroke; transform-box: fill-box; transform-origin: center; }
+.sunlight__rings circle:nth-child(1) { stroke-opacity: .28; }
+.sunlight__rings circle:nth-child(2) { stroke-opacity: .21; }
+.sunlight__rings circle:nth-child(3) { stroke-opacity: .14; }
+.sunlight__rings circle:nth-child(4) { stroke-opacity: .08; }
+
+/* ==========================================================================
+   HEADER (Sticky transparent-to-frosted hairline on scroll, like Good Morning)
+   ========================================================================== */
+
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  padding-block: 16px;
+  background: rgba(255, 255, 255, .92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--hair);
+  transition: background-color .3s ease, border-color .3s ease;
+}
+.masthead.is-top {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom-color: transparent;
+}
+.masthead__row {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 3vw, 40px);
+}
+.wordmark {
+  margin-right: auto;
+  padding: 4px 2px;
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: 2.5rem;
+  line-height: 1;
+  color: var(--ink);
+  text-decoration: none;
+}
+.masthead__nav ul { display: flex; gap: clamp(18px, 2.6vw, 34px); }
+.masthead__nav a {
+  display: inline-flex; align-items: center; min-height: 44px;
+  font-weight: 620; font-size: var(--t-small);
+  text-decoration: underline 2px transparent; text-underline-offset: 7px;
+  transition: text-decoration-color .2s ease;
+}
+.masthead__nav a:hover { text-decoration-color: var(--vermilion); }
+
+/* ==========================================================================
+   1. HERO — Good Morning Daylight + Plain Dynamic Island Morph + Fridge Notes Pen
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding-block: clamp(24px, 4.5vh, 56px) clamp(64px, 8.5vh, 108px);
+  border-bottom: 1px solid var(--hair);
+}
+.hero__grid { align-items: center; row-gap: 52px; }
+.hero__copy { grid-column: 1 / span 6; position: relative; z-index: 3; }
+
+.hero__greeting {
+  font-family: var(--font-caption);
+  font-size: var(--t-lead);
+  font-weight: 500;
+  color: var(--ink-muted);
+  margin-bottom: 14px;
+}
+.hero__title .line { display: block; }
+.hero__title .line--soft { color: var(--ink-soft); margin-top: .08em; }
+
+.hero__under { position: relative; display: inline-block; }
+.pen-svg--under { inset: auto -2% -0.22em -1%; width: 103%; height: .32em; }
+.pen-svg--under path { stroke-width: 4.5; }
+
+.hero__lead { margin-top: 24px; max-width: 34ch; }
+.hero__form { margin-top: 32px; max-width: 34rem; }
+
+/* Right column: Generous breathing room around Phone + Dynamic Island + margin pen notes */
+.hero__stage {
+  grid-column: 7 / span 6;
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 32px 24px 52px;
+}
+.hero__stage .sunlight { left: 46%; top: 34%; --light-size: clamp(240px, 24vw, 350px); }
+
+.hero__compose {
+  position: relative;
+  width: clamp(244px, 22.5vw, 292px);
+  margin-right: clamp(0px, 11vw, 156px);
+}
+
+.hero__phone-wrap {
+  position: relative;
+  z-index: 1;
+}
+
+/* Starts as a compact plain Dynamic Island pill INSIDE the phone status bar, then blooms outward */
+.hero__island {
+  position: absolute;
+  z-index: 4;
+  top: -12px;
+  left: -12%;
+  right: -12%;
+  width: auto;
+  padding: 18px 20px;
+  border-radius: 28px;
+}
+.hero__island .island__orb { width: 68px; height: 68px; margin: -12px 0 -12px -12px; }
+.hero__island .island__step { margin: 10px 2px 14px; font-size: clamp(1.25rem, 1.05rem + .52vw, 1.48rem); }
+.hero__island .island__pill { min-height: 44px; font-size: 1rem; }
+
+/* Hand-drawn annotation: top-right pointer to expanded island */
+.hero__note-top {
+  position: absolute;
+  z-index: 5;
+  left: calc(112% + 56px);
+  top: 0;
+  width: 9.8em;
+  text-align: left;
+  rotate: 2deg;
+}
+.hero__arrow-top {
+  position: absolute;
+  z-index: 5;
+  left: calc(112% + 8px);
+  top: 16px;
+  width: 48px;
+  height: 36px;
+  overflow: visible;
+  pointer-events: none;
+}
+.hero__arrow-top path { fill: none; stroke: var(--vermilion); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Hand-drawn loop + pulsing Signal tap ring on bottom-left + button & "tap here" */
+.hero__tap-svg {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.hero__tap-svg path { fill: none; stroke: var(--vermilion); stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; }
+
+.hero__tap-pulse {
+  position: absolute;
+  z-index: 4;
+  left: 5.5%;
+  bottom: 6.2%;
+  width: 11.5%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2.5px solid var(--vermilion);
+  pointer-events: none;
+  opacity: 0;
+}
+
+.hero__note-tap {
+  position: absolute;
+  z-index: 5;
+  left: 33%;
+  bottom: -44px;
+  white-space: nowrap;
+  rotate: -3deg;
+}
+
+/* ==========================================================================
+   2. HOW IT WORKS — Good Morning 4-phone flow + Fridge Notes pen captions & tilt
+   ========================================================================== */
+
+.how {
+  padding-block: var(--section) calc(var(--section) * .72);
+  overflow-x: clip;
+}
+.section-head { align-items: end; margin-bottom: clamp(48px, 6vw, 84px); row-gap: 20px; }
+.section-head__title { grid-column: 1 / span 6; }
+.section-head__lead { grid-column: 8 / span 5; }
+
+.flow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: clamp(22px, 2.5vw, 36px);
+  row-gap: 52px;
+}
+.flow__step { display: flex; flex-direction: column; }
+
+.flow__visual {
+  position: relative;
+  width: min(100%, 236px);
+  align-self: center;
+  rotate: var(--tilt, 0deg);
+  transition: rotate .5s var(--ease-expo), translate .5s var(--ease-expo);
+}
+.flow__step:hover .flow__visual { rotate: 0deg; translate: 0 -6px; }
+
+/* Soft Good Morning tap-light glow on Step 3 + button */
+.tap-light {
+  position: absolute;
+  left: 6.6%;
+  bottom: 6.5%;
+  width: 14%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(237, 57, 40, .55) 0%, rgba(237, 57, 40, 0) 70%);
+  pointer-events: none;
+}
+
+.flow__pen-note {
+  margin-top: 24px;
+  min-height: 2.4em;
+  text-align: center;
+  align-self: center;
+  max-width: 13ch;
+  rotate: var(--note-tilt, 0deg);
+}
+
+.flow__body {
+  position: relative;
+  margin-top: 20px;
+  padding-top: 62px;
+  padding-right: 6px;
+}
+.flow__n {
+  position: absolute;
+  top: 0; left: 0;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  background: #fff;
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+  font: 700 1.25rem/1 var(--font-caption);
+  font-variant-numeric: tabular-nums;
+  transition: background-color .35s ease, color .35s ease;
+}
+.flow__body::before {
+  content: "";
+  position: absolute;
+  top: 22px; left: 44px; right: calc(-1 * clamp(22px, 2.5vw, 36px));
+  height: 1px;
+  background: var(--hair-strong);
+}
+.flow__step:last-child .flow__body::before { display: none; }
+.flow__body p { margin-top: 10px; color: var(--ink-muted); max-width: 26ch; }
+.flow__body .script { font-size: 1.32em; line-height: .82; color: var(--ink); }
+
+/* ==========================================================================
+   3. INTERACTIVE STEP CARD — Good Morning pill-bloom centerpiece + pen pointer
+   ========================================================================== */
+
+.moment {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  padding-block: clamp(56px, 6vw, 96px) var(--section);
+  text-align: center;
+}
+.moment__head { display: grid; justify-items: center; gap: 20px; }
+.moment__head .h2 { max-width: 15ch; }
+.moment__head .lead { max-width: 38ch; }
+
+.moment__stage {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  margin-top: clamp(44px, 5vw, 72px);
+}
+.moment__stage .sunlight { left: 50%; top: 50%; --light-size: clamp(220px, 28vw, 380px); z-index: -1; }
+
+.moment__card-wrap {
+  position: relative;
+  width: min(100%, 540px);
+  text-align: left;
+}
+.moment__card-wrap .island {
+  padding: 24px 26px;
+  border-radius: 34px;
+}
+.moment__card-wrap .island__orb { width: 92px; height: 92px; margin: -18px 0 -18px -18px; }
+.moment__card-wrap .island__step {
+  margin: 14px 4px 22px;
+  font-size: clamp(1.5rem, 1.3rem + .8vw, 2.15rem);
+  transition: opacity .24s var(--ease-out), transform .24s var(--ease-out);
+}
+.moment__card-wrap .island__count,
+.moment__card-wrap .island__actions {
+  transition: opacity .24s var(--ease-out), transform .24s var(--ease-out);
+}
+.moment__card-wrap .island.is-changing :is(.island__step, .island__count, .island__actions) {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.moment__pointer {
+  position: absolute;
+  left: calc(100% + 26px);
+  top: 22px;
+  width: 10em;
+  text-align: left;
+  rotate: 2deg;
+}
+.moment__pointer-arrow {
+  position: absolute;
+  left: calc(100% - 4px);
+  top: 34px;
+  width: 34px;
+  height: 28px;
+  overflow: visible;
+  pointer-events: none;
+}
+.moment__pointer-arrow path { fill: none; stroke: var(--vermilion); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+
+.moment__controls {
+  margin-top: 26px;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+.moment__try { font-size: 1.35rem; rotate: -4deg; }
+
+.moment__says-label { margin-top: 36px; }
+.moment__says {
+  display: flex; flex-wrap: wrap; justify-content: center;
+  gap: 6px clamp(24px, 3.5vw, 52px);
+  margin-top: 8px;
+}
+.moment__says li { font-size: var(--t-lead); font-weight: 800; letter-spacing: -.015em; }
+
+/* ==========================================================================
+   4. SAFETY & HOUSE RULES — Clean Editorial + Fridge Notes Annotated Proofs
+   ========================================================================== */
+
+.safety {
+  padding-block: var(--section);
+  border-top: 1px solid var(--hair);
+  overflow-x: clip;
+}
+.safety__grid { align-items: start; row-gap: 56px; }
+.safety__copy { grid-column: 1 / span 6; }
+.safety__copy .lead { margin-top: 18px; }
+
+.rules { margin-top: 40px; display: grid; gap: 30px; }
+.rules li { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 16px; align-items: start; }
+.rules__check { width: 38px; height: 38px; margin-top: 2px; overflow: visible; }
+.rules__check rect { fill: none; stroke: var(--ink); stroke-width: 2.2; rx: 6; }
+.rules__check path { fill: none; stroke: var(--go); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.rules p { margin-top: 6px; color: var(--ink-muted); max-width: 42ch; }
+
+.privacy-box {
+  margin-top: 40px;
+  padding: 24px 26px;
+  border-radius: 14px;
+  background: var(--go-tint);
+}
+.privacy-box h3 { font-size: 1.25rem; }
+.privacy-box p { margin-top: 8px; color: var(--ink); max-width: 50ch; font-size: var(--t-small); }
+
+/* Right column: 3 annotated proof crops with generous side breathing room */
+.proofs {
+  grid-column: 7 / span 6;
+  display: grid;
+  gap: 40px;
+  padding: 8px 12px 8px clamp(4px, 2.4vw, 36px);
+}
+.proof {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 286px) minmax(0, 1fr);
+  column-gap: 28px;
+  align-items: center;
+}
+.proof__frame {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--hair);
+  box-shadow: var(--shadow-sheet);
+  background: #fff;
+  rotate: var(--tilt, 0deg);
+  transition: rotate .45s var(--ease-expo), translate .45s var(--ease-expo);
+}
+.proof:hover .proof__frame { rotate: 0deg; translate: 0 -3px; }
+.proof__frame img { width: 100%; display: block; }
+.proof__frame--code { aspect-ratio: 300 / 212; }
+.proof__frame--code img { object-fit: cover; object-position: top; height: 100%; }
+.proof__frame--money { aspect-ratio: 300 / 248; }
+.proof__frame--money img { object-fit: cover; object-position: top; height: 100%; }
+.proof__frame--scam { aspect-ratio: 300 / 316; }
+.proof__frame--scam img { object-fit: cover; object-position: 50% 21%; height: 100%; }
+
+.proof__note {
+  max-width: 10ch;
+  rotate: var(--note-tilt, 1.5deg);
+}
+
+/* ==========================================================================
+   5. MONUMENTAL STOP BEAT — After Dark Deliberate Typographic Bleed & Scroll Shift
+   ========================================================================== */
+
+.stop-band {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: var(--cocoa);
+  color: var(--cream);
+  padding-block: clamp(88px, 10vw, 152px);
+}
+.stop-band::after {
+  content: "";
+  position: absolute;
+  right: -6%;
+  top: 50%;
+  translate: 0 -50%;
+  width: clamp(420px, 50vw, 760px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgba(237, 57, 40, .32), rgba(244, 106, 69, .1) 55%, rgba(30, 20, 19, 0));
+}
+.stop-band__grid { align-items: center; row-gap: 36px; }
+.stop-band__copy { grid-column: 1 / span 5; position: relative; z-index: 2; }
+.stop-band__copy h2 { color: #fff; }
+.stop-band__copy p { margin-top: 20px; color: #dac4b8; max-width: 34ch; }
+
+/* Deliberate oversized typographic bleed + JS scroll-driven drift (--stop-shift) */
+.stop-band__word {
+  grid-column: 6 / -1;
+  justify-self: start;
+  margin-right: calc(-1 * var(--gutter) - 10vw);
+  font-size: clamp(6.5rem, 21vw, 20.5rem);
+  font-weight: 800;
+  line-height: .82;
+  letter-spacing: -0.04em;
+  color: var(--bisque);
+  white-space: nowrap;
+  text-shadow: 0 0 .28em rgba(237, 57, 40, .24);
+  transform: translate3d(var(--stop-shift, 0px), 0, 0);
+  will-change: transform;
+  user-select: none;
+}
+
+/* ==========================================================================
+   6. URGENT SCAM WARNING BEAT — Signal's Committed Vermilion Band
+   ========================================================================== */
+
+.scam-band {
+  position: relative;
+  overflow: clip;
+  background: var(--vermilion);
+  color: var(--cocoa);
+  padding-block: clamp(76px, 8.5vw, 124px) 0;
+}
+.scam-band__grid { align-items: end; row-gap: 44px; }
+.scam-band__copy {
+  grid-column: 1 / span 6;
+  padding-bottom: clamp(64px, 7.5vw, 112px);
+}
+.scam-band__copy h2 { color: #fff; }
+.scam-band__copy h2 .cocoa-line { display: block; color: var(--cocoa); }
+.scam-band__copy .lead {
+  margin-top: 22px;
+  color: var(--cocoa);
+  font-weight: 520;
+  max-width: 34ch;
+}
+
+.scam-pill {
+  margin-top: 32px;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 22px 12px 12px;
+  border-radius: 999px;
+  background: var(--cocoa);
+  color: #fff;
+  font-weight: 700;
+  font-size: var(--t-small);
+  line-height: 1.25;
+  box-shadow: 0 18px 34px -16px rgba(30, 20, 19, .55);
+}
+.scam-pill img { width: 44px; height: 44px; flex: none; }
+
+.scam-band__stage {
+  grid-column: 7 / span 6;
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 18px;
+  padding-inline: 16px;
+}
+.scam-band__phone {
+  width: clamp(246px, 25vw, 316px);
+  flex: none;
+  margin-bottom: -76px;
+}
+.scam-band__phone .phone {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .14), 0 36px 64px -20px rgba(30, 20, 19, .52);
+}
+.scam-band__callout {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 112px;
+  max-width: 11em;
+}
+.scam-band__arrow {
+  width: 44px;
+  height: 34px;
+  flex: none;
+  margin-top: 8px;
+  overflow: visible;
+}
+.scam-band__arrow path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.scam-band__note {
+  color: #fff;
+  text-shadow: none;
+  rotate: 2.5deg;
+}
+
+/* ==========================================================================
+   7. FOR FAMILIES — Halftone Dot Field + Handwritten Note + Orb Sticker
+   ========================================================================== */
+
+.families {
+  padding-block: var(--section);
+  overflow-x: clip;
+}
+.families__grid { align-items: center; row-gap: 56px; }
+
+.families__art {
+  grid-column: 1 / span 6;
+  position: relative;
+  min-height: 688px;
+  padding-inline: 12px;
+}
+.families__art::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  width: min(720px, 122%);
+  aspect-ratio: 1;
+  left: 48%;
+  top: 52%;
+  translate: -50% -50%;
+  background: url("/dost/launch/fridge-notes/assets/glow-print.png") center / contain no-repeat;
+  mix-blend-mode: multiply;
+  opacity: .88;
+  pointer-events: none;
+}
+
+.family-note {
+  position: absolute;
+  z-index: 3;
+  left: 12px;
+  top: 24px;
+  width: min(316px, 55%);
+  background: #fff;
+  padding: 32px 28px 24px;
+  border-radius: 12px;
+  border: 1px solid var(--hair);
+  box-shadow: var(--shadow-sheet);
+  rotate: -2.2deg;
+}
+.family-note blockquote p {
+  font-family: var(--font-pen);
+  font-weight: 520;
+  font-variation-settings: "INFM" 45, "BNCE" 20;
+  font-size: clamp(1.3rem, 1.15rem + .45vw, 1.5625rem);
+  line-height: 1.32;
+  color: var(--ink);
+}
+.family-note__sig {
+  margin-top: 18px;
+  text-align: right;
+  font-family: var(--font-script);
+  font-size: 2.35rem;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.family-phone {
+  position: absolute;
+  z-index: 2;
+  right: 24px;
+  top: 52px;
+  width: clamp(220px, 21.5vw, 260px);
+  rotate: 2deg;
+}
+
+.orb-sticker {
+  position: absolute;
+  z-index: 4;
+  width: var(--size, 118px);
+  aspect-ratio: 1;
+  padding: 6px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 4px rgba(30, 20, 19, .16), 0 14px 24px -10px rgba(30, 20, 19, .38);
+  rotate: var(--tilt, -8deg);
+}
+.orb-sticker img {
+  display: block;
+  width: 180.5%;
+  max-width: none;
+  height: auto;
+  margin: -40.25%;
+  clip-path: circle(27.6% at 50% 50%);
+}
+.orb-sticker--family { left: 25%; top: 382px; --size: 118px; --tilt: -9deg; }
+
+.family-arrow-note {
+  position: absolute;
+  z-index: 5;
+  right: 10%;
+  bottom: -2px;
+  max-width: 10ch;
+  text-align: center;
+  rotate: -2.5deg;
+}
+
+.families__copy { grid-column: 8 / span 5; }
+.families__copy .lead { margin-top: 20px; }
+.family-points { margin-top: 34px; display: grid; gap: 22px; }
+.family-points li { position: relative; padding-left: 38px; max-width: 40ch; }
+.family-points li::before {
+  content: "";
+  position: absolute; left: 0; top: .3em; width: 22px; height: 18px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 22'%3E%3Cpath d='M2 12c3 2 5 5 7 8 4-8 9-14 15-18' fill='none' stroke='%23267a68' stroke-width='3.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.family-points strong { font-weight: 760; }
+
+/* ==========================================================================
+   8. THINGS PEOPLE ASK — Tactile Dost Green Paper Insert + Yellow Sticky Note
+   ========================================================================== */
+
+.asks {
+  position: relative;
+  z-index: 3;
+  margin-block: 24px;
+  background: var(--go) url("/dost/launch/fridge-notes/assets/grain.png") 0 0 / 512px 512px;
+  color: #fff;
+  padding-block: clamp(80px, 9vw, 132px);
+}
+.asks__edge {
+  position: absolute;
+  left: 0; right: 0;
+  height: 24px;
+  pointer-events: none;
+}
+.asks__edge--top { top: -21px; filter: drop-shadow(0 -2px 2px rgba(30, 20, 19, .14)); }
+.asks__edge--bottom { bottom: -21px; filter: drop-shadow(0 3px 3px rgba(30, 20, 19, .16)); }
+.asks__edge i {
+  display: block; height: 100%;
+  background: var(--go) url("/dost/launch/fridge-notes/assets/grain.png") 0 0 / 512px 512px;
+  -webkit-mask: url("/dost/launch/fridge-notes/assets/torn-top.svg") 0 0 / 480px 24px repeat-x;
+          mask: url("/dost/launch/fridge-notes/assets/torn-top.svg") 0 0 / 480px 24px repeat-x;
+}
+.asks__edge--bottom i {
+  -webkit-mask-image: url("/dost/launch/fridge-notes/assets/torn-bottom-2.svg");
+          mask-image: url("/dost/launch/fridge-notes/assets/torn-bottom-2.svg");
+}
+
+.asks__grid { align-items: start; row-gap: 40px; }
+.asks__head { grid-column: 1 / span 4; }
+.asks__head p:not(.sticky-note) { margin-top: 18px; color: #e2f2ee; max-width: 24ch; }
+
+/* Original Fridge Notes warm tactile yellow post-it note */
+.sticky-note {
+  display: inline-block;
+  margin-top: 32px;
+  padding: 16px 22px 20px;
+  border-radius: 3px 3px 24px 3px / 3px 3px 6px 3px;
+  background: var(--sticky) url("/dost/launch/fridge-notes/assets/tooth.png") 0 0 / 256px 256px;
+  color: var(--ink);
+  font-family: var(--font-pen);
+  font-weight: 560;
+  font-variation-settings: "INFM" 65, "BNCE" 30;
+  font-size: 1.4375rem;
+  line-height: 1.22;
+  rotate: 2.2deg;
+  box-shadow: 0 1px 1px rgba(69, 43, 43, .14), 0 16px 18px -14px rgba(30, 20, 19, .45);
+}
+
+.asks__list { grid-column: 6 / span 7; }
+.asks__list li {
+  font-size: clamp(1.85rem, 1.15rem + 2.4vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.028em;
+  text-indent: -0.4em;
+}
+.asks__list li + li { margin-top: .28em; }
+.asks__list li.is-light { font-weight: 420; color: #e7f4f0; letter-spacing: -0.02em; }
+.asks__list li.is-circled { margin-block: .48em .54em; }
+
+.ko-circle { position: relative; display: inline-block; text-indent: 0; }
+.pen-svg--ko { inset: auto; left: -5%; top: -18%; width: 110%; height: 138%; }
+.pen-svg--ko path { stroke: #fff; stroke-width: 3.8; }
+
+/* ==========================================================================
+   9. LANGUAGES — Tear-off Language Flyer with Yellow Sticky & Yellow Active Tabs
+   ========================================================================== */
+
+.langs {
+  padding-block: var(--section);
+  background: linear-gradient(to bottom, #f4f9f7 0%, #ffffff 100%);
+  overflow-x: clip;
+}
+.langs__wrap { grid-column: 2 / span 10; }
+
+.flyer {
+  --pad: clamp(24px, 4.5vw, 64px);
+  position: relative;
+  background: #fff;
+  border: 1px solid var(--hair);
+  border-radius: 16px;
+  box-shadow: var(--shadow-sheet);
+  padding: clamp(36px, 4.5vw, 64px) var(--pad) 0;
+  overflow: visible;
+}
+.flyer__top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+}
+.flyer__copy { max-width: 38rem; }
+.flyer__copy h2 span { display: block; color: var(--vermilion); }
+.flyer__copy p { margin-top: 16px; color: var(--ink-muted); max-width: 44ch; }
+
+.sticky-note--friend {
+  margin-top: 6px;
+  max-width: 11.2em;
+  rotate: 2.5deg;
+  box-shadow: 0 1px 1px rgba(69, 43, 43, .12), 0 16px 18px -14px rgba(69, 43, 43, .38);
+}
+
+.tabs { margin: 44px calc(-1 * var(--pad)) 0; padding: 0; border: 0; min-width: 0; }
+.tabs legend {
+  float: left; width: 100%; padding: 0 var(--pad); margin-bottom: 14px;
+  font-weight: 700; font-size: var(--t-small); color: var(--ink);
+}
+.tabs__row {
+  position: relative; clear: both;
+  display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 0 4px;
+  border-top: 2px dashed rgba(69, 43, 43, .45);
+  background: #eef5f2;
+  border-bottom-left-radius: 16px;
+  border-bottom-right-radius: 16px;
+}
+.scissors {
+  position: absolute; z-index: 2; left: 16px; top: -18px; width: 52px; height: 34px;
+  overflow: visible; rotate: -4deg;
+}
+.scissors ellipse, .scissors path { fill: #fff; stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; }
+.scissors circle { fill: var(--ink); }
+
+.tab {
+  position: relative;
+  display: grid; place-items: center;
+  min-height: 126px; padding: 16px 6px 20px;
+  background: #fff; cursor: pointer; text-align: center;
+  font-weight: 700; font-size: 1.125rem; line-height: 1.15;
+  border-bottom-left-radius: 6px;
+  border-bottom-right-radius: 6px;
+  transition: rotate .28s var(--ease-expo), translate .28s var(--ease-expo), box-shadow .28s var(--ease-expo), background-color .2s;
+}
+.tab input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.tab__tick { position: absolute; top: 8px; right: 8px; width: 26px; height: 26px; opacity: 0; overflow: visible; transition: opacity .2s ease; }
+.tab__tick path { fill: none; stroke: var(--go); stroke-width: 4.2; stroke-linecap: round; stroke-linejoin: round; }
+.tab:hover { background: var(--sticky-hover); }
+.tab:has(input:checked) {
+  rotate: var(--tilt, 1deg);
+  translate: 0 12px;
+  box-shadow: 0 16px 20px -12px rgba(30, 20, 19, .42);
+  background: var(--sticky);
+  z-index: 2;
+}
+.tab:has(input:checked) .tab__tick { opacity: 1; }
+.tab:has(input:focus-visible) { outline: 3px solid var(--go); outline-offset: -4px; }
+
+.flyer__status {
+  margin-top: 24px;
+  min-height: 1.5em;
+  text-align: center;
+}
+.flyer__status .form-msg {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 0;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: var(--go-tint);
+  color: var(--ink);
+  font-weight: 700;
+}
+.flyer__status .form-msg.is-error {
+  background: #fff1ee;
+  color: var(--vermilion-err);
+}
+.flyer__status .form-msg:empty { display: none; }
+
+/* Blurred-backdrop modal in Dost's exact visual language (when tearing off a language without an email above) */
+.lang-modal {
+  position: fixed;
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--hair);
+  border-radius: 24px;
+  width: min(calc(100vw - 32px), 500px);
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 32px 72px -24px rgba(30, 20, 19, .42), 0 8px 20px -8px rgba(30, 20, 19, .2);
+  overflow: visible;
+}
+.lang-modal::backdrop {
+  background: rgba(30, 20, 19, .32);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.lang-modal[open] {
+  animation: modal-in .38s var(--ease-expo) both;
+}
+.lang-modal[open]::backdrop {
+  animation: backdrop-in .32s ease-out both;
+}
+@keyframes modal-in {
+  from { opacity: 0; transform: translateY(14px) scale(.96); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.lang-modal__inner {
+  position: relative;
+  padding: 32px 32px 30px;
+  display: grid;
+  gap: 18px;
+}
+.lang-modal__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink-muted);
+  font: 600 1.65rem/1 var(--font-ui);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background-color .18s ease, color .18s ease;
+}
+.lang-modal__close:hover { background: var(--cream); color: var(--ink); }
+
+.lang-modal__head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-right: 36px;
+}
+.lang-modal__orb {
+  width: 60px;
+  height: 60px;
+  flex: none;
+  margin: -6px 0 -6px -6px;
+}
+.lang-modal__tag {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 6px;
+  background: var(--sticky);
+  color: var(--ink);
+  font-family: var(--font-pen);
+  font-weight: 600;
+  font-size: 1.125rem;
+  line-height: 1.15;
+  rotate: -1.5deg;
+  box-shadow: 0 6px 12px -8px rgba(69, 43, 43, .35);
+}
+.lang-modal__title {
+  font-size: clamp(1.625rem, 1.4rem + .8vw, 2.05rem);
+  line-height: 1.1;
+  letter-spacing: -.022em;
+}
+.lang-modal__lead {
+  color: var(--ink-muted);
+  font-size: var(--t-small);
+  line-height: 1.45;
+}
+.lang-modal__form {
+  display: grid;
+  gap: 16px;
+}
+.lang-modal__form .field {
+  flex: none;
+  width: 100%;
+}
+.lang-modal__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+.lang-modal__actions .btn { flex: 1 1 auto; }
+.lang-modal__done {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+}
+.lang-modal__done-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: var(--go);
+  color: #fff;
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+/* ==========================================================================
+   10. FAQ — Plain Answers
+   ========================================================================== */
+
+.faq {
+  padding-block: var(--section);
+  border-top: 1px solid var(--hair);
+}
+.faq__grid { align-items: start; row-gap: 40px; }
+.faq__head { grid-column: 1 / span 4; position: sticky; top: 96px; }
+.faq__head p { margin-top: 16px; color: var(--ink-muted); max-width: 24ch; }
+.faq__orb { margin-top: 32px; width: 104px; height: 104px; }
+
+.faq__list { grid-column: 6 / span 7; border-top: 1px solid var(--hair-strong); }
+.faq__list details { border-bottom: 1px solid var(--hair); }
+.faq__list summary {
+  position: relative;
+  display: block;
+  cursor: pointer;
+  list-style: none;
+  padding: 24px 48px 24px 0;
+  font-weight: 760;
+  font-size: clamp(1.25rem, 1.15rem + .35vw, 1.4375rem);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+.faq__list summary::-webkit-details-marker { display: none; }
+.faq__list summary::after {
+  content: "";
+  position: absolute; right: 4px; top: 50%; translate: 0 -50%;
+  width: 24px; height: 24px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3v18M3 12h18' fill='none' stroke='%23ed3928' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: rotate .28s var(--ease-expo);
+}
+.faq__list details[open] summary::after { rotate: 45deg; }
+.faq__list details p {
+  padding-bottom: 26px;
+  color: var(--ink-muted);
+  max-width: 56ch;
+}
+
+/* ==========================================================================
+   11. CLOSING / BACK COVER — Cocoa + Good Morning Glow + Seal + Giant Dost
+   ========================================================================== */
+
+.closing {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: var(--cocoa);
+  color: #fff;
+  padding-top: clamp(88px, 10vw, 144px);
+}
+.closing__grid { align-items: center; row-gap: 48px; }
+.closing__copy { grid-column: 1 / span 7; position: relative; z-index: 2; }
+.closing__copy h2 {
+  font-size: clamp(2.75rem, 1.65rem + 4vw, 5.25rem);
+  line-height: .96;
+  letter-spacing: -0.035em;
+  color: #fff;
+  max-width: 11ch;
+}
+.closing__copy .lead { margin-top: 20px; color: var(--bisque); max-width: 32ch; }
+
+.closing__form { margin-top: 34px; max-width: 34rem; }
+.closing__form .field-label { color: var(--bisque); }
+.closing__form .field { border-color: rgba(255, 241, 230, .4); }
+.closing__form .field:focus-visible { border-color: var(--bisque); box-shadow: 0 0 0 3px rgba(255, 224, 201, .35); }
+.closing__form .form-msg.is-error { color: #ffb4a8; }
+.closing__form .form-msg.is-ok { color: #99e5d4; }
+.closing :focus-visible { outline-color: var(--bisque); }
+
+.closing__art {
+  grid-column: 9 / span 4;
+  position: relative;
+  justify-self: center;
+  width: min(100%, 320px);
+  aspect-ratio: 1;
+}
+.closing__glow {
+  position: absolute;
+  inset: -45%;
+  border-radius: 50%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgba(237, 57, 40, .46), rgba(255, 200, 160, .15) 55%, rgba(30, 20, 19, 0));
+}
+.seal { width: 100%; height: 100%; overflow: visible; rotate: -12deg; }
+.seal circle { fill: none; stroke: var(--vermilion); stroke-width: 2.5; }
+.seal text { fill: var(--peach); font: 800 18.5px var(--font-ui); letter-spacing: .09em; text-transform: uppercase; }
+.orb-sticker--seal {
+  left: 50%; top: 50%; translate: -50% -50%;
+  --size: 46%; --tilt: 4deg;
+  box-shadow: 0 18px 40px -12px rgba(0, 0, 0, .65);
+}
+
+.colophon {
+  margin-top: clamp(56px, 7vw, 96px);
+  padding-bottom: 48px;
+}
+.colophon__mark {
+  margin: 0 0 24px -0.03em;
+  font-family: var(--font-script);
+  font-size: clamp(7.5rem, 2rem + 24vw, 24rem);
+  line-height: .82;
+  color: var(--vermilion);
+  user-select: none;
+}
+.colophon__bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px 32px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(255, 224, 201, .24);
+  color: #d6c2b6;
+  font-size: var(--t-small);
+}
+.colophon__bar small { font-size: inherit; max-width: 48ch; }
+.colophon__links { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+.colophon__links a {
+  display: inline-flex; align-items: center; min-height: 44px;
+  font-weight: 650; text-decoration-color: rgba(255, 224, 201, .45);
+}
+.colophon__links a:hover { color: #fff; text-decoration-color: var(--vermilion); }
+
+/* ==========================================================================
+   CINEMATIC MOTION SYSTEM (Restored from Good Morning, Signal, Fridge Notes & After Dark)
+   Content is always visible by default; .motion only starts animations when motion is welcome.
+   ========================================================================== */
+
+@keyframes dawn { from { opacity: 0; scale: .88; } to { opacity: 1; scale: 1; } }
+@keyframes rings-in { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: scale(1); } }
+@keyframes breathe { from { scale: 1; } to { scale: 1.035; } }
+@keyframes hero-lift { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes hero-phone-rise { from { opacity: 0; transform: translateY(44px); } to { opacity: 1; transform: none; } }
+
+/* Plain black Dynamic Island pill is locked inside the rising iPhone, holds briefly, then blooms into the full step card */
+@keyframes hero-island-morph {
+  0%, 38% {
+    clip-path: inset(34px 38.5% calc(100% - 58px) 38.5% round 999px);
+  }
+  100% {
+    clip-path: inset(0 0 0 0 round 28px);
+  }
+}
+
+@keyframes island-open {
+  from { clip-path: inset(0 30% calc(100% - 60px) 30% round 999px); }
+  to { clip-path: inset(0 0 0 0 round 34px); }
+}
+
+@keyframes fade-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes reveal-up { from { opacity: 0; transform: translateY(34px); } to { opacity: 1; transform: none; } }
+@keyframes reveal-card { from { opacity: 0; transform: translateY(24px) scale(1.02); } to { opacity: 1; transform: none; } }
+@keyframes stick-slap { from { opacity: 0; transform: scale(1.07) translateY(-6px); } to { opacity: 1; transform: none; } }
+@keyframes pen-draw { from { stroke-dashoffset: 1.2; } to { stroke-dashoffset: 0; } }
+@keyframes tap-ring-pulse {
+  0% { opacity: 0; transform: scale(.75); }
+  20% { opacity: .85; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.9); }
+}
+@keyframes tap-glow { from { opacity: .45; scale: .82; } to { opacity: .95; scale: 1.12; } }
+@keyframes seal-turn { from { rotate: -12deg; } to { rotate: 348deg; } }
+@keyframes glow-pulse { from { opacity: .78; scale: .97; } to { opacity: 1; scale: 1.05; } }
+@keyframes orb-bob { from { transform: translateY(0); } to { transform: translateY(-6px); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Hero: Sunrise -> Headline -> Phone with plain Dynamic Island -> Island expands -> Pen callouts -> Tap pulse */
+  .motion .hero .sunlight__field { animation: dawn 2s var(--ease-out) both; }
+  .motion .hero .sunlight__core { animation: dawn 2s var(--ease-out) .15s both; }
+  .motion .hero .sunlight__rings circle { animation: rings-in 1.8s var(--ease-out) both; }
+  .motion .hero .sunlight__rings circle:nth-child(2) { animation-delay: .12s; }
+  .motion .hero .sunlight__rings circle:nth-child(3) { animation-delay: .24s; }
+  .motion .hero .sunlight__rings circle:nth-child(4) { animation-delay: .36s; }
+  .motion .hero .sunlight__rings { animation: breathe 6.5s var(--ease-loop) 2.2s infinite alternate; }
+
+  .motion .hero__greeting { animation: hero-lift .9s var(--ease-expo) .1s both; }
+  .motion .hero__title .line:nth-child(1) { animation: hero-lift .95s var(--ease-expo) .18s both; }
+  .motion .hero__title .line:nth-child(2) { animation: hero-lift .95s var(--ease-expo) .28s both; }
+  .motion .hero__lead { animation: hero-lift .95s var(--ease-expo) .4s both; }
+  .motion .hero__form { animation: hero-lift .95s var(--ease-expo) .52s both; }
+  /* Phone AND Dynamic Island rise together as one locked hardware unit */
+  .motion .hero__compose { animation: hero-phone-rise 1.15s var(--ease-expo) .15s both; }
+
+  /* Plain black Dynamic Island pill travels with the phone, holds briefly, then blooms into the full step card */
+  .motion .hero__island { animation: hero-island-morph 1.3s var(--ease-expo) .35s both; }
+  .motion .hero__island > * { animation: fade-up .55s var(--ease-out) 1.15s both; }
+
+  /* Hand-drawn red pen strokes draw in right after the island opens */
+  .motion .hero .draw-path { stroke-dasharray: 1 2; animation: pen-draw .78s var(--ease-out) 1.35s both; }
+  .motion .hero .pen-svg--under .draw-path { animation-delay: .72s; }
+  .motion .hero__tap-svg .draw-path { animation-delay: 1.55s; }
+  .motion .hero__note-top { animation: fade-up .45s var(--ease-out) 1.5s both; }
+  .motion .hero__note-tap { animation: fade-up .45s var(--ease-out) 1.75s both; }
+  .motion .hero__tap-pulse { animation: tap-ring-pulse 1.3s var(--ease-out) 1.95s 2; }
+
+  /* Ambient gentle motion */
+  .motion .tap-light { animation: tap-glow 2.4s var(--ease-loop) infinite alternate; }
+  .motion .seal { animation: seal-turn 40s linear infinite; }
+  .motion .closing__glow { animation: glow-pulse 5.5s var(--ease-loop) infinite alternate; }
+  .motion .faq__orb { animation: orb-bob 4.5s var(--ease-loop) infinite alternate; }
+
+  /* Scroll-triggered cinematic reveals across EVERY section */
+  .motion [data-reveal].in:not(.no-anim) { animation: reveal-up 1.05s var(--ease-expo) both; }
+  .motion .flow__step.in:not(.no-anim):nth-child(2) { animation-delay: .1s; }
+  .motion .flow__step.in:not(.no-anim):nth-child(3) { animation-delay: .2s; }
+  .motion .flow__step.in:not(.no-anim):nth-child(4) { animation-delay: .3s; }
+
+  /* Pen strokes draw smoothly when their section scrolls in */
+  .motion [data-reveal] .draw-path {
+    stroke-dasharray: 1 2;
+    transition: stroke-dashoffset .95s var(--ease-out) .28s;
+  }
+  .motion [data-reveal]:not(.in) .draw-path { stroke-dashoffset: 1.2; }
+  .motion .flow__step:nth-child(2) .draw-path { transition-delay: .38s; }
+  .motion .flow__step:nth-child(3) .draw-path { transition-delay: .48s; }
+  .motion .flow__step:nth-child(4) .draw-path { transition-delay: .58s; }
+
+  /* Interactive Step Card opens from pill into card on scroll */
+  .motion .moment__stage.in:not(.no-anim) { animation: none; }
+  .motion .moment__stage.in:not(.no-anim) .island { animation: island-open 1.05s var(--ease-expo) .15s both; }
+  .motion .moment__stage.in:not(.no-anim) .island__top { animation: fade-up .65s var(--ease-out) .65s both; }
+  .motion .moment__stage.in:not(.no-anim) .island__step { animation: fade-up .65s var(--ease-out) .78s both; }
+  .motion .moment__stage.in:not(.no-anim) .island__actions { animation: fade-up .65s var(--ease-out) .9s both; }
+  .motion .moment__stage.in:not(.no-anim) .moment__pointer { animation: fade-up .5s var(--ease-out) 1.05s both; }
+
+  /* Proof cards & family objects settle cleanly */
+  .motion .proof.in:not(.no-anim) .proof__frame { animation: reveal-card .95s var(--ease-expo) both; }
+  .motion .proof.in:not(.no-anim) .proof__note { animation: fade-up .55s var(--ease-out) .55s both; }
+  .motion .families__art.in:not(.no-anim) .family-note { animation: reveal-card .95s var(--ease-expo) .08s both; }
+  .motion .families__art.in:not(.no-anim) .family-phone { animation: reveal-up 1.05s var(--ease-expo) .2s both; }
+  .motion .families__art.in:not(.no-anim) .orb-sticker { animation: stick-slap .65s var(--ease-expo) .45s both; }
+
+  /* Scam band phone rises cleanly from the bottom */
+  .motion .scam-band__stage.in:not(.no-anim) { animation: none; }
+  .motion .scam-band__stage.in:not(.no-anim) .scam-band__phone { animation: hero-phone-rise 1.05s var(--ease-expo) .12s both; }
+  .motion .scam-band__stage.in:not(.no-anim) .scam-band__note { animation: fade-up .55s var(--ease-out) .65s both; }
+
+  /* Sticky notes slap down gently */
+  .motion .sticky-note.in:not(.no-anim) { animation: stick-slap .65s var(--ease-expo) .2s both; }
+
+  /* Closing Dost wordmark rises like a film title */
+  .motion .colophon__mark.in:not(.no-anim) { animation: reveal-up 1.2s var(--ease-expo) .1s both; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .stop-band__word { transform: none !important; }
+}
+
+/* ==========================================================================
+   RESPONSIVE (Generous breathing room around all phone mockups on every screen)
+   ========================================================================== */
+
+@media (max-width: 1120px) {
+  .hero__copy { grid-column: 1 / span 6; }
+  .hero__stage { grid-column: 7 / span 6; padding-inline: 16px; }
+  .hero__compose { width: 240px; margin-right: 92px; }
+  .hero__note-top { left: calc(112% + 42px); width: 8.5em; font-size: 1.15rem; }
+  .hero__arrow-top { left: calc(112% + 6px); width: 34px; }
+  .scam-band__callout { display: none; }
+  .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .flow__step:nth-child(2) .flow__body::before { display: none; }
+  .moment__pointer, .moment__pointer-arrow { display: none; }
+  .proof { grid-template-columns: minmax(0, 240px) minmax(0, 1fr); }
+  .tabs__row { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 6px; }
+  .langs__wrap { grid-column: 1 / -1; }
+}
+
+@media (max-width: 900px) {
+  .masthead__nav { display: none; }
+  .grid12 > * { grid-column: 1 / -1 !important; }
+
+  .hero__stage { padding: 24px 20px 56px; }
+  .hero__compose { width: min(244px, 64vw); margin: 0 auto; }
+  .hero__island { top: -10px; left: -5%; right: -5%; }
+  .hero__note-top, .hero__arrow-top { display: none; }
+  .hero__note-tap { left: 26%; bottom: -40px; }
+
+  .proofs { padding: 0 8px; }
+  .proof { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 14px; }
+  .proof__frame { width: min(100%, 300px); }
+  .proof__note { max-width: none; }
+
+  .stop-band__word { margin-right: -6vw; font-size: clamp(5.5rem, 24vw, 11rem); }
+
+  .scam-band__copy { padding-bottom: 0; }
+  .scam-band__stage { justify-content: center; padding-inline: 24px; }
+  .scam-band__phone { width: min(260px, 70vw); margin-bottom: -56px; }
+  .scam-band__callout { display: none; }
+
+  .families__art { min-height: 560px; max-width: 520px; width: 100%; justify-self: center; }
+  .family-note { width: 62%; }
+  .family-phone { width: 46%; right: 12px; top: 88px; }
+  .orb-sticker--family { left: 16%; top: 344px; --size: 98px; }
+
+  .faq__head { position: static; }
+  .faq__orb { display: none; }
+  .closing__art { width: min(72vw, 260px); }
+}
+
+@media (max-width: 600px) {
+  .nowrap { white-space: normal; }
+  .wordmark { font-size: 2.15rem; }
+  .masthead .btn { min-height: 44px; padding: 0 18px; font-size: 1rem; }
+  .field-row { flex-direction: column; }
+  .field { flex: none; width: 100%; min-height: 58px; height: 58px; }
+  .field-row .btn { width: 100%; }
+
+  .hero__compose { width: min(232px, 64vw); }
+  .flow { grid-template-columns: 1fr; }
+  .flow__visual { width: min(100%, 236px); }
+  .flow__body::before { display: none; }
+
+  .families__art { min-height: 520px; padding-inline: 8px; }
+  .family-note { left: 4px; width: 70%; padding: 24px 20px 18px; }
+  .family-phone { width: 46%; right: 8px; top: 136px; }
+  .orb-sticker--family { left: 6%; top: 320px; --size: 86px; }
+  .family-arrow-note { right: 4px; bottom: -6px; font-size: 1.15rem; }
+
+  .tabs__row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tab { min-height: 82px; }
+  .scissors { left: auto; right: 12px; scale: -1 1; }
+  .colophon__mark { font-size: clamp(5.5rem, 24vw, 9rem); }
+}
