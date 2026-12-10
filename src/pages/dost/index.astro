@@ -250,46 +250,35 @@ const faqs = [
       </div>
     </section>
 
-    <!-- 3. INTERACTIVE STEP CARD: Good Morning centerpiece + pill-open scroll choreography -->
+    <!-- 3. INTERACTIVE STEP CARD: 1:1 from Case Study -->
     <section class="moment" aria-labelledby="moment-title">
       <div class="wrap">
-        <div class="moment__head" data-reveal>
-          <h2 id="moment-title" class="h2">Each step, right where you’re&nbsp;looking.</h2>
-          <p class="lead">Dost says each step out loud and shows it at the top of your screen, over whatever app you’re in. You tap, and Dost moves on to the next&nbsp;one.</p>
-        </div>
-
-        <div class="moment__stage" data-reveal>
-          <div class="sunlight" aria-hidden="true">
-            <div class="sunlight__field"></div>
-            <div class="sunlight__core"></div>
-          </div>
-
-          <div class="moment__card-wrap">
-            <div class="island" data-island aria-live="polite">
-              <div class="island__top">
-                <img class="island__orb" src="/dost/img/orb-listening-320.webp" width="320" height="320" alt="" data-island-orb />
-                <p class="island__count" data-island-count>Step 2 of 4</p>
-              </div>
-              <p class="island__step" data-island-step>Tap the plus sign at the bottom&nbsp;left</p>
-              <div class="island__actions" aria-hidden="true">
-                <span class="island__pill island__pill--soft" data-pill-a>Say it again</span>
-                <span class="island__pill island__pill--dark" data-pill-b>Stop</span>
-              </div>
+        <div class="moment__inner">
+          <h2 id="moment-title" class="h2" data-reveal>Each step, right where you’re&nbsp;looking.</h2>
+          <p class="lead moment__lead" data-reveal>The card lives at the top of the screen and on the Lock Screen, so the next step is always in view. Nothing moves on until you&nbsp;do.</p>
+          <div class="moment-stage" data-reveal>
+            <div class="sunlight" aria-hidden="true">
+              <div class="sunlight__field"></div>
+              <div class="sunlight__core"></div>
             </div>
-
-            <svg class="moment__pointer-arrow" viewBox="0 0 36 28" aria-hidden="true" focusable="false">
-              <path pathLength="1" class="draw-path" d="M32 6 C20 6 12 10 3 16 M12 10 L3 16 L13 21" />
-            </svg>
-            <p class="pen-note moment__pointer" aria-hidden="true">the card from the top of your screen, shown larger</p>
-          </div>
-
-          <div class="moment__controls">
-            <span class="pen-note moment__try" aria-hidden="true">try it</span>
+            <figure class="island-figure">
+              <div class="island-wrap"><div class="island" data-island aria-live="polite">
+                <div class="island__top">
+                  <img class="island__orb" src="/dost/img/orb-listening-320.webp" width="320" height="320" alt="" decoding="async" data-island-orb />
+                  <p class="island__count" data-island-count>Step 2 of 4</p>
+                </div>
+                <p class="island__step" data-island-step>Tap the plus sign at the bottom&nbsp;left</p>
+                <div class="island__actions" aria-hidden="true">
+                  <span class="island__pill island__pill--soft" data-pill-a>Say it again</span>
+                  <span class="island__pill island__pill--dark" data-pill-b>Stop</span>
+                </div>
+              </div></div>
+              <figcaption class="caption">The card from the top of the screen, shown larger.</figcaption>
+            </figure>
             <button class="text-btn" type="button" data-island-next>Show the next step</button>
           </div>
-
-          <p class="caption moment__says-label">You can say, at any step:</p>
-          <ul class="moment__says">
+          <p class="caption says-label">You can say, at any step:</p>
+          <ul class="says">
             <li>“Say it again.”</li>
             <li>“Show me where.”</li>
             <li>“Stop.”</li>
@@ -298,77 +287,45 @@ const faqs = [
       </div>
     </section>
 
-    <!-- 4. SAFETY & HOUSE RULES: Crisp editorial + Fridge Notes annotated proof screens -->
-    <section class="safety" id="safety" aria-labelledby="safety-title">
-      <div class="wrap grid12 safety__grid">
-        <div class="safety__copy" data-reveal>
-          <h2 id="safety-title" class="h2">You’re in charge. <span class="soft">Always.</span></h2>
-          <p class="lead">It’s your phone. These are the rules Dost keeps on it, every&nbsp;time.</p>
+    <!-- 4. AFTER DARK / SAFETY: 1:1 from Case Study ("It knows when to look away." + Passwords and codes + Payments) -->
+    <section class="night" id="safety" aria-labelledby="safety-title">
+      <div class="wrap grid12 night-head">
+        <div class="night-orb" data-reveal aria-hidden="true">
+          <div class="glow"></div>
+          <img class="orb-open" src="/dost/img/orb-listening-800.webp" width="800" height="800" alt="" loading="lazy" />
+          <img class="orb-closed" src="/dost/img/orb-eyes-closed-800.webp" width="800" height="800" alt="" loading="lazy" />
+        </div>
+        <div class="night-copy">
+          <h2 id="safety-title" class="h2" data-reveal>It knows when to <span class="script">look away.</span></h2>
+          <p class="lead" data-reveal>Seeing someone’s screen is a lot to ask. So trust was the design problem, not a feature list. Dost only looks while it’s helping, after you allow&nbsp;it.</p>
+        </div>
+      </div>
 
-          <ul class="rules">
-            <li>
-              <svg class="rules__check" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="3" y="4" width="30" height="30" /><path d="M9 20c3 3 5 6 7 9 5-10 12-19 21-25" /></svg>
-              <div>
-                <h3 class="h3">I close my eyes for passwords and codes.</h3>
-                <p>When a password or code is on the screen, Dost stops looking until you say you’re&nbsp;done.</p>
-              </div>
-            </li>
-            <li>
-              <svg class="rules__check" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="3" y="4" width="30" height="30" /><path d="M9 20c3 3 5 6 7 9 5-10 12-19 21-25" /></svg>
-              <div>
-                <h3 class="h3">I check with you before any payment.</h3>
-                <p>If a step spends money, Dost stops, tells you how much and to whom, and waits. It never pays for&nbsp;you.</p>
-              </div>
-            </li>
-            <li>
-              <svg class="rules__check" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="3" y="4" width="30" height="30" /><path d="M9 20c3 3 5 6 7 9 5-10 12-19 21-25" /></svg>
-              <div>
-                <h3 class="h3">I point out the signs of a scam.</h3>
-                <p>Ask “is this message safe?” and Dost names what looks wrong, in plain&nbsp;words.</p>
-              </div>
-            </li>
-          </ul>
-
-          <div class="privacy-box">
-            <h3>What happens to the pictures of your screen</h3>
-            <p>Dost only looks while it’s helping, after you allow it. Pictures of your screen go to Dost’s server and to Anthropic’s Claude AI to work out the next step, and aren’t kept. Speech is turned into words by your iPhone’s own speech recognition.</p>
+      <div class="wrap grid12 guards">
+        <article class="guard" data-reveal>
+          <div class="device"><div class="phone">
+            <img src="/dost/img/screen-18-private-code.webp" width="720" height="1565" loading="lazy"
+                 alt="A bank’s code screen with Dost’s card at the top: “Screen sharing paused. I’ve closed my eyes. Type your code. I’ll look again when you’re done.”" />
+          </div></div>
+          <div>
+            <h3 class="h3">Passwords and codes</h3>
+            <p>Dost closes its eyes and stops looking until you’re&nbsp;done.</p>
+            <q>I’ve closed my eyes. Type your code, I’ll look again when you’re done.</q>
           </div>
-        </div>
+        </article>
+        <article class="guard" data-reveal>
+          <div class="device"><div class="phone">
+            <img src="/dost/img/screen-19-money-check.webp" width="720" height="1565" loading="lazy"
+                 alt="A shop’s checkout with Dost’s card at the top: “This step spends money: £24.99 to Greenleaf Garden Shop,” with the buttons I meant to and Stop." />
+          </div></div>
+          <div>
+            <h3 class="h3">Payments</h3>
+            <p>Before any step that spends money, Dost stops and checks with you, and says exactly how much and to&nbsp;whom.</p>
+            <q>Only tap Pay if you meant to buy this. I never pay for you.</q>
+          </div>
+        </article>
 
-        <div class="proofs">
-          <figure class="proof" data-reveal>
-            <div class="proof__frame proof__frame--code" style="--tilt: 1.4deg">
-              <img src="/dost/img/screen-18-private-code.webp" width="720" height="1565" loading="lazy"
-                   alt="On a bank code screen, Dost’s card says: Screen sharing paused. I’ve closed my eyes. Type your code. I’ll look again when you’re done." />
-              <svg class="pen-svg" viewBox="0 0 300 212" aria-hidden="true" focusable="false">
-                <path pathLength="1" class="draw-path" d="M22 60 C28 44 64 42 74 64 C82 84 64 104 42 102 C18 100 12 76 24 58" />
-              </svg>
-            </div>
-            <figcaption class="pen-note proof__note" style="--note-tilt: 2deg">eyes shut while you type a code</figcaption>
-          </figure>
-
-          <figure class="proof" data-reveal>
-            <div class="proof__frame proof__frame--money" style="--tilt: -1.1deg">
-              <img src="/dost/img/screen-19-money-check.webp" width="720" height="1565" loading="lazy"
-                   alt="At checkout, Dost’s card says: This step spends money: £24.99 to Greenleaf Garden Shop. Only tap Pay if you meant to buy this." />
-              <svg class="pen-svg" viewBox="0 0 300 248" aria-hidden="true" focusable="false">
-                <path pathLength="1" class="draw-path" d="M72 60 C114 48 242 50 264 68 C275 78 265 98 240 102 C184 108 104 104 72 93 C58 87 60 66 76 59" />
-              </svg>
-            </div>
-            <figcaption class="pen-note proof__note" style="--note-tilt: -1.5deg">asks before you pay</figcaption>
-          </figure>
-
-          <figure class="proof" data-reveal>
-            <div class="proof__frame proof__frame--scam" style="--tilt: 0.9deg">
-              <img src="/dost/launch/fridge-notes/assets/screens/17-is-safe.webp" width="720" height="1565" loading="lazy"
-                   alt="Dost checking a suspicious message: This looks like a trick. Please don’t tap the link, listing three plain-English warning signs." />
-              <svg class="pen-svg" viewBox="0 0 300 316" aria-hidden="true" focusable="false">
-                <path pathLength="1" class="draw-path" d="M312 192 C304 226 286 248 256 262 M266 250 L256 262 L270 264" />
-              </svg>
-            </div>
-            <figcaption class="pen-note proof__note" style="--note-tilt: 1.5deg">the warning signs, in plain words</figcaption>
-          </figure>
-        </div>
+        <p class="privacy-note muted" data-reveal>What happens to screen pictures: they go to Dost’s server and to Anthropic’s Claude AI to work out the next step, and aren’t kept. Speech is turned into words with the iPhone’s own speech recognition.</p>
       </div>
     </section>
 

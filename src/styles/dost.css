@@ -194,7 +194,16 @@ body.dost-page main { max-width: none; margin: 0; padding: 0; }
   background: var(--bezel);
   box-shadow: var(--shadow-device), inset 0 0 0 1px rgba(255, 255, 255, .07);
 }
-.dost .phone img { width: 100%; aspect-ratio: 1206 / 2622; object-fit: cover; border-radius: 12.5cqw; background: #fff; }
+.dost .phone::after {
+  content: "";
+  position: absolute;
+  inset: 2.85cqw;
+  border-radius: 12.65cqw;
+  box-shadow: inset 0 0 0 1.5px var(--bezel);
+  pointer-events: none;
+  z-index: 4;
+}
+.dost .phone img { width: 100%; aspect-ratio: 1206 / 2622; object-fit: cover; border-radius: 12.5cqw; background: var(--bezel); }
 
 /* ---------- Orb light and listening rings ---------- */
 
