@@ -290,10 +290,10 @@ const faqs = [
     <!-- 4. AFTER DARK / SAFETY: 1:1 from Case Study ("It knows when to look away." + Passwords and codes + Payments) -->
     <section class="night" id="safety" aria-labelledby="safety-title">
       <div class="wrap grid12 night-head">
-        <div class="night-orb" data-reveal aria-hidden="true">
+        <div class="night-orb" data-eyes-orb aria-hidden="true">
           <div class="glow"></div>
-          <img class="orb-open" src="/dost/img/orb-listening-800.webp" width="800" height="800" alt="" loading="lazy" />
-          <img class="orb-closed" src="/dost/img/orb-eyes-closed-800.webp" width="800" height="800" alt="" loading="lazy" />
+          <img class="orb-open" src="/dost/img/orb-listening-800.webp" width="800" height="800" alt="" decoding="async" />
+          <img class="orb-closed" src="/dost/img/orb-eyes-closed-800.webp" width="800" height="800" alt="" decoding="async" />
         </div>
         <div class="night-copy">
           <h2 id="safety-title" class="h2" data-reveal>It knows when to <span class="script">look away.</span></h2>
@@ -624,11 +624,55 @@ const faqs = [
       greeting.textContent = h >= 18 ? 'Good evening.' : h >= 12 ? 'Good afternoon.' : 'Good morning.';
     }
 
-    // 3. Header scroll state (transparent over sunrise -> frosted hairline once scrolled)
+    // 3. Calm auto-hiding header (hides smoothly on scroll down, glides back on scroll up)
     const header = document.querySelector<HTMLElement>('[data-header]');
-    const syncHeader = () => header?.classList.toggle('is-top', window.scrollY <= 10);
+    let lastY = Math.max(0, window.scrollY);
+    let dirAccum = 0;
+    let lastDir = 0;
+    const syncHeader = () => {
+      if (!header) return;
+      const y = Math.max(0, window.scrollY);
+      header.classList.toggle('is-top', y <= 20);
+      if (y <= 88) {
+        header.classList.remove('is-hidden');
+        dirAccum = 0;
+        lastY = y;
+        return;
+      }
+      const delta = y - lastY;
+      lastY = y;
+      if (Math.abs(delta) < 0.5) return;
+      const dir = delta > 0 ? 1 : -1;
+      if (dir !== lastDir) {
+        dirAccum = 0;
+        lastDir = dir;
+      }
+      dirAccum += Math.abs(delta);
+      if (dir === 1 && dirAccum > 18 && !header.matches(':hover') && !header.matches(':focus-within')) {
+        header.classList.add('is-hidden');
+      } else if (dir === -1 && dirAccum > 10) {
+        header.classList.remove('is-hidden');
+      }
+    };
     syncHeader();
     window.addEventListener('scroll', syncHeader, { passive: true });
+
+    // 3b. "Look away" orb: stays awake until comfortably in view, then gently closes its eyes (replays if scrolled back)
+    const eyesOrb = document.querySelector<HTMLElement>('[data-eyes-orb]');
+    if (eyesOrb && document.documentElement.classList.contains('motion') && 'IntersectionObserver' in window) {
+      const eyesIo = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.intersectionRatio >= 0.55) {
+            eyesOrb.classList.add('is-asleep');
+          } else if (!entry.isIntersecting) {
+            eyesOrb.classList.remove('is-asleep');
+          }
+        });
+      }, { threshold: [0, 0.55] });
+      eyesIo.observe(eyesOrb);
+    } else if (eyesOrb) {
+      eyesOrb.classList.add('is-asleep');
+    }
 
     // 4. Cinematic scroll reveals (visible by default; .in fires motion as sections enter)
     if (document.documentElement.classList.contains('motion') && 'IntersectionObserver' in window) {
