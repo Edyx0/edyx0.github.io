@@ -112,7 +112,7 @@ const faqs = [
   <meta property="og:description" content="A patient friend for your iPhone. One step at a time, out loud and at the top of your screen. Coming soon." />
   <meta property="og:image" content="/dost/img/direction-a-good-morning.webp" />
   <script is:inline>
-    if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window) {
       document.documentElement.classList.add('motion');
     }
   </script>

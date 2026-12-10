@@ -1564,8 +1564,9 @@ a { color: inherit; text-decoration-thickness: 1.5px; text-underline-offset: .22
 }
 
 @keyframes island-open {
-  from { clip-path: inset(0 30% calc(100% - 64px) 30% round 32px); }
-  to { clip-path: inset(0 0 0 0 round 34px); }
+  0% { clip-path: inset(0 30% calc(100% - 64px) 30% round 32px); opacity: 0; }
+  18% { opacity: 1; }
+  100% { clip-path: inset(0 0 0 0 round 34px); opacity: 1; }
 }
 
 @keyframes fade-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
@@ -1619,8 +1620,31 @@ a { color: inherit; text-decoration-thickness: 1.5px; text-underline-offset: .22
   .motion .closing__glow { animation: glow-pulse 5.5s var(--ease-loop) infinite alternate; }
   .motion .faq__orb { animation: orb-bob 4.5s var(--ease-loop) infinite alternate; }
 
+  /* Scroll-triggered pre-states: hold elements at their starting pose before .in fires
+     so they NEVER flash their final state and jump back when entering the viewport. */
+  .motion [data-reveal]:not(.in):not(.moment-stage):not(.scam-band__stage):not(.families__art):not(.ko-circle):not(.sticky-note) {
+    opacity: 0;
+    transform: translateY(34px);
+  }
+  .motion .sticky-note[data-reveal]:not(.in) {
+    opacity: 0;
+    transform: scale(1.07) translateY(-6px);
+  }
+  .motion .moment-stage:not(.in) .sunlight__core { opacity: 0; scale: .88; }
+  .motion .moment-stage:not(.in) .island { clip-path: inset(0 30% calc(100% - 64px) 30% round 32px); opacity: 0; }
+  .motion .moment-stage:not(.in) .island > * { opacity: 0; transform: translateY(10px); }
+  .motion .moment-stage:not(.in) figcaption,
+  .motion .moment-stage:not(.in) .text-btn { opacity: 0; transform: translateY(10px); }
+  .motion .families__art:not(.in) .family-note { opacity: 0; transform: translateY(24px) scale(1.02); }
+  .motion .families__art:not(.in) .family-phone { opacity: 0; transform: translateY(34px); }
+  .motion .families__art:not(.in) .orb-sticker { opacity: 0; transform: scale(1.07) translateY(-6px); }
+  .motion .families__art:not(.in) .family-arrow-note { opacity: 0; transform: translateY(10px); }
+  .motion .scam-band__stage:not(.in) .scam-band__phone { opacity: 0; transform: translateY(44px); }
+  .motion .scam-band__stage:not(.in) .scam-band__note { opacity: 0; transform: translateY(10px); }
+
   /* Scroll-triggered cinematic reveals across EVERY section */
   .motion [data-reveal].in:not(.no-anim) { animation: reveal-up 1.05s var(--ease-expo) both; }
+  .motion .ko-circle.in:not(.no-anim) { animation: none; }
   .motion .flow__step.in:not(.no-anim):nth-child(2) { animation-delay: .1s; }
   .motion .flow__step.in:not(.no-anim):nth-child(3) { animation-delay: .2s; }
   .motion .flow__step.in:not(.no-anim):nth-child(4) { animation-delay: .3s; }
@@ -1637,9 +1661,11 @@ a { color: inherit; text-decoration-thickness: 1.5px; text-underline-offset: .22
 
   /* Interactive Step Card opens from pill into card on scroll (1:1 case study) */
   .motion .moment-stage.in:not(.no-anim) { animation: none; }
-  .motion .moment-stage.in:not(.no-anim) .sunlight__core { animation: dawn 1.9s var(--ease-out) .15s both; }
-  .motion .moment-stage.in:not(.no-anim) .island { animation: island-open 1.1s var(--ease-out) .2s both; }
-  .motion .moment-stage.in:not(.no-anim) .island > * { animation: fade-up .7s var(--ease-out) .8s both; }
+  .motion .moment-stage.in:not(.no-anim) .sunlight__core { animation: dawn 1.9s var(--ease-out) .1s both; }
+  .motion .moment-stage.in:not(.no-anim) .island { animation: island-open 1.1s var(--ease-out) .15s both; }
+  .motion .moment-stage.in:not(.no-anim) .island > * { animation: fade-up .65s var(--ease-out) .72s both; }
+  .motion .moment-stage.in:not(.no-anim) figcaption { animation: fade-up .55s var(--ease-out) .9s both; }
+  .motion .moment-stage.in:not(.no-anim) .text-btn { animation: fade-up .55s var(--ease-out) 1s both; }
 
   /* Lights down: Dost watches attentively, then gently closes its eyes and the glow dims */
   .motion .night-orb:not(.is-asleep) .orb-open { opacity: 1; transition-delay: 0s; }
@@ -1650,9 +1676,11 @@ a { color: inherit; text-decoration-thickness: 1.5px; text-underline-offset: .22
   .motion .night-orb.is-asleep .glow { opacity: .55; transition: opacity 1.4s var(--ease-out) .85s; }
 
   /* Family objects settle cleanly */
+  .motion .families__art.in:not(.no-anim) { animation: none; }
   .motion .families__art.in:not(.no-anim) .family-note { animation: reveal-card .95s var(--ease-expo) .08s both; }
   .motion .families__art.in:not(.no-anim) .family-phone { animation: reveal-up 1.05s var(--ease-expo) .2s both; }
   .motion .families__art.in:not(.no-anim) .orb-sticker { animation: stick-slap .65s var(--ease-expo) .45s both; }
+  .motion .families__art.in:not(.no-anim) .family-arrow-note { animation: fade-up .55s var(--ease-out) .6s both; }
 
   /* Scam band phone rises cleanly from the bottom */
   .motion .scam-band__stage.in:not(.no-anim) { animation: none; }
