@@ -1,0 +1,428 @@
+/* ==========================================================================
+   DOST — Legal Pages (/dost/privacy/ & /dost/terms/)
+   Simple, readable, arm's-length typography in Dost's own design language.
+   WCAG AAA contrast on body text (#452B2B on #FFFFFF = 12.9:1), ≥19px floor.
+   ========================================================================== */
+
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("/dost/fonts/AtkinsonHyperlegibleNext.woff") format("woff");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Afacad";
+  src: url("/dost/fonts/Afacad.woff") format("woff");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Damion";
+  src: url("/dost/fonts/Damion-Regular.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --ink: #452b2b;
+  --ink-soft: #7a635f;
+  --ink-muted: #614946;
+  --cocoa: #1e1413;
+  --vermilion: #ed3928;
+  --go: #267a68;
+  --go-deep: #1d6253;
+  --go-tint: #edf5f3;
+  --peach: #ffd3b6;
+  --cream: #fff7f2;
+  --hair: rgba(69, 43, 43, .14);
+  --hair-strong: rgba(69, 43, 43, .28);
+
+  --font-ui: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-caption: "Afacad", "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  --font-script: "Damion", "Snell Roundhand", cursive;
+
+  --gutter: clamp(20px, 5vw, 56px);
+  --measure: 760px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+body {
+  margin: 0;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: clamp(1.1875rem, 1.14rem + .15vw, 1.25rem);
+  font-weight: 400;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--peach); color: var(--ink); }
+
+:focus-visible {
+  outline: 3px solid var(--go);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.skip {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 100;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: var(--cocoa);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+.skip:focus { top: 16px; }
+
+.wrap {
+  width: min(calc(100% - 2 * var(--gutter)), var(--measure));
+  margin-inline: auto;
+}
+
+/* ---------- Subtle warm top glow (quiet Dost sunlight) ---------- */
+
+.legal-shell {
+  position: relative;
+  isolation: isolate;
+  flex: 1 0 auto;
+  overflow-x: clip;
+}
+.legal-glow {
+  position: absolute;
+  top: -220px;
+  left: 50%;
+  translate: -50% 0;
+  width: min(960px, 140vw);
+  height: 460px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: -1;
+  background: radial-gradient(closest-side,
+    rgba(255, 211, 182, .42) 0%,
+    rgba(255, 228, 208, .2) 45%,
+    rgba(255, 255, 255, 0) 100%);
+}
+
+/* ---------- Header ---------- */
+
+.legal-bar {
+  border-bottom: 1px solid var(--hair);
+  background: rgba(255, 255, 255, .86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+.legal-bar__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 76px;
+}
+.wordmark {
+  font-family: var(--font-script);
+  font-size: 2.2rem;
+  line-height: 1;
+  color: var(--ink);
+  text-decoration: none;
+}
+.legal-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.legal-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  color: var(--ink-muted);
+  font-size: 1.0625rem;
+  font-weight: 650;
+  text-decoration: none;
+  transition: background-color .18s ease, color .18s ease;
+}
+.legal-nav a:hover {
+  color: var(--ink);
+  background: rgba(69, 43, 43, .06);
+}
+.legal-nav a[aria-current="page"] {
+  color: var(--ink);
+  background: var(--go-tint);
+}
+
+/* ---------- Article ---------- */
+
+.legal-main {
+  padding-block: clamp(48px, 6vw, 84px) clamp(72px, 9vw, 120px);
+}
+
+.legal-head {
+  padding-bottom: clamp(28px, 4vw, 44px);
+  border-bottom: 1px solid var(--hair);
+}
+.legal-kicker {
+  margin: 0 0 10px;
+  font-family: var(--font-caption);
+  font-size: 1.1875rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+.legal-head h1 {
+  margin: 0;
+  font-size: clamp(2.35rem, 1.7rem + 2.6vw, 3.65rem);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+.legal-meta {
+  margin: 16px 0 0;
+  font-family: var(--font-caption);
+  font-size: 1.1875rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+.legal-lead {
+  margin: 20px 0 0;
+  font-size: clamp(1.25rem, 1.18rem + .3vw, 1.4375rem);
+  line-height: 1.48;
+  color: var(--ink);
+  max-width: 56ch;
+}
+
+/* ---------- Summary Card ("The short version") ---------- */
+
+.summary-card {
+  margin-top: clamp(28px, 4vw, 40px);
+  padding: clamp(24px, 3.5vw, 36px);
+  border-radius: 22px;
+  background: var(--go-tint);
+  border: 1px solid rgba(38, 122, 104, .16);
+}
+.summary-card h2 {
+  margin: 0 0 16px;
+  font-size: clamp(1.375rem, 1.25rem + .4vw, 1.625rem);
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+.summary-card ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 14px;
+}
+.summary-card li {
+  position: relative;
+  padding-left: 26px;
+}
+.summary-card li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .56em;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--go);
+}
+
+/* ---------- Body sections ---------- */
+
+.legal-section {
+  margin-top: clamp(40px, 5vw, 56px);
+  padding-top: clamp(28px, 3.5vw, 38px);
+  border-top: 1px solid var(--hair);
+  scroll-margin-top: 96px;
+}
+.legal-section h2 {
+  margin: 0 0 16px;
+  font-size: clamp(1.5rem, 1.32rem + .6vw, 1.95rem);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+}
+.legal-section p {
+  margin: 0 0 16px;
+  max-width: 64ch;
+}
+.legal-section p:last-child { margin-bottom: 0; }
+
+.legal-section ul {
+  margin: 12px 0 16px;
+  padding-left: 1.3em;
+  display: grid;
+  gap: 12px;
+  max-width: 64ch;
+}
+.legal-section ul:last-child { margin-bottom: 0; }
+.legal-section li::marker { color: var(--go); }
+
+.legal-section a {
+  color: var(--go-deep);
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: .22em;
+}
+.legal-section a:hover { color: var(--ink); }
+
+.legal-note {
+  margin-top: 18px;
+  padding: 18px 22px;
+  border-radius: 16px;
+  background: var(--cream);
+  border: 1px solid rgba(69, 43, 43, .1);
+  font-size: 1.125rem;
+  color: var(--ink);
+}
+
+/* ---------- Clean responsive data cards (for Privacy "What Dost uses") ---------- */
+
+.data-list {
+  margin: 20px 0 0;
+  display: grid;
+  gap: 16px;
+}
+.data-item {
+  padding: 20px 22px;
+  border-radius: 18px;
+  border: 1px solid var(--hair);
+  background: #fff;
+}
+.data-item h3 {
+  margin: 0 0 10px;
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.data-item dl {
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+.data-row {
+  display: grid;
+  grid-template-columns: 124px minmax(0, 1fr);
+  gap: 4px 16px;
+  align-items: baseline;
+}
+.data-row dt {
+  font-family: var(--font-caption);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+.data-row dd {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+/* ---------- Contact box ---------- */
+
+.contact-card {
+  margin-top: 20px;
+  padding: 22px 24px;
+  border-radius: 18px;
+  border: 1px solid var(--hair-strong);
+  background: #fff;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+}
+.contact-card strong { display: block; font-size: 1.25rem; }
+.contact-card span { color: var(--ink-muted); font-size: 1.125rem; }
+.contact-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: var(--go);
+  color: #fff !important;
+  font-weight: 750;
+  font-size: 1.0625rem;
+  text-decoration: none !important;
+  transition: background-color .18s ease;
+}
+.contact-pill:hover { background: var(--go-deep); }
+
+/* ---------- Footer ---------- */
+
+.legal-foot {
+  border-top: 1px solid var(--hair);
+  padding-block: 28px 36px;
+  background: #fff;
+}
+.legal-foot__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 28px;
+}
+.legal-foot__left {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+.legal-foot__copy {
+  margin: 0;
+  font-family: var(--font-caption);
+  font-size: 1.125rem;
+  color: var(--ink-muted);
+}
+.legal-foot__links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+}
+.legal-foot__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  font-weight: 650;
+  font-size: 1.0625rem;
+  text-decoration: underline;
+  text-decoration-color: var(--hair-strong);
+  text-underline-offset: .22em;
+}
+.legal-foot__links a:hover { text-decoration-color: var(--vermilion); }
+
+@media (max-width: 600px) {
+  .wordmark { font-size: 1.95rem; }
+  .legal-nav a { padding: 0 10px; font-size: 1rem; }
+  .data-row { grid-template-columns: 1fr; gap: 2px; }
+  .data-item { padding: 18px; }
+  .contact-pill { width: 100%; justify-content: center; }
+}

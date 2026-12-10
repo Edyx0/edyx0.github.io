@@ -1,0 +1,205 @@
+---
+import '../../styles/dost-legal.css';
+---
+
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy — Dost</title>
+  <meta name="description" content="Plain-English Privacy Policy for Dost: what Dost uses, where it goes, how long it is kept, and how to delete what Dost remembers." />
+  <meta name="theme-color" content="#ffffff" />
+  <meta name="color-scheme" content="light" />
+  <link rel="icon" type="image/png" href="/dost/launch/signal/img/favicon-64.png" />
+  <link rel="shortcut icon" type="image/png" href="/dost/launch/signal/img/favicon-64.png" />
+  <link rel="apple-touch-icon" href="/dost/launch/after-dark/img/icon-180.png" />
+  <link rel="preload" href="/dost/fonts/AtkinsonHyperlegibleNext.woff" as="font" type="font/woff" crossorigin />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+
+  <div class="legal-shell">
+    <div class="legal-glow" aria-hidden="true"></div>
+
+    <header class="legal-bar">
+      <div class="wrap legal-bar__row">
+        <a class="wordmark" href="/dost/" aria-label="Dost, home">Dost</a>
+        <nav class="legal-nav" aria-label="Legal pages">
+          <a href="/dost/privacy/" aria-current="page">Privacy</a>
+          <a href="/dost/terms/">Terms</a>
+          <a href="/dost/">Back to Dost</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="wrap legal-main">
+      <header class="legal-head">
+        <p class="legal-kicker">Dost · Privacy Policy</p>
+        <h1>Privacy Policy</h1>
+        <p class="legal-meta">Last updated: December 10, 2026 · Made by Ediz Yılmaz</p>
+        <p class="legal-lead">
+          Seeing someone’s screen is a lot to ask. Here is what Dost uses, where it goes, and how long it is kept — in plain words.
+        </p>
+      </header>
+
+      <section class="summary-card" aria-labelledby="short-title">
+        <h2 id="short-title">The short version</h2>
+        <ul>
+          <li><strong>Dost never receives your voice.</strong> Apple’s speech recognition turns what you say into words, on your iPhone whenever your device and language allow it.</li>
+          <li><strong>Dost sees your screen only while it is helping you,</strong> and only after you tap to allow it and confirm in iPhone’s own screen-sharing window.</li>
+          <li><strong>Screen pictures are not kept by Dost.</strong> They go to Dost’s server and to Claude (by Anthropic) to work out the next step or check a message, and Dost does not store them.</li>
+          <li><strong>Passwords and codes stay private.</strong> When Dost sees a password, verification code, or card-number field, it pauses screen sharing until you say you’re done.</li>
+          <li><strong>Your family helper stays on your iPhone.</strong> Their name, phone number, and email are never sent to us.</li>
+          <li><strong>No ads, no tracking, no selling your data.</strong> Payments are handled by Apple; we never see your card.</li>
+        </ul>
+      </section>
+
+      <section class="legal-section" id="what-dost-uses" aria-labelledby="uses-title">
+        <h2 id="uses-title">What Dost uses, and where it goes</h2>
+        <p>Dost does not ask you to create an account. Here is every piece of information the app or waitlist handles:</p>
+
+        <div class="data-list">
+          <article class="data-item">
+            <h3>Your voice</h3>
+            <dl>
+              <div class="data-row"><dt>Why</dt><dd>To understand what you want to do or a question you ask.</dd></div>
+              <div class="data-row"><dt>Where it goes</dt><dd>Apple’s speech recognition turns it into words on your iPhone when supported, or under Apple’s privacy policy otherwise. Dost never receives or records audio.</dd></div>
+              <div class="data-row"><dt>How long</dt><dd>Not stored. Spoken words stay in memory while you use Dost and are never saved.</dd></div>
+            </dl>
+          </article>
+
+          <article class="data-item">
+            <h3>Screen pictures, goals &amp; message checks</h3>
+            <dl>
+              <div class="data-row"><dt>Why</dt><dd>To see where you are, work out your next step, answer your questions, or check a message with “Is this safe?”.</dd></div>
+              <div class="data-row"><dt>Where it goes</dt><dd>Dost’s server (Cloudflare), then Anthropic’s Claude API, along with your goal in words, steps so far, language, and chosen messaging app.</dd></div>
+              <div class="data-row"><dt>How long</dt><dd>Not stored by Dost. Up to 5 recent requests stay locally on your iPhone for 7 days so Dost understands “like yesterday”, and can be cleared anytime in Settings.</dd></div>
+            </dl>
+          </article>
+
+          <article class="data-item">
+            <h3>Dost’s spoken voice</h3>
+            <dl>
+              <div class="data-row"><dt>Why</dt><dd>To speak each step, warning, or answer clearly in a natural voice.</dd></div>
+              <div class="data-row"><dt>Where it goes</dt><dd>Only the words Dost says to you and your speaking speed go through Dost’s server to ElevenLabs. Never screen pictures, your voice, or your install code. If unavailable, Dost uses your iPhone’s own voice.</dd></div>
+              <div class="data-row"><dt>How long</dt><dd>Spoken audio is cached on Cloudflare for up to 30 days (shared across users by hash) so common steps do not need to be generated twice.</dd></div>
+            </dl>
+          </article>
+
+          <article class="data-item">
+            <h3>Anonymous install code &amp; subscription proof</h3>
+            <dl>
+              <div class="data-row"><dt>Why</dt><dd>To check your active Apple subscription, apply fair-use allowances, and stop automated abuse.</dd></div>
+              <div class="data-row"><dt>Where it goes</dt><dd>Apple (StoreKit) and Dost’s server (Cloudflare). Stores only Apple’s anonymous transaction ID, plan type, and expiry date — never your name, email, or card.</dd></div>
+              <div class="data-row"><dt>How long</dt><dd>Active plan record until your period ends; burst/allowance counters for 1 minute to 30 days; refunded or revoked transaction IDs on a block list for up to 400 days.</dd></div>
+            </dl>
+          </article>
+
+          <article class="data-item">
+            <h3>Settings &amp; family helper</h3>
+            <dl>
+              <div class="data-row"><dt>Why</dt><dd>To remember your talking speed, preferences, and who to message or FaceTime when you want family help.</dd></div>
+              <div class="data-row"><dt>Where it goes</dt><dd>Stays on your iPhone. Never sent to Dost’s server.</dd></div>
+              <div class="data-row"><dt>How long</dt><dd>Until you clear them in Settings or delete the app.</dd></div>
+            </dl>
+          </article>
+
+          <article class="data-item">
+            <h3>Waitlist &amp; language requests (optional)</h3>
+            <dl>
+              <div class="data-row"><dt>Why</dt><dd>Only to write to you once when Dost launches or when Dost speaks your language.</dd></div>
+              <div class="data-row"><dt>Where it goes</dt><dd>Dost’s server (Cloudflare). Never used for ads or shared with third parties.</dd></div>
+              <div class="data-row"><dt>How long</dt><dd>Deleted once we send that email, and never kept longer than 2 years.</dd></div>
+            </dl>
+          </article>
+        </div>
+      </section>
+
+      <section class="legal-section" id="your-screen" aria-labelledby="screen-title">
+        <h2 id="screen-title">Your screen</h2>
+        <ul>
+          <li>Dost only looks at your screen after you agree, tap <strong>Show Dost my screen</strong> (or <strong>Show Dost the message</strong>), and confirm in iPhone’s own screen-sharing window.</li>
+          <li>While Dost is looking, iPhone shows its screen-sharing indicator and Dost shows the current step in the Dynamic Island.</li>
+          <li>Say <strong>“stop”</strong>, tap <strong>Stop</strong>, finish the task, or end screen sharing from iPhone to stop looking straight away.</li>
+          <li><strong>Passwords, codes, and card numbers:</strong> when Dost sees a password, code, or card-number box, it pauses sending screen pictures and waits for you to type it yourself and say “done”.</li>
+        </ul>
+        <p class="legal-note">
+          Because a screenshot shows whatever is open on your screen at that moment, please close anything private you do not want Dost to see before starting. Dost never taps, types, buys, or pays for you — every tap is yours.
+        </p>
+      </section>
+
+      <section class="legal-section" id="language-requests" aria-labelledby="lang-title">
+        <h2 id="lang-title">Language requests</h2>
+        <p>
+          Dost launches in English first. If you ask for another language in the app or on our website, we collect only your email address, the language you asked for, and (in the app) your iPhone’s language and region so we know which version you need.
+        </p>
+        <ul>
+          <li><strong>Why:</strong> only to send you one email when Dost speaks your language. No marketing, no newsletters, no selling or sharing.</li>
+          <li><strong>How long:</strong> deleted as soon as we send that email, and after 2 years at the latest.</li>
+          <li><strong>Delete it sooner:</strong> email <a href="mailto:edizyilmaz@icloud.com">edizyilmaz@icloud.com</a> with the address you gave (including an Apple Hide My Email address, if you used one).</li>
+        </ul>
+      </section>
+
+      <section class="legal-section" id="providers" aria-labelledby="providers-title">
+        <h2 id="providers-title">Service providers</h2>
+        <p>Dost does not use advertising, analytics, or third-party tracking SDKs. Only the providers needed to run Dost receive data:</p>
+        <ul>
+          <li><strong>Anthropic (Claude):</strong> processes screen pictures, your goal in words, questions, and checked messages to work out each step.</li>
+          <li><strong>ElevenLabs:</strong> turns the words Dost speaks to you into natural audio. Never receives screen pictures or your voice.</li>
+          <li><strong>Cloudflare:</strong> hosts Dost’s server, short-lived usage counters, voice audio cache, and optional waitlist/language requests, along with brief technical request logs (time, IP address, status, and error codes — never screen pictures, goals, or messages).</li>
+          <li><strong>Apple:</strong> handles app downloads, StoreKit subscriptions, refunds, Family Sharing, speech recognition, the screen-sharing picker, and Dynamic Island Live Activities under <a href="https://www.apple.com/legal/privacy/">Apple’s Privacy Policy</a>.</li>
+        </ul>
+        <p>These providers may process data outside your country, including in the United States, with encryption in transit (HTTPS).</p>
+      </section>
+
+      <section class="legal-section" id="rights" aria-labelledby="rights-title">
+        <h2 id="rights-title">Your rights &amp; deleting your data</h2>
+        <p>
+          Wherever you live — including under the EU/UK GDPR and Turkey’s KVKK (Law No. 6698) — you can ask what data we hold about you, ask us to correct or delete it, withdraw consent at any time, or complain to your local data protection authority.
+        </p>
+        <ul>
+          <li><strong>On your iPhone:</strong> open <strong>Settings → More → Delete everything Dost remembers</strong> to clear your recent requests, settings, family helper, and saved email. Deleting the app also removes its local data.</li>
+          <li><strong>On our server:</strong> because Dost has no accounts and does not keep screen pictures or voice, we usually hold nothing tied to your name unless you joined the waitlist or asked for a language. Email us to remove any email request at any time.</li>
+        </ul>
+      </section>
+
+      <section class="legal-section" id="more" aria-labelledby="more-title">
+        <h2 id="more-title">Family setup, children &amp; changes</h2>
+        <ul>
+          <li><strong>Family setup:</strong> a family member may help set up Dost on your iPhone and add themselves as your helper. They cannot see your screen through Dost — asking them for help simply opens a normal FaceTime call or message that you send yourself.</li>
+          <li><strong>Children:</strong> Dost is not intended for children under 16, and we do not knowingly collect children’s data.</li>
+          <li><strong>Changes:</strong> if we update this policy in a meaningful way, we will update the date at the top of this page and let you know in the app before it applies.</li>
+        </ul>
+      </section>
+
+      <section class="legal-section" id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">Contact</h2>
+        <p>Questions about privacy or a request to delete your email? Write directly and we will reply promptly.</p>
+        <div class="contact-card">
+          <div>
+            <strong>Ediz Yılmaz</strong>
+            <span>Developer of Dost · Privacy &amp; data requests</span>
+          </div>
+          <a class="contact-pill" href="mailto:edizyilmaz@icloud.com">edizyilmaz@icloud.com</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="legal-foot">
+    <div class="wrap legal-foot__row">
+      <div class="legal-foot__left">
+        <a class="wordmark" href="/dost/" aria-label="Dost, home">Dost</a>
+        <p class="legal-foot__copy">© 2027 Dost</p>
+      </div>
+      <ul class="legal-foot__links">
+        <li><a href="/dost/">Home</a></li>
+        <li><a href="/dost/signup/">Waitlist</a></li>
+        <li><a href="/dost/privacy/">Privacy</a></li>
+        <li><a href="/dost/terms/">Terms</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

@@ -45,7 +45,13 @@ const {
       <div class="wrap dost-foot__inner">
         <a class="wordmark" href="/dost/" aria-label="Dost, home">Dost</a>
         {minimalFooter ? (
-          <p class="dost-foot__by dost-foot__by--right">© 2027 Dost</p>
+          <>
+            <ul>
+              <li><a href="/dost/privacy/">Privacy</a></li>
+              <li><a href="/dost/terms/">Terms</a></li>
+            </ul>
+            <p class="dost-foot__by dost-foot__by--right">© 2027 Dost</p>
+          </>
         ) : (
           <>
             <p class="dost-foot__by">A project by Ediz Yılmaz, 2027.</p>
@@ -53,6 +59,8 @@ const {
               <li><a href="/dost/">Dost</a></li>
               <li><a href="/dost/case-study/">Case study</a></li>
               <li><a href="/dost/signup/">Join the waitlist</a></li>
+              <li><a href="/dost/privacy/">Privacy</a></li>
+              <li><a href="/dost/terms/">Terms</a></li>
               <li><a href="/">All work</a></li>
             </ul>
           </>
