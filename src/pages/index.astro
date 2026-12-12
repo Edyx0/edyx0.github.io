@@ -67,22 +67,24 @@ import HomeOpening from '../components/HomeOpening.astro';
         </a>
       </li>
       <li>
+        <a class="work__row" href="/sportabu/">
+          <span class="mark mark--pass" aria-hidden="true"></span>
+          <span class="work__name">Sportabu</span>
+          <span class="work__line">Guess the footballer, with five words you can’t say</span>
+        </a>
+      </li>
+      <li>
+        <a class="work__row work__row--soon" href="/dost/">
+          <span class="mark mark--dost" aria-hidden="true"></span>
+          <span class="work__name">Dost <span class="work__soon">Soon</span></span>
+          <span class="work__line">A calm voice guide that helps older adults use their iPhone</span>
+        </a>
+      </li>
+      <li>
         <a class="work__row" href="/other/">
           <span class="mark mark--stamp" aria-hidden="true"></span>
           <span class="work__name">Other work</span>
           <span class="work__line">Imposter, Lokal, Hagia Sophia</span>
-        </a>
-      </li>
-      <li class="work__row work__row--soon">
-        <span class="mark mark--phone" aria-hidden="true"></span>
-        <span class="work__name">Sportabu <span class="work__soon">Soon</span></span>
-        <span class="work__line">Football tabu for two teams on one phone</span>
-      </li>
-      <li>
-        <a class="work__row work__row--soon" href="/dost/">
-          <span class="mark mark--phone" aria-hidden="true"></span>
-          <span class="work__name">Dost <span class="work__soon">Soon</span></span>
-          <span class="work__line">A calm voice guide that helps older adults use their iPhone</span>
         </a>
       </li>
     </ul>
@@ -797,23 +799,48 @@ import HomeOpening from '../components/HomeOpening.astro';
     background: var(--opening-content);
   }
 
-  .mark--phone::before {
-    top: 4px;
-    left: 15px;
-    width: 26px;
-    height: 48px;
-    border: 3px solid var(--opening-accent);
+  /* Sportabu's accreditation tag: a lanyard's two straps into a card with a slot. */
+  .mark--pass { rotate: 7deg; }
+
+  .mark--pass::before {
+    top: 21px;
+    left: calc(50% - 15px);
+    width: 30px;
+    height: 35px;
     border-radius: 7px;
+    background:
+      linear-gradient(var(--opening-content) 0 0) 50% 6px / 12px 4px no-repeat,
+      var(--opening-accent);
   }
 
-  .mark--phone::after {
-    top: 10px;
-    left: 23px;
-    width: 10px;
-    height: 3px;
-    border-radius: 99px;
+  .mark--pass::after {
+    top: -2px;
+    left: calc(50% - 15px);
+    width: 30px;
+    height: 21px;
     background: var(--opening-accent);
+    clip-path: polygon(0 0, 20% 0, 50% 76%, 80% 0, 100% 0, 62% 100%, 38% 100%);
   }
+
+  /* Dost's mascot: the orb's happy face, two arched eyes cut out of the disc. */
+  .mark--dost {
+    border: 5px solid transparent;
+    border-radius: 50%;
+    background: var(--opening-accent) padding-box;
+  }
+
+  .mark--dost::before,
+  .mark--dost::after {
+    top: 37%;
+    left: 19%;
+    width: 26%;
+    height: 24%;
+    border: 4px solid var(--opening-content);
+    border-bottom: 0;
+    border-radius: 8px 8px 0 0;
+  }
+
+  .mark--dost::after { left: 55%; }
 
   /* ---------- Contact ---------- */
   .contact {

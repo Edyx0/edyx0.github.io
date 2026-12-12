@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <g stroke="#17263C" stroke-linecap="round" stroke-linejoin="round">
+    <!-- shoulders -->
+    <path d="M128 532 V448 Q128 392 184 392 H416 Q472 392 472 448 V532 Z" fill="#9AA6B5" stroke-width="14"/>
+    <!-- chest panel -->
+    <circle cx="300" cy="462" r="30" fill="#DBE2EB" stroke-width="8"/>
+    <circle cx="300" cy="462" r="11" fill="#17263C" stroke="none"/>
+    <circle cx="178" cy="436" r="7" fill="#17263C" stroke="none"/>
+    <circle cx="422" cy="436" r="7" fill="#17263C" stroke="none"/>
+    <!-- neck -->
+    <rect x="262" y="352" width="76" height="40" fill="#C9CED6" stroke-width="14"/>
+    <!-- antenna -->
+    <line x1="300" y1="140" x2="300" y2="98" stroke-width="14"/>
+    <circle cx="300" cy="88" r="18" fill="#9AA6B5" stroke-width="14"/>
+    <!-- ears -->
+    <rect x="138" y="214" width="36" height="78" rx="12" fill="#9AA6B5" stroke-width="14"/>
+    <rect x="426" y="214" width="36" height="78" rx="12" fill="#9AA6B5" stroke-width="14"/>
+    <!-- head -->
+    <rect x="172" y="140" width="256" height="214" rx="40" fill="#DBE2EB" stroke-width="14"/>
+    <!-- eyes -->
+    <circle cx="246" cy="232" r="32" fill="#1F6BFF" stroke-width="14"/>
+    <circle cx="354" cy="232" r="32" fill="#1F6BFF" stroke-width="14"/>
+    <!-- speaker mouth -->
+    <rect x="240" y="290" width="120" height="34" rx="12" fill="#9AA6B5" stroke-width="8"/>
+    <line x1="258" y1="307" x2="342" y2="307" stroke-width="8"/>
+  </g>
+</svg>

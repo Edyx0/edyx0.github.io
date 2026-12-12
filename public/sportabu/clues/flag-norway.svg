@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+<defs><clipPath id="flag-norway-clip"><rect x="60" y="125.45" width="480" height="349.09" rx="10"/></clipPath></defs>
+<g clip-path="url(#flag-norway-clip)">
+<rect x="60" y="125.45" width="480" height="349.09" fill="#BA0C2F"/>
+<rect x="190.91" y="125.45" width="87.27" height="349.09" fill="#FFFFFF"/>
+<rect x="60" y="256.36" width="480" height="87.27" fill="#FFFFFF"/>
+<rect x="212.73" y="125.45" width="43.64" height="349.09" fill="#00205B"/>
+<rect x="60" y="278.18" width="480" height="43.64" fill="#00205B"/>
+</g>
+<rect x="62" y="127.45" width="476" height="345.09" rx="8" fill="none" stroke="#DBE2EB" stroke-width="4"/>
+</svg>

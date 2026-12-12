@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <g stroke="#17263C" stroke-linecap="round" stroke-linejoin="round">
+    <!-- studs under soleplate -->
+    <g fill="#C9CED6" stroke-width="14">
+      <rect x="128" y="408" width="28" height="44" rx="8"/>
+      <rect x="192" y="408" width="28" height="44" rx="8"/>
+      <rect x="326" y="408" width="28" height="44" rx="8"/>
+      <rect x="392" y="408" width="28" height="44" rx="8"/>
+      <rect x="456" y="408" width="28" height="44" rx="8"/>
+    </g>
+    <!-- soleplate -->
+    <path d="M104 384 H508 Q514 414 484 416 H124 Q102 414 104 384 Z" fill="#9AA6B5" stroke-width="14"/>
+    <!-- golden boot upper (no stripes or brand marks) -->
+    <path d="M108 384 C104 334 106 254 118 192 C122 174 136 168 152 178 C172 192 198 194 218 176 C228 166 244 168 256 184 C290 228 338 268 404 286 C468 304 514 328 514 364 C514 378 504 384 488 384 Z" fill="#FFD166" stroke-width="14"/>
+    <!-- collar trim and laces -->
+    <g fill="none" stroke-width="8">
+      <path d="M116 218 C144 234 192 232 230 202"/>
+      <line x1="258" y1="212" x2="292" y2="202"/>
+      <line x1="286" y1="242" x2="320" y2="230"/>
+      <line x1="316" y1="268" x2="350" y2="254"/>
+    </g>
+  </g>
+</svg>

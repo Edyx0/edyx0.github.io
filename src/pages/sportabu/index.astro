@@ -1,0 +1,150 @@
+---
+// Sportabu's own page, outside the portfolio shell like /dost: no shared layout, menu or theme.
+import '../../styles/sportabu.css';
+import 'lenis/dist/lenis.css';
+
+const title = 'Sportabu: Guess the Footballer';
+const description = 'Describe the footballer without saying the five words on the card. A party game for iPhone: two teams, one phone, a ticking clock.';
+const page = new URL(Astro.url.pathname, Astro.site);
+const store = 'https://apps.apple.com/app/id6836399357';
+
+// The two cards in the story, the deck's card under the one in your hand.
+const cards = [
+  { role: 'under', name: 'David Beckham', words: ['England', 'Man United', 'Free kick', 'Inter Miami', 'Goldenballs'] },
+  { role: 'lead', name: 'Thierry Henry', words: ['France', 'Arsenal', 'Barcelona', 'Invincibles', 'Va va voom'] },
+];
+---
+
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="theme-color" content="#050608" />
+  <meta name="color-scheme" content="dark" />
+  <link rel="canonical" href={page} />
+  <link rel="icon" type="image/png" sizes="192x192" href="/sportabu/icon-192.png" />
+  <link rel="apple-touch-icon" href="/sportabu/icon-180.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Sportabu" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={page} />
+  <meta property="og:image" content={new URL('/sportabu/social-preview.jpg', Astro.site)} />
+  <meta name="twitter:card" content="summary_large_image" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+    <section class="story" data-story aria-label="Sportabu">
+      <div class="story__stage">
+        <div class="top">
+          <span class="wordmark" aria-hidden="true">Sportabu</span>
+          <a class="button" href={store}>Get it for iPhone</a>
+        </div>
+        {cards.map(({ role, name, words }) => (
+          <div class={`card ${role}`} data-down aria-hidden={role === 'under' ? 'true' : undefined}>
+            <div class="card__turn">
+              <div class="card__face">
+                <div class="card__plate"><b>{name}</b></div>
+                <ol class="card__words">{words.map((word) => <li>{word}{role === 'lead' && <i></i>}</li>)}</ol>
+              </div>
+              <div class="card__back" aria-hidden="true"><span>Sportabu</span></div>
+            </div>
+          </div>
+        ))}
+        <div class="tag" data-tag data-strap="62" data-spread="14"></div>
+
+        {/* The first screen: the name alone. Scrolling turns it into the card it is printed on. */}
+        <h1 class="name" data-name><canvas class="foil" aria-hidden="true"></canvas><span>Sportabu</span></h1>
+
+        <div class="step">
+          <h2>Describe the footballer. Skip the five words.</h2>
+        </div>
+        <div class="step">
+          <h2>You see the card</h2>
+          <p>You’ve got the phone. Your team has to say this name.</p>
+        </div>
+        <div class="step">
+          <h2>You can’t say these</h2>
+          <p>Five words, the first five anyone would reach for.</p>
+        </div>
+        <div class="step">
+          <h2>They shout it, you swipe</h2>
+          <p>Right for Correct, up for Pass, left for Wrong. The deck turns over the next card until the clock runs out.</p>
+        </div>
+        <div class="step">
+          <h2>Every team has its foil</h2>
+          <p>Two teams on one phone, or up to six.</p>
+        </div>
+        <div class="step">
+          <h2>The Pass gets you in everywhere</h2>
+          <p>Every card from the first match, a deck that doesn’t repeat itself, Freekick without a daily limit, no ads.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="row row--turned">
+      <div class="rip" data-rip>
+        <button class="pack" type="button" data-pack data-finish="ember" aria-label="Rip the pack open"></button>
+        <div class="rip__cards" data-cards></div>
+        <button class="button button--quiet rip__again" type="button" data-reseal>Another pack</button>
+      </div>
+      <div>
+        <h2>Finish a match, rip a pack</h2>
+        <p>Three cards in every pack, and more than 800 footballers to find. Packs are earned by playing. They’re never sold.</p>
+      </div>
+    </section>
+
+    <section class="row">
+      <div>
+        <h2>Five clues, one name</h2>
+        <p>Freekick is for when there’s nobody around: look at the clues, type the footballer. Five rounds a day are free to play at <a href="https://sportabu.com/?lang=en">sportabu.com</a>.</p>
+      </div>
+      <div class="who">
+        <ul class="clues" data-clues>
+          <li style="--r: -5deg"><img src="/sportabu/clues/golden-boot.svg" alt="A golden boot" /></li>
+          <li style="--r: 4deg"><img src="/sportabu/clues/robot.svg" alt="A robot" /></li>
+          <li style="--r: -1deg">Dortmund</li>
+          <li style="--r: 3deg"><img src="/sportabu/clues/flag-norway.svg" alt="The flag of Norway" /></li>
+          <li style="--r: -4deg">Man City</li>
+        </ul>
+        <form class="guess" data-guess>
+          <input type="text" aria-label="Who’s this player?" placeholder="Who’s this player?" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go" />
+          <button class="button" type="submit">Guess</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="end">
+      <h2>Your turn to describe</h2>
+      <a class="button" href={store}>Get it for iPhone</a>
+      <p>Free, in English and Turkish, for iOS 18 and later.</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <ul>
+      <li><a href="https://sportabu.com/?lang=en">sportabu.com</a></li>
+      <li><a href="/sportabu/support/">Support</a></li>
+      <li><a href="/sportabu/privacy/">Privacy</a></li>
+    </ul>
+    <p>Sportabu is an independent game, not affiliated with or endorsed by any league, club, federation or player. Names are used for identification only.</p>
+  </footer>
+
+  <template id="blank-card">
+    <div class="card" data-down>
+      <div class="card__turn">
+        <div class="card__face"><div class="card__plate"><b></b></div><ol class="card__words"></ol></div>
+        <div class="card__back" aria-hidden="true"><span>Sportabu</span></div>
+      </div>
+    </div>
+  </template>
+
+  <script>
+    import '../../scripts/sportabu-page.js';
+  </script>
+</body>
+</html>
