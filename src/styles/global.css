@@ -892,7 +892,7 @@ footer {
 
 .opening-shot--bottom-5 {
   --shot-ratio: 1311 / 582;
-  --shot-mask: url('/landing/self-brand/tabu-ekstra.webp');
+  --shot-mask: url('/tabu-ekstra/cards.webp');
   --flow-duration: 40s;
   --flow-delay: -34s;
   bottom: 2%;

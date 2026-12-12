@@ -40,12 +40,12 @@ const hold = (card, yaw) => {
   card.pose();
 };
 
-/** Where the story is: below 0 the name becomes the card, at 0 the card is in its place, then five turns. Whole steps only with reduced motion. */
+/** Where the story is: below 0 the name becomes the card, at 0 the card is in its place, then five turns. With reduced motion the turns go in whole steps; the name still becomes the card, at the reader's own pace. */
 const FIRST = 1.7;
 const progress = () => {
   const p = clamp(-story.getBoundingClientRect().top / (story.offsetHeight - stage.offsetHeight)) * (5 + FIRST) - FIRST;
   if (!reduced.matches) return p;
-  return p < -FIRST / 2 ? -FIRST : Math.max(0, Math.round(p));
+  return p < 0 ? p : Math.round(p);
 };
 
 const show = (el, on) => {
