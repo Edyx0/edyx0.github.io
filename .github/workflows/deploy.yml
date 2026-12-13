@@ -17,6 +17,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      PUBLIC_DOST_WAITLIST_ENDPOINT: https://dost-server.edizy.workers.dev/v1/waitlist
     steps:
       - name: Checkout
         uses: actions/checkout@v6
