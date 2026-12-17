@@ -1,0 +1,502 @@
+/* Holy Shift's own page: black ground, white and black orbs, one neon magenta, the game's dusk sky in a window.
+   Colours and faces follow the game (its icon, logo and store art); Anton is the score face, Bangers the anomalies.
+   Nothing here is shared with the portfolio. */
+html,
+body { background: #050307; }
+
+@font-face {
+  font-family: "Anton";
+  src: url("../assets/holy-shift/Anton-Regular.woff") format("woff");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bangers";
+  src: url("../assets/holy-shift/Bangers-Regular.woff") format("woff");
+  font-display: swap;
+}
+
+:root {
+  --ground: #050307;
+  --neon: #ff10b4;
+  --hot: #fd01e6;
+  --sun: #ffd21f;
+  --white-orb: #ececec;
+  --black-orb: #0a0a0d;
+  --secondary: rgb(255 255 255 / 0.74);
+  --display: "Anton", Impact, "Arial Narrow", sans-serif;
+  --label: "Bangers", "Anton", Impact, sans-serif;
+  /* The game's UI face, from the system where it is there. */
+  --text: "Futura", "Avenir Next", "Century Gothic", system-ui, sans-serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --edge: clamp(20px, 5vw, 72px);
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  color: #fff;
+  font: 400 18px/1.5 var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+
+h1, h2 {
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: 0.92;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+h2 { font-size: clamp(40px, 5.6vw, 88px); }
+
+p { color: var(--secondary); text-wrap: pretty; }
+
+::selection { background: rgb(255 16 180 / 0.4); }
+
+:focus-visible { outline: 3px solid var(--neon); outline-offset: 4px; }
+
+.skip {
+  position: fixed;
+  z-index: 30;
+  top: 12px;
+  left: 12px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  color: #000;
+  background: #fff;
+  translate: 0 -200%;
+}
+
+.skip:focus { translate: 0 0; }
+
+/* The shop's buttons: neon magenta, a glow, nothing else. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 4px 22px 3px;
+  border-radius: 12px;
+  color: #fff;
+  background: var(--neon);
+  box-shadow: 0 0 22px rgb(255 16 180 / 0.5), inset 0 0 0 1px rgb(255 255 255 / 0.25);
+  font: 400 19px/1 var(--display);
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: box-shadow 200ms var(--ease), scale 160ms var(--ease);
+}
+
+.button:active { scale: 0.97; }
+
+@media (hover: hover) {
+  .button:hover { box-shadow: 0 0 36px rgb(255 16 180 / 0.8), inset 0 0 0 1px rgb(255 255 255 / 0.4); }
+}
+
+.button--big { min-height: 62px; padding-inline: 36px; font-size: 26px; }
+
+/* ---------- The story: it stays, the page scrolls ---------- */
+.story {
+  position: relative;
+  height: 600vh;
+}
+
+.story__stage {
+  --x: 68%;
+  --bw: min(26vw, (100svh - 150px) * 0.461);
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.top {
+  position: absolute;
+  z-index: 8;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  padding: max(18px, env(safe-area-inset-top)) var(--edge) 0;
+  opacity: var(--on, 1);
+  visibility: var(--show, visible);
+}
+
+.top .logo { width: 96px; margin: 0 auto 0 108px; }
+
+/* Back to the homepage's work list, there from the first screen. */
+.back {
+  position: absolute;
+  z-index: 9;
+  top: max(18px, env(safe-area-inset-top));
+  left: var(--edge);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 16px 0 12px;
+  border-radius: 12px;
+  color: #fff;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.3);
+  font: 400 15px/1 var(--text);
+  text-decoration: none;
+  transition: box-shadow 200ms var(--ease);
+}
+
+.back svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+@media (hover: hover) {
+  .back:hover { box-shadow: inset 0 0 0 1px var(--neon), 0 0 18px rgb(255 16 180 / 0.4); }
+}
+
+/* Two equal columns, so the bolt between the words sits in the exact middle. */
+.title {
+  position: absolute;
+  z-index: 5;
+  top: 50%;
+  left: 0;
+  right: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 0.3em;
+  font-size: min(20vw, 30svh);
+  white-space: nowrap;
+  translate: 0 -50%;
+  pointer-events: none;
+}
+
+.title span:first-child { justify-self: end; }
+
+/* The logo's glitch: a magenta ghost a hair to the side. */
+.title span {
+  text-shadow: 0.025em 0 0 rgb(253 1 230 / 0.6), -0.012em 0 0 rgb(120 0 255 / 0.5);
+  will-change: transform;
+}
+
+.bolt {
+  position: absolute;
+  z-index: 6;
+  top: 50%;
+  left: 50%;
+  height: min(30svh, 24vw);
+  translate: -50% -50%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--hot);
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 6px var(--hot)) drop-shadow(0 0 18px rgb(255 16 180 / 0.8));
+  pointer-events: none;
+}
+
+.bolt path {
+  stroke-dasharray: 140;
+  animation: draw 900ms 200ms var(--ease) backwards;
+}
+
+@keyframes draw { from { stroke-dashoffset: 140; } }
+
+.board {
+  position: absolute;
+  z-index: 3;
+  top: 52%;
+  left: var(--x);
+  width: var(--bw);
+  aspect-ratio: 520 / 1128;
+  translate: -50% -50%;
+  overflow: hidden;
+  background: #12051a;
+  clip-path: inset(0 50%);
+  container-type: inline-size;
+  will-change: transform, clip-path;
+}
+
+.board__film {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The game's dusk: violet above, magenta at the horizon, dark hills. */
+.board__world {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#14041f 0%, #3a0a4a 32%, #8d1066 62%, #ff3d8e 78%, #2a0732 79%);
+}
+
+.board__tint {
+  position: absolute;
+  inset: 0;
+  opacity: var(--a, 0);
+  background: var(--tint, transparent);
+}
+
+.board__stars {
+  position: absolute;
+  inset: 0 0 30%;
+  opacity: var(--a, 0);
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%, #fff 50%, transparent),
+    radial-gradient(1px 1px at 30% 8%, #fff 50%, transparent),
+    radial-gradient(2px 2px at 72% 14%, #fff 50%, transparent),
+    radial-gradient(1px 1px at 86% 30%, #fff 50%, transparent),
+    radial-gradient(1.5px 1.5px at 54% 26%, #fff 50%, transparent),
+    radial-gradient(1px 1px at 20% 44%, #fff 50%, transparent),
+    radial-gradient(1.5px 1.5px at 90% 52%, #fff 50%, transparent),
+    radial-gradient(1px 1px at 40% 60%, #fff 50%, transparent);
+}
+
+.board__hills {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 26%;
+  fill: #1c0524;
+}
+
+.board__score {
+  position: absolute;
+  top: 53%;
+  left: 50%;
+  translate: -50% -50%;
+  color: rgb(255 255 255 / 0.3);
+  font: 400 34cqw/1 var(--display);
+  font-variant-numeric: tabular-nums;
+}
+
+.orb,
+.ball,
+.pop,
+.tap {
+  position: absolute;
+  left: var(--ox, 50%);
+  top: var(--oy, 50%);
+  border-radius: 50%;
+  translate: -50% -50%;
+}
+
+.orb { width: 17cqw; aspect-ratio: 1; }
+.orb--black { background: var(--black-orb); box-shadow: inset 0 0 0 0.6cqw rgb(255 255 255 / 0.08); }
+.orb--white { background: var(--white-orb); }
+
+.ball {
+  width: 6.5cqw;
+  aspect-ratio: 1;
+  background: var(--ball, #fff);
+  box-shadow: 0 0 3cqw 0.6cqw rgb(255 16 180 / 0.75);
+}
+
+.pop {
+  width: 17cqw;
+  aspect-ratio: 1;
+  box-shadow: 0 0 0 0.9cqw var(--hot), 0 0 4cqw var(--hot);
+  opacity: var(--a, 0);
+  scale: var(--s, 1);
+}
+
+.tap {
+  top: 90%;
+  width: 14cqw;
+  aspect-ratio: 1;
+  border: 0.8cqw solid #fff;
+  opacity: var(--a, 0);
+  scale: var(--s, 1);
+}
+
+.board__label {
+  position: absolute;
+  top: 16%;
+  left: 50%;
+  translate: -50% -50%;
+  color: var(--sun);
+  font: 400 15cqw/1 var(--label);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  text-shadow: 0.6cqw 0.6cqw 0 #3a0a10;
+  rotate: -6deg;
+  scale: var(--s, 0);
+}
+
+.board__label sup { font-size: 0.7em; vertical-align: 0.4em; margin-left: 0.1em; }
+
+.skins {
+  position: absolute;
+  z-index: 2;
+  top: 53%;
+  left: var(--x);
+  display: flex;
+  width: calc(var(--bw) * 1.7);
+  translate: -50% -50%;
+  opacity: var(--on, 0);
+  visibility: var(--show, hidden);
+}
+
+.skins img {
+  width: 50%;
+  height: auto;
+  filter: drop-shadow(0 18px 30px rgb(0 0 0 / 0.6));
+}
+
+.skins img:first-child { rotate: -5deg; translate: 6% calc(var(--rise, 0) * 22%); }
+.skins img:last-child { rotate: 5deg; translate: -6% calc(var(--rise, 0) * 30% + 6%); }
+
+.step {
+  position: absolute;
+  z-index: 7;
+  top: 50%;
+  left: var(--edge);
+  width: min(44vw, 700px);
+  translate: 0 -50%;
+  opacity: var(--on, 0);
+  visibility: var(--show, hidden);
+  pointer-events: none;
+}
+
+.step h2 { font-size: clamp(36px, min(6.6vw, 12svh), 120px); }
+
+.step p {
+  max-width: 30ch;
+  margin-top: clamp(12px, 3svh, 28px);
+  font-size: clamp(16px, 1.5vw, 22px);
+}
+
+@media (max-width: 859px) and (orientation: portrait) {
+  .story__stage { --x: 50%; --bw: min(44vw, 50svh * 0.461); }
+  .top .logo { display: none; }
+  .top .button { margin-left: auto; min-height: 44px; padding-inline: 16px; font-size: 16px; }
+  .board { top: 36%; }
+  .skins { top: 34%; }
+  .title { column-gap: 0.24em; font-size: 19vw; }
+  .bolt { height: 20vw; }
+
+  .step {
+    top: auto;
+    bottom: max(5svh, env(safe-area-inset-bottom));
+    width: calc(100% - 2 * var(--edge));
+    translate: none;
+  }
+
+  .step h2 { font-size: clamp(36px, 11vw, 60px); }
+  .step p { max-width: 36ch; margin-top: 12px; font-size: 17px; }
+}
+
+/* ---------- Your run ---------- */
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 112px);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: clamp(72px, 11vw, 168px) var(--edge);
+}
+
+.row > div > p {
+  max-width: 30ch;
+  margin-top: 24px;
+  font-size: clamp(18px, 1.5vw, 22px);
+}
+
+.field {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 420px, (86svh) * 0.5);
+  aspect-ratio: 1 / 2;
+  overflow: hidden;
+  border-radius: 36px;
+  background: #12051a;
+  box-shadow: 0 0 0 1px rgb(255 16 180 / 0.35), 0 0 60px rgb(255 16 180 / 0.18);
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.field canvas { display: block; width: 100%; height: 100%; }
+
+.field__note {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 9%;
+  padding: 0 24px;
+  color: #fff;
+  font: 400 clamp(20px, 2.2vw, 26px)/1.15 var(--display);
+  letter-spacing: 0.02em;
+  text-align: center;
+  text-transform: uppercase;
+  text-shadow: 0 2px 12px rgb(0 0 0 / 0.6);
+  pointer-events: none;
+}
+
+.field__note small {
+  display: block;
+  margin-top: 8px;
+  color: var(--secondary);
+  font: 400 15px/1.3 var(--text);
+  text-transform: none;
+}
+
+/* ---------- The end ---------- */
+.end {
+  display: grid;
+  justify-items: center;
+  gap: 32px;
+  padding: clamp(96px, 12vw, 180px) var(--edge) 64px;
+  text-align: center;
+  background: radial-gradient(60% 70% at 50% 100%, rgb(255 16 180 / 0.22), transparent 70%);
+}
+
+.end h2 { max-width: 12ch; font-size: clamp(56px, 10vw, 168px); }
+
+.foot { padding: 28px var(--edge) max(28px, env(safe-area-inset-bottom)); font-size: 15px; text-align: center; }
+.foot ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 28px; }
+.foot a { display: inline-block; padding: 8px 0; text-underline-offset: 3px; }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .row > div > *,
+    .end > * {
+      animation: rise var(--ease) both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 28%;
+    }
+  }
+}
+
+@keyframes rise { from { opacity: 0; translate: 0 48px; } }
+
+@media (max-width: 859px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+    padding-block: 72px;
+  }
+
+  .field { order: 1; width: min(100%, 360px, 74svh * 0.5); border-radius: 28px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bolt path { animation: none; }
+  .button { transition: none; }
+}

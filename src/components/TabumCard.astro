@@ -1,0 +1,14 @@
+---
+// One word card as the app draws it (CardView.swift): the word on a mint or pink header, the five you can't say under it.
+interface Props {
+  card: { lang: string; label: string; mode: string; word: string; words: string[] };
+}
+
+const { card } = Astro.props;
+---
+
+<article class={`card card--${card.mode}`} lang={card.lang}>
+  <span class="card__lang">{card.label}</span>
+  <p class="card__word" style={card.word.length >= 16 ? '--k:0.72' : card.word.length >= 13 ? '--k:0.83' : undefined}>{card.word}</p>
+  <ul class="card__words">{card.words.map((word) => <li>{word}</li>)}</ul>
+</article>

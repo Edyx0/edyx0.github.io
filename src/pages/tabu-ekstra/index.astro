@@ -1,8 +1,227 @@
 ---
-import AppDetail from '../../layouts/AppDetail.astro';
-import { findApp } from '../../data/apps';
+// Tabum Ekstra's own page, outside the portfolio shell like /sportabu: no shared layout, menu or theme.
+import '../../styles/tabu-ekstra.css';
+import 'lenis/dist/lenis.css';
+import TabumCard from '../../components/TabumCard.astro';
 
-const app = findApp('tabu-ekstra')!;
+const title = 'Tabum Ekstra: the word game of 2027';
+const description = 'Describe the word without saying the five under it. A party word game for iPhone and iPad, offline, in Turkish, English and German.';
+const page = new URL(Astro.url.pathname, Astro.site);
+const store = 'https://apps.apple.com/app/id6757464030';
+
+// Real cards from the app's word lists.
+const tr = 'Türkçe', en = 'English', de = 'Deutsch';
+const reel = [
+  { lang: 'tr', label: tr, mode: 'classic', word: 'Semaver', words: ['Çay', 'Piknik', 'Odun', 'Duman', 'Su'] },
+  { lang: 'en', label: en, mode: 'genz', word: 'Main character', words: ['Protagonist', 'Energy', 'Center', 'Attention', 'Movie'] },
+  { lang: 'de', label: de, mode: 'classic', word: 'Bahnhof', words: ['Zug', 'Gleis', 'Reise', 'Halt', 'Station'] },
+  { lang: 'tr', label: tr, mode: 'genz', word: 'Makara', words: ['Gülmek', 'Eğlenmek', 'Şaka', 'Dalga', 'Komik'] },
+  { lang: 'en', label: en, mode: 'classic', word: 'Gingerbread', words: ['Cookie', 'House', 'Man', 'Spice', 'Bake'] },
+  { lang: 'tr', label: tr, mode: 'classic', word: 'Tesadüf', words: ['Şans', 'Rastgele', 'Aynı', 'Olmak', 'Kader'] },
+  { lang: 'tr', label: tr, mode: 'genz', word: 'No cap', words: ['Yalan yok', 'Ciddi', 'Valla', 'Doğru', 'Gerçek'] },
+  { lang: 'de', label: de, mode: 'genz', word: 'Side eye', words: ['Blick', 'Verurteilung', 'Schauen', 'Auge', 'Komisch'] },
+  { lang: 'tr', label: tr, mode: 'classic', word: 'Salıncak', words: ['Park', 'Sallanmak', 'Çocuk', 'Zincir', 'Oyun'] },
+  { lang: 'en', label: en, mode: 'genz', word: 'Cooked', words: ['Finished', 'Done', 'Lost', 'Over', 'Trouble'] },
+  { lang: 'de', label: de, mode: 'classic', word: 'Biene', words: ['Honig', 'Tier', 'Gelb', 'Stechen', 'Fliegen'] },
+  { lang: 'tr', label: tr, mode: 'genz', word: 'Kafada kurmak', words: ['Düşünmek', 'Senaryo', 'Uydurmak', 'Kendi kendine', 'Takıntı'] },
+];
+
+// The deck you can play. Each card floods its frame in one brand colour.
+const deck = [
+  { ...reel[11], bg: 'pink' },
+  { lang: 'en', label: en, mode: 'classic', word: 'Multitasking', words: ['Several', 'Same', 'Juggle', 'Tasks', 'Efficient'], bg: 'mint' },
+  { ...reel[2], bg: 'blue' },
+  { ...reel[1], bg: 'pink' },
+  { ...reel[0], bg: 'blue' },
+  { ...reel[3], bg: 'mint' },
+];
+
+// The glossy flowers, never the backdrop's own colour. x, y and w are on a 1440 × 900 frame.
+const others = { pink: ['blue', 'green', 'lavender'], mint: ['pink', 'blue', 'lavender'], blue: ['pink', 'green', 'lavender'] };
+const spots = [
+  { x: 330, y: 150, w: 118, r: -14 },
+  { x: 1000, y: 175, w: 138, r: 16 },
+  { x: 250, y: 500, w: 150, r: 8 },
+  { x: 1170, y: 455, w: 128, r: -22 },
+  { x: 980, y: 640, w: 104, r: 28 },
+];
+const corners = [
+  { x: -40, y: 600, w: 290, r: 12 },
+  { x: 1260, y: -10, w: 240, r: -18 },
+];
+// Around the headline, on the hero's 1440 × 1080 frame.
+const bunch = [
+  { c: 'pink', x: 250, y: 196, w: 92, r: -12 },
+  { c: 'blue', x: 1188, y: 150, w: 112, r: 14 },
+  { c: 'green', x: 1300, y: 900, w: 104, r: 20 },
+  { c: 'lavender', x: 130, y: 930, w: 88, r: -18 },
+];
+// Seeded, so every build bobs the same way.
+const bob = (i: number) => `--bob:${(3.2 + ((i * 7) % 18) / 10).toFixed(1)}s;--late:-${((i * 13) % 40) / 10}s`;
+const longest = (text: string) => Math.max(...text.split(' ').map((part) => part.length));
 ---
 
-<AppDetail app={app} />
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="theme-color" content="#F9F2E4" />
+  <link rel="canonical" href={page} />
+  <link rel="icon" type="image/png" href="/icons/tabu-ekstra.png" />
+  <link rel="apple-touch-icon" href="/icons/tabu-ekstra.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Tabum Ekstra" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={page} />
+  <meta property="og:image" content={new URL('/tabu-ekstra/social-preview.jpg', Astro.site)} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap" />
+  <script is:inline>
+    // Hold the entrance's first frame until the page script plays it; never longer than 3 s.
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('opening');
+      setTimeout(() => document.documentElement.classList.remove('opening'), 3000);
+    }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" data-in>
+    <div class="nav__home">
+      <a class="back" href="/#work" data-back aria-label="Back to all work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>Back</a>
+      <a class="nav__mark" href="#main" aria-label="Tabum Ekstra"><span class="wordmark"></span></a>
+    </div>
+    <ul class="nav__links">
+      <li><a href="#play">Play</a></li>
+      <li><a href="#round">A round</a></li>
+      <li><a href="/tabu-ekstra/privacy/">Privacy</a></li>
+    </ul>
+    <a class="button" href={store}>Get it for iPhone</a>
+  </header>
+
+  <main id="main">
+    <section class="hero nazar">
+      <p class="badge" data-in><b>2027</b> Fresh words, played offline</p>
+      <h1>
+        <span class="line" data-in>Describe it.</span>
+        <span class="line line--pink" data-in>Don’t <span class="said">say it.<svg viewBox="0 0 200 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 15c38-9 78-11 120-7 24 2 48 5 74-2" /></svg></span></span>
+      </h1>
+      <p class="sub" data-in>The party word game for one phone and two teams. Every card has five words you can’t say, and a round lasts sixty seconds.</p>
+
+      <div class="reel" data-reel data-in aria-hidden="true">
+        {reel.map((card) => <div class="reel__card"><TabumCard card={card} /></div>)}
+      </div>
+
+      <div class="cta" data-in>
+        <a class="button button--pink button--big" href={store}>Get it for iPhone</a>
+      </div>
+
+      <div class="doodles" aria-hidden="true">
+        {bunch.map((spot, j) => (
+          <span class="flower flower--hero" data-in style={`--x:${spot.x};--y:${spot.y};--w:${spot.w};--r:${spot.r}deg;${bob(j + 40)}`}>
+            <img src={`/tabu-ekstra/flower-${spot.c}.webp`} alt="" />
+          </span>
+        ))}
+        <p class="note note--genz" data-note>Gen Z words too!</p>
+        <svg class="arrow arrow--genz" viewBox="0 0 120 150" data-note><path pathLength="1" d="M18 6c-14 40 2 92 74 126M92 132l-20 4M92 132l-6-19" /></svg>
+        <p class="note note--langs" data-note>Türkçe, English, Deutsch</p>
+        <svg class="arrow arrow--langs" viewBox="0 0 120 190" data-note><path pathLength="1" d="M88 6c30 46 22 120-56 172M32 178l20-1M32 178l3-19" /></svg>
+        <p class="note note--free" data-note>free &amp; offline</p>
+        <svg class="arrow arrow--free" viewBox="0 0 110 60" data-note><path pathLength="1" d="M6 40c30 12 62 8 94-22M100 18l-18 1M100 18l-2 18" /></svg>
+      </div>
+    </section>
+
+    <section class="play" id="play" aria-labelledby="play-title">
+      <div class="play__text">
+        <h2 id="play-title">Your turn</h2>
+        <p>Throw the card right if they got it, left if you slipped, up to pass. Or use the buttons.</p>
+        <p class="note note--drag" aria-hidden="true">go on, drag it!</p>
+      </div>
+      <div class="deck" data-deck>
+        {deck.map((card, i) => (
+          <div class={`slide slide--${card.bg}${i === 0 ? ' is-current' : ''}`}>
+            <p class="giant" data-layer="word" aria-hidden="true" lang={card.lang} style={`--len:${longest(card.word)}`}>{card.word}</p>
+            <div class="flowers" data-layer="flowers" aria-hidden="true">
+              {spots.map((spot, j) => (
+                <span class="flower" style={`--x:${spot.x};--y:${spot.y};--w:${spot.w};--r:${spot.r}deg;${bob(i * 7 + j)}`}>
+                  <img src={`/tabu-ekstra/flower-${others[card.bg][(i + j) % 3]}.webp`} alt="" loading="lazy" />
+                </span>
+              ))}
+            </div>
+            <div class="hand" data-layer="card"><TabumCard card={card} /></div>
+            <div class="flowers flowers--near" data-layer="corner" aria-hidden="true">
+              {corners.map((spot, j) => (
+                <span class="flower" style={`--x:${spot.x};--y:${spot.y};--w:${spot.w};--r:${spot.r}deg;${bob(i * 7 + 5 + j)}`}>
+                  <img src={`/tabu-ekstra/flower-${others[card.bg][(i + j + 1) % 3]}.webp`} alt="" loading="lazy" />
+                </span>
+              ))}
+            </div>
+          </div>
+        ))}
+
+        <div class="glow glow--correct" aria-hidden="true"></div>
+        <div class="glow glow--taboo" aria-hidden="true"></div>
+        <div class="glow glow--pass" aria-hidden="true"></div>
+
+        <p class="score"><span>Score</span> <b data-score aria-live="polite">0</b></p>
+        <div class="actions">
+          <button class="act act--taboo" type="button" data-play="taboo" aria-label="Taboo: you said a forbidden word">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          </button>
+          <button class="act act--pass" type="button" data-play="pass" aria-label="Pass">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg>
+          </button>
+          <button class="act act--correct" type="button" data-play="correct" aria-label="Correct: your team got it">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7" /></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="round nazar" id="round" aria-labelledby="round-title">
+      <div class="round__stage">
+        <div class="clock" aria-hidden="true">
+          <div class="clock__glass"></div>
+          <div class="clock__liquid">
+            <svg class="clock__wave" viewBox="0 0 240 20" preserveAspectRatio="none"><path d="M0 10 Q30 0 60 10 T120 10 T180 10 T240 10 V20 H0z" /></svg>
+          </div>
+          <span class="clock__digits"></span>
+        </div>
+        <div class="round__text">
+          <h2 id="round-title">Sixty seconds a round</h2>
+          <p>Then the phone goes to the other team.</p>
+          <ul class="points">
+            <li><span class="act act--correct" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 12.5l5 5L19.5 7" /></svg></span>Correct <b>+1</b></li>
+            <li><span class="act act--taboo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg></span>Taboo <b>−1</b></li>
+            <li><span class="act act--pass" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" /></svg></span>Pass <b>0</b></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="end nazar">
+      <h2>Draw a card</h2>
+      <a class="button button--big" href={store}>Get it for iPhone</a>
+      <p>Free and offline, in Turkish, English and German. #8 in Card Games in Turkey at its peak.</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <ul>
+      <li><a href="/tabu-ekstra/privacy/">Privacy</a></li>
+      <li><a href="/">Made by Ediz Yılmaz</a></li>
+    </ul>
+  </footer>
+
+  <script>
+    import '../../scripts/tabu-ekstra-page.js';
+  </script>
+</body>
+</html>
