@@ -235,6 +235,8 @@ p { color: var(--secondary); text-wrap: pretty; }
   object-fit: cover;
 }
 
+[hidden] { display: none !important; }
+
 /* The game's dusk: violet above, magenta at the horizon, dark hills. */
 .board__world {
   position: absolute;

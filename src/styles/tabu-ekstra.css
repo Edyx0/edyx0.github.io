@@ -559,23 +559,17 @@ p { text-wrap: pretty; }
 .act--pass { color: #000; background: var(--ice); }
 .act--correct { color: #000; background: var(--mint); }
 
-/* ---------- A round: the flower clock fills as you scroll ---------- */
-.round {
-  --nazar: 0.45;
-  height: 220svh;
-  view-timeline: --round block;
-}
+/* ---------- A round: the flower clock runs its own sixty seconds ---------- */
+.round { --nazar: 0.45; }
 
 .round__stage {
-  position: sticky;
-  top: 0;
   display: grid;
   grid-template-columns: auto minmax(0, 30rem);
   place-content: center;
   align-items: center;
   gap: clamp(32px, 7vw, 120px);
-  height: 100svh;
-  padding: 0 var(--edge);
+  min-height: 100svh;
+  padding: 80px var(--edge);
 }
 
 /* HomeRewardTimer as it is now: the reward flower in the onboarding glass, a white-to-pink rim round it,
@@ -617,18 +611,19 @@ p { text-wrap: pretty; }
   mask-size: 96% 96%;
 }
 
-.clock__liquid::before {
-  content: "";
+/* The script moves it once a second; the glide makes one steady rise of it. */
+.clock__fill {
   position: absolute;
   inset: 0;
   background: rgb(242 52 112 / 0.58);
-  translate: 0 var(--level);
+  translate: 0 var(--level, 97%);
+  transition: translate 1s linear;
 }
 
 .clock__wave {
   position: absolute;
   left: 0;
-  top: calc(var(--level) - 6.9%);
+  bottom: 100%;
   width: 200%;
   height: 7%;
   fill: rgb(242 52 112 / 0.58);
@@ -636,18 +631,6 @@ p { text-wrap: pretty; }
 }
 
 @keyframes wave { to { translate: -50% 0; } }
-
-@property --level {
-  syntax: "<percentage>";
-  inherits: true;
-  initial-value: 45%;
-}
-
-@property --left {
-  syntax: "<integer>";
-  inherits: false;
-  initial-value: 30;
-}
 
 /* Big seconds, a small "sec." after them, as the app writes the minutes. */
 .clock__digits {
@@ -660,10 +643,8 @@ p { text-wrap: pretty; }
   color: #000;
   font: 400 min(12vw, 19svh) / 1 var(--display);
   font-variant-numeric: tabular-nums;
-  counter-reset: left var(--left);
 }
 
-.clock__digits::before { content: counter(left); }
 .clock__digits::after { content: "sec."; margin-left: 0.1em; font-size: 0.34em; }
 
 .round__text > p { margin-top: 18px; color: var(--muted); font-size: clamp(17px, 1.4vw, 21px); }
@@ -709,9 +690,6 @@ p { text-wrap: pretty; }
 
 /* ---------- Scroll-linked motion, where the browser has it ---------- */
 @supports (animation-timeline: view()) {
-  .round__stage { animation: pour linear both; animation-timeline: --round; animation-range: contain 0% contain 90%; }
-  .clock__digits { animation: tick linear both; animation-timeline: --round; animation-range: contain 0% contain 90%; }
-
   @media (prefers-reduced-motion: no-preference) {
     .play__text > *,
     .end > * {
@@ -722,8 +700,6 @@ p { text-wrap: pretty; }
   }
 }
 
-@keyframes pour { from { --level: 100%; } to { --level: 4%; } }
-@keyframes tick { from { --left: 60; } to { --left: 0; } }
 @keyframes rise { from { opacity: 0; translate: 0 48px; } }
 
 /* ---------- Phones ---------- */
@@ -764,6 +740,7 @@ p { text-wrap: pretty; }
 @media (prefers-reduced-motion: reduce) {
   .flower img,
   .clock__wave { animation: none; }
+  .clock__fill { transition: none; }
   .deck .card,
   .button,
   .act { transition: none; }

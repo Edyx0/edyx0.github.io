@@ -1,4 +1,5 @@
 ---
+import { otherProjects } from '../data/otherProjects';
 // Homepage below the opening: a pure-CSS desk scene beside the statement. Every shape is a div colored by the
 // opening's theme variables, so each random theme repaints it; it rearranges at each breakpoint.
 import Layout from '../layouts/Layout.astro';
@@ -84,7 +85,7 @@ import HomeOpening from '../components/HomeOpening.astro';
         <a class="work__row" href="/other/">
           <span class="mark mark--stamp" aria-hidden="true"></span>
           <span class="work__name">Other work</span>
-          <span class="work__line">Imposter, Lokal, Hagia Sophia</span>
+          <span class="work__line">{otherProjects.map(({ indexLabel }) => indexLabel).join(', ')}</span>
         </a>
       </li>
     </ul>
@@ -95,9 +96,9 @@ import HomeOpening from '../components/HomeOpening.astro';
     <a class="contact__email" href="mailto:edizyilmaz@icloud.com">edizyilmaz@icloud.com</a>
     <div class="contact__foot">
       <ul class="contact__links">
+        <li><a href="https://x.com/ediz_yl">X</a></li>
         <li><a href="https://linkedin.com/in/edizylm/">LinkedIn</a></li>
         <li><a href="https://github.com/Edyx0">GitHub</a></li>
-        <li><a href="#top">Back to top</a></li>
       </ul>
       <span class="contact__stamp" aria-hidden="true"><i></i></span>
     </div>

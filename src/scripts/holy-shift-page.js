@@ -74,7 +74,10 @@ const tell = () => {
   const side = mix(50, 0, open ** 0.7), rim = mix(Math.max(0, (at.h - at.bolt) / 2 / at.h * 100), 0, open);
   board.style.clipPath = `inset(${rim}% ${side}% round ${mix(at.w / 2, at.w * 0.12, square)}px)`;
   film.style.opacity = 1 - between(p, -0.3, -0.04);
-  if (film.paused && open > 0 && p < 0 && !reduced.matches) film.drive().catch(() => {});
+  if (film.paused && !film.hidden && open > 0 && p < 0 && !reduced.matches) {
+    // Refused (a phone saving power) or broken: take it away, and the board under it plays instead.
+    film.play().catch((error) => { if (error.name !== 'AbortError') film.hidden = true; });
+  }
   else if (!film.paused && (p >= 0 || open === 0)) film.pause();
 
   const next = p < 0.5 ? 0 : p < 1.5 ? 1 : 2;
@@ -164,7 +167,8 @@ function drive(now) {
 
 let inView = false;
 function rouse() {
-  const want = inView && p > -0.6 && p < 2.75 && !document.hidden;
+  // Until the film has a picture, the window already shows the board playing, never an empty frame.
+  const want = inView && p > (film.readyState > 2 && !film.hidden ? -0.6 : -1.4) && p < 2.75 && !document.hidden;
   if (reduced.matches) return paint(performance.now());
   if (want && !demoOn) {
     demoOn = true;
@@ -183,14 +187,6 @@ addEventListener('scroll', tell, { passive: true });
 addEventListener('resize', () => { measure(); tell(); });
 measure();
 tell();
-
-// Back to the homepage's list; from the homepage itself, to the exact place the visitor left it.
-$('[data-back]').addEventListener('click', (event) => {
-  if (document.referrer.startsWith(`${location.origin}/`) && history.length > 1) {
-    event.preventDefault();
-    history.back();
-  }
-});
 
 /* ---------- Your run ---------- */
 

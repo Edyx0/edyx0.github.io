@@ -208,45 +208,48 @@ const logoDotLitByIndex = new Map(
             <p>Apps</p>
             <a href="/tabu-ekstra/" data-scene-link>Tabum Ekstra <span class="site-menu__count">01</span></a>
             <a href="/holy-shift/" data-scene-link>Holy Shift <span class="site-menu__count">02</span></a>
+            <a href="/sportabu/" data-scene-link>Sportabu <span class="site-menu__count">03</span></a>
+            <a href="/dost/" data-scene-link>Dost <span class="site-menu__count">Soon</span></a>
           </section>
 
           <section class="site-menu__group site-menu__group--other">
             <a class="site-menu__other-link" href="/other/" data-scene-link>
-              <span class="site-menu__count site-menu__count--other">03</span> Other
+              <span class="site-menu__count site-menu__count--other">04</span> Other
             </a>
           </section>
 
           <a class="site-menu__page-link site-menu__page-link--about" href="/#about">About</a>
-        </nav>
 
-        <a
-          class="site-menu__music"
-          href="https://open.spotify.com/"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Open Music on Spotify"
-          data-spotify-endpoint={spotifyStatusEndpoint}
-        >
-          <span class="site-menu__music-label">Music</span>
-          <span class="site-menu__music-record" aria-hidden="true">
-            <span class="site-menu__music-disc">
-              <span class="site-menu__music-cover">
-                <img data-spotify-cover alt="" loading="lazy" decoding="async" />
+          <a
+            class="site-menu__music"
+            href="https://open.spotify.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open Music on Spotify"
+            data-spotify-endpoint={spotifyStatusEndpoint}
+          >
+            <span class="site-menu__music-label">Music</span>
+            <span class="site-menu__music-record" aria-hidden="true">
+              <span class="site-menu__music-disc">
+                <span class="site-menu__music-cover">
+                  <img data-spotify-cover alt="" loading="lazy" decoding="async" />
+                </span>
               </span>
             </span>
-          </span>
-          <span class="site-menu__music-meta" aria-hidden="true">
-            <span class="site-menu__music-played" data-spotify-played hidden></span>
-            <span class="site-menu__music-title" data-spotify-title>Music</span>
-            <span class="site-menu__music-artist" data-spotify-artist>Artist</span>
-            <span class="site-menu__music-album" data-spotify-album>Album</span>
-          </span>
-        </a>
+            <span class="site-menu__music-meta" aria-hidden="true">
+              <span class="site-menu__music-played" data-spotify-played hidden></span>
+              <span class="site-menu__music-title" data-spotify-title>Music</span>
+              <span class="site-menu__music-artist" data-spotify-artist>Artist</span>
+              <span class="site-menu__music-album" data-spotify-album>Album</span>
+            </span>
+          </a>
+        </nav>
 
         <div class="site-menu__footer">
+          <a href="https://x.com/ediz_yl">X</a>
           <a href="https://linkedin.com/in/edizylm/">LinkedIn</a>
           <a href="https://github.com/Edyx0">GitHub</a>
-          <span>© {new Date().getFullYear()}</span>
+          <span>© 2027</span>
         </div>
       </div>
     </dialog>
@@ -622,16 +625,9 @@ const logoDotLitByIndex = new Map(
         const musicAlbum = musicLink?.querySelector('[data-spotify-album]');
         const musicPlayed = musicLink?.querySelector('[data-spotify-played]');
         const musicReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-        const mobileMenuMedia = window.matchMedia('(max-width: 767px)');
         let musicLoaded = false;
         let musicArtworkRequest = 0;
-        let musicSpinFrame = 0;
-        let musicSpinLastTime = 0;
-        let musicSpinRotation = 0;
-        let musicSpinVelocity = 0;
-        let musicSpinActive = false;
-        let musicDiscExitTimer = 0;
-        let musicAutoDiscTimer = 0;
+        let musicRevealTimer = 0;
         let menuCloseTimer = 0;
         let logoHoverPreviewTimer = 0;
         let logoSettleAnimations = [];
@@ -705,64 +701,6 @@ const logoDotLitByIndex = new Map(
 
         logo?.addEventListener('pointerenter', () => setLogoPointerState(true));
         logo?.addEventListener('pointerleave', () => setLogoPointerState(false));
-
-        const runMusicSpin = (time) => {
-          if (!musicLink) return;
-          if (!musicSpinLastTime) musicSpinLastTime = time;
-
-          const delta = Math.min(48, time - musicSpinLastTime);
-          musicSpinLastTime = time;
-
-          const discVisible =
-            musicSpinActive ||
-            musicLink.classList.contains('is-disc-active') ||
-            musicLink.matches(':focus-visible');
-          const wantsMotion =
-            discVisible &&
-            musicLink.classList.contains('is-art-loaded') &&
-            !musicReducedMotion.matches;
-          const targetVelocity = wantsMotion ? 0.052 : 0;
-          const settle = wantsMotion ? 0.14 : 0.052;
-          const frameRatio = delta / 16.67;
-
-          musicSpinVelocity += (targetVelocity - musicSpinVelocity) * Math.min(1, settle * frameRatio);
-          musicSpinRotation = (musicSpinRotation + musicSpinVelocity * delta) % 360;
-          musicLink.style.setProperty('--music-disc-rotation', `${musicSpinRotation.toFixed(2)}deg`);
-
-          if (wantsMotion || Math.abs(musicSpinVelocity) > 0.0015) {
-            musicSpinFrame = window.requestAnimationFrame(runMusicSpin);
-          } else {
-            musicSpinVelocity = 0;
-            musicSpinFrame = 0;
-            musicSpinLastTime = 0;
-          }
-        };
-
-        const setMusicSpinActive = (active) => {
-          musicSpinActive = active;
-          window.clearTimeout(musicDiscExitTimer);
-
-          if (active) {
-            musicLink?.classList.add('is-disc-active');
-          } else {
-            musicDiscExitTimer = window.setTimeout(() => {
-              musicLink?.classList.remove('is-disc-active');
-            }, 140);
-          }
-
-          if (!musicSpinFrame && !musicReducedMotion.matches) {
-            musicSpinFrame = window.requestAnimationFrame(runMusicSpin);
-          }
-        };
-
-        const scheduleMusicDiscReveal = () => {
-          window.clearTimeout(musicAutoDiscTimer);
-          musicAutoDiscTimer = window.setTimeout(() => {
-            if (!menu?.open) return;
-            updateMusicArtwork();
-            setMusicSpinActive(true);
-          }, 1000);
-        };
 
         const updateMusicArtwork = async () => {
           if (!musicLink || !musicCover || musicLoaded) return;
@@ -874,7 +812,6 @@ const logoDotLitByIndex = new Map(
               requestAnimationFrame(() => {
                 if (requestId === musicArtworkRequest) {
                   musicLink.classList.add('is-art-loaded');
-                  if (musicSpinActive) setMusicSpinActive(true);
                 }
               });
             }
@@ -883,20 +820,42 @@ const logoDotLitByIndex = new Map(
           }
         };
 
+        // Resting the mouse on Menu opens it too. Close sits right where Menu was, so a click that lands while the menu
+        // is still coming down must not shut it, and closing must not open it again until the mouse has left Menu once.
+        let hoverTimer = 0;
+        let hoverReady = true;
+        let openedAt = -Infinity;
+        let mouseAt = [0, 0];
+        const trackMouse = (event) => { mouseAt = [event.clientX, event.clientY]; };
+        menuToggle?.addEventListener('pointerenter', (event) => {
+          if (event.pointerType !== 'mouse' || !hoverReady) return;
+          trackMouse(event);
+          hoverTimer = window.setTimeout(() => menuToggle.click(), 140);
+        });
+        menuToggle?.addEventListener('pointerleave', () => {
+          window.clearTimeout(hoverTimer);
+          hoverReady = true;
+        });
+        menu?.addEventListener('pointermove', trackMouse);
+
         menuToggle?.addEventListener('click', () => {
-          if (!menu || typeof menu.showModal !== 'function') return;
+          window.clearTimeout(hoverTimer);
+          if (!menu || menu.open || typeof menu.showModal !== 'function') return;
           window.clearTimeout(menuCloseTimer);
           loadSceneTransitionImages();
           const openMenu = () => {
+            openedAt = performance.now();
+            window.clearTimeout(musicRevealTimer);
+            musicLink?.classList.toggle('is-disc-active', musicReducedMotion.matches);
             menu.showModal();
             menu.focus({ preventScroll: true });
             menuToggle.setAttribute('aria-expanded', 'true');
             document.body.classList.add('menu-open');
             updateMusicArtwork();
-            if (mobileMenuMedia.matches) {
-              setMusicSpinActive(true);
-            } else {
-              scheduleMusicDiscReveal();
+            if (musicLink && !musicReducedMotion.matches) {
+              musicRevealTimer = window.setTimeout(() => {
+                if (menu.open) musicLink.classList.add('is-disc-active');
+              }, 1000);
             }
           };
 
@@ -922,12 +881,14 @@ const logoDotLitByIndex = new Map(
         menuToggle?.addEventListener('pointerenter', loadSceneTransitionImages, { once: true });
         menuToggle?.addEventListener('focus', loadSceneTransitionImages, { once: true });
 
-        menuClose?.addEventListener('click', closeMenu);
         menu?.addEventListener('click', (event) => {
-          if (event.target === menu) closeMenu();
+          if (event.target !== menu && event.target !== menuClose) return;
+          if (event.detail && performance.now() - openedAt < 600) return;
+          closeMenu();
         });
         menu?.querySelectorAll('a').forEach((link) => {
           link.addEventListener('click', (event) => {
+            if (link === musicLink) return;
             if (!(link instanceof HTMLAnchorElement) || !link.matches('[data-scene-link]')) {
               closeMenu();
               return;
@@ -944,25 +905,17 @@ const logoDotLitByIndex = new Map(
             menu?.classList.add('is-scene-leaving');
             sceneTransition.classList.remove('is-arriving');
             sceneTransition.classList.add('is-leaving');
-            sessionStorage.setItem('scene-arrival', 'other');
+            if (link.pathname === '/other/') sessionStorage.setItem('scene-arrival', 'other');
             window.setTimeout(() => window.location.assign(link.href), 300);
           });
         });
-        musicLink?.addEventListener('mouseenter', updateMusicArtwork);
-        musicLink?.addEventListener('mouseenter', () => setMusicSpinActive(true));
-        musicLink?.addEventListener('mouseleave', () => setMusicSpinActive(false));
-        musicLink?.addEventListener('pointerenter', updateMusicArtwork);
-        musicLink?.addEventListener('pointerenter', () => setMusicSpinActive(true));
-        musicLink?.addEventListener('pointerleave', () => setMusicSpinActive(false));
-        musicLink?.addEventListener('focus', updateMusicArtwork);
-        musicLink?.addEventListener('focus', () => setMusicSpinActive(true));
-        musicLink?.addEventListener('blur', () => setMusicSpinActive(false));
         menu?.addEventListener('close', () => {
           window.clearTimeout(menuCloseTimer);
-          window.clearTimeout(musicAutoDiscTimer);
-          setMusicSpinActive(false);
+          window.clearTimeout(musicRevealTimer);
           menuToggle?.setAttribute('aria-expanded', 'false');
           document.body.classList.remove('menu-open');
+          window.clearTimeout(hoverTimer); // the browser can report the mouse on Menu before it reports the close
+          hoverReady = !document.elementFromPoint(mouseAt[0], mouseAt[1])?.closest('.menu-toggle');
           window.dispatchEvent(new CustomEvent('site-menu:closed'));
         });
 

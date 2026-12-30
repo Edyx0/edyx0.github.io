@@ -84,14 +84,6 @@ reel.addEventListener('pointercancel', letGo);
 addEventListener('resize', place);
 place();
 
-// Back to the homepage's list; from the homepage itself, to the exact place the visitor left it.
-$('[data-back]').addEventListener('click', (event) => {
-  if (document.referrer.startsWith(`${location.origin}/`) && history.length > 1) {
-    event.preventDefault();
-    history.back();
-  }
-});
-
 /* ---------- Entrance ---------- */
 
 // The nav drops in, the badge pops, the lines rise out of a blur, then the reel, the button, the flowers and the notes.
@@ -117,6 +109,21 @@ if (root.classList.contains('opening')) {
   });
   root.classList.remove('opening');
 }
+
+/* ---------- A round ---------- */
+
+// Real seconds, counted while the clock is on screen; at 0 the pink drains and the next team's round starts.
+const clock = $('[data-clock]'), digits = $('[data-digits]', clock);
+let left = 60, ticking = 0;
+const tick = () => {
+  left = left ? left - 1 : 60;
+  digits.textContent = left;
+  clock.style.setProperty('--level', `${4 + (left / 60) * 93}%`);
+};
+new IntersectionObserver(([entry]) => {
+  clearInterval(ticking);
+  if (entry.isIntersecting) ticking = setInterval(tick, 1000);
+}, { threshold: 0.4 }).observe(clock);
 
 /* ---------- Your turn ---------- */
 

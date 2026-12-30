@@ -1,184 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
-
-const ayasofyaGallery = [
-  {
-    src: '/other-projects/ayasofya/cover.webp',
-    alt: 'Hagia Sophia: Sacred Wisdom Stone — the hero standing on a platform above flames',
-  },
-  {
-    src: '/other-projects/ayasofya/shot-1.webp',
-    alt: 'Hagia Sophia: Sacred Wisdom Stone pixel-art main menu',
-  },
-  {
-    src: '/other-projects/ayasofya/shot-2.webp',
-    alt: 'Hagia Sophia: Sacred Wisdom Stone — the hero among platforms in an underground level',
-  },
-  {
-    src: '/other-projects/ayasofya/shot-3.webp',
-    alt: 'Hagia Sophia: Sacred Wisdom Stone — the hero descending a fiery underground slope',
-  },
-];
-
-const ayasofyaItems = [
-  { kind: 'image', role: 'lead', image: ayasofyaGallery[0] },
-  {
-    kind: 'text',
-    variant: 'one',
-    slot: 'after-photo-one',
-    text: 'A game jam experiment set beneath Hagia Sophia: a fast parkour run through imagined Byzantine tunnels. We made it with friends over one intense weekend, and it came second at BGM Game Jam.',
-  },
-  { kind: 'image', role: 'middle', image: ayasofyaGallery[1] },
-  { kind: 'image', role: 'edge', image: ayasofyaGallery[2] },
-  {
-    kind: 'text',
-    variant: 'two',
-    slot: 'after-photo-three',
-    text: 'I handled the code and level design in Unity. Most of my time went into making movement feel quick, placing obstacles, and shaping a level that could teach itself while you ran. It was messy, fast, and a lot of fun—the kind of project that reminds me why I like making games.',
-  },
-  { kind: 'image', role: 'tail', image: ayasofyaGallery[3] },
-] as const;
-
-const lokalItems = [
-  {
-    kind: 'image',
-    role: 'lead',
-    image: {
-      src: '/other-projects/lokal/l1.webp',
-      alt: 'Lokal App Store visual introducing nearby places and Kadıköy cafes',
-    },
-  },
-  {
-    kind: 'text',
-    variant: 'one',
-    slot: 'lokal-intro',
-    text: 'Lokal is an App Store visual system for a friend’s finished iOS app: a calmer way to find places worth stepping into. The screenshots use platinum surfaces, graphite type, and one cobalt signal to make local discovery feel considered rather than crowded.',
-  },
-  {
-    kind: 'image',
-    role: 'middle',
-    image: {
-      src: '/other-projects/lokal/l2.webp',
-      alt: 'Lokal App Store visual showing curated places and local trends',
-    },
-  },
-  {
-    kind: 'image',
-    role: 'edge',
-    image: {
-      src: '/other-projects/lokal/l3.webp',
-      alt: 'Lokal App Store visual showing the Damga Kartı cafe loyalty experience',
-    },
-  },
-  {
-    kind: 'text',
-    variant: 'two',
-    slot: 'lokal-outro',
-    text: 'The direction treats every screen like a small city poster: strong words first, useful context second, and enough empty space for the place itself to stay memorable. It was designed in Figma as a compact App Store visual system that can stretch across a full screenshot set.',
-  },
-  {
-    kind: 'image',
-    role: 'tail',
-    image: {
-      src: '/other-projects/lokal/l4.webp',
-      alt: 'Lokal App Store visual showing discounts and gift coffee offers',
-    },
-  },
-] as const;
-
-const imposterItems = [
-  {
-    kind: 'image',
-    role: 'lead',
-    image: {
-      src: '/screenshots/imposter/1.jpg',
-      alt: 'Imposter App Store artwork introducing the party deduction game and its hidden role',
-    },
-  },
-  {
-    kind: 'text',
-    variant: 'one',
-    slot: 'imposter-intro',
-    text: 'Imposter turns one phone into a whole-room social deduction game. Everyone receives the same secret word except one player, who has to bluff through the clues, read the room, and survive the vote without giving themselves away.',
-  },
-  {
-    kind: 'image',
-    role: 'middle',
-    image: {
-      src: '/screenshots/imposter/2.jpg',
-      alt: 'Imposter App Store artwork explaining how players give clues without revealing the secret',
-    },
-  },
-  {
-    kind: 'image',
-    role: 'edge',
-    image: {
-      src: '/screenshots/imposter/5.jpg',
-      alt: 'Imposter pass-and-play role reveal screen shown inside an iPhone',
-    },
-  },
-  {
-    kind: 'text',
-    variant: 'two',
-    slot: 'imposter-outro',
-    text: 'I designed and built the iOS app in SwiftUI around a private pass-and-play ritual. A press-and-hold reveal hides the role as soon as the player lifts their finger, while categories, voting, premium groups, English and Turkish localization, and the full game state stay fast on a single device.',
-  },
-  {
-    kind: 'image',
-    role: 'tail',
-    image: {
-      src: '/screenshots/imposter/3.jpg',
-      alt: 'Imposter App Store artwork showing the play-it-cool role screen',
-    },
-  },
-  {
-    kind: 'image',
-    role: 'tail',
-    image: {
-      src: '/screenshots/imposter/4.jpg',
-      alt: 'Imposter App Store artwork presenting six modes and groups of three to eight players',
-    },
-  },
-] as const;
-
-const projects = [
-  {
-    id: 'imposter',
-    title: 'Imposter',
-    indexLabel: 'Imposter',
-    indexMeta: 'iOS party game\u00a0· product & development',
-    galleryItems: imposterItems,
-    canvas: '#17090a',
-    ink: '#f4e3c2',
-    frame: '#c89a52',
-    link: null,
-    linkLabel: 'iOS party game, 2026 · no longer on the App Store',
-  },
-  {
-    id: 'lokal',
-    title: 'Lokal',
-    indexLabel: 'Lokal',
-    indexMeta: 'App Store visuals\u00a0· product design',
-    galleryItems: lokalItems,
-    canvas: '#111820',
-    ink: '#e8e9e5',
-    frame: '#9eb4ff',
-    link: null,
-    linkLabel: 'App Store visual direction',
-  },
-  {
-    id: 'ayasofya',
-    title: 'Hagia Sophia: Sacred Wisdom Stone',
-    indexLabel: 'Hagia Sophia',
-    indexMeta: 'Sacred Wisdom Stone\u00a0· jam game',
-    galleryItems: ayasofyaItems,
-    canvas: '#0b0f1c',
-    ink: '#f2d7a6',
-    frame: '#ed46d5',
-    link: 'https://edizy.itch.io/ayasofya-kutsal-bilgelik-tasi',
-    linkLabel: 'Play on itch.io ↗',
-  },
-] as const;
+import { otherProjects as projects } from '../data/otherProjects';
 ---
 
 <Layout
@@ -188,11 +10,7 @@ const projects = [
 >
   {projects.map((project) => (
     <section
-      class:list={[
-        'other-index',
-        project.id === 'lokal' && 'other-index--lokal',
-        project.id === 'imposter' && 'other-index--imposter',
-      ]}
+      class={`other-index other-index--${project.id}`}
       id={`other-index-${project.id}`}
       data-other-index
       style={`--project-frame: ${project.frame};`}
@@ -204,6 +22,7 @@ const projects = [
         data-gallery-open={project.id}
         aria-controls={`other-gallery-${project.id}`}
         aria-label={`Open ${project.title} project gallery`}
+        aria-describedby={project.id === 'precise-3d' ? 'precise-stars' : undefined}
       >
         {project.id === 'lokal' ? (
           <>
@@ -226,16 +45,26 @@ const projects = [
               </span>
             </span>
           </>
+        ) : project.id === 'precise-3d' ? (
+          <span class="other-project__frame other-project__frame--precise" data-index-frame aria-hidden="true">
+            <span class="other-project__surface">
+              <video
+                src="/other-projects/precise-3d/precise-3d.mp4"
+                poster="/other-projects/precise-3d/cover.jpg"
+                muted loop playsinline preload="none"
+              ></video>
+            </span>
+          </span>
         ) : (
           <>
             <span class="other-project__frame other-project__frame--cover" style="--frame-i: 0; --frame-x: -18vw; --frame-y: -22vh;" data-index-frame aria-hidden="true">
               <span class="other-project__surface">
-                <img src={ayasofyaGallery[0].src} alt={ayasofyaGallery[0].alt} decoding="async" />
+                <img src={project.galleryItems[0].image.src} alt={project.galleryItems[0].image.alt} decoding="async" />
               </span>
             </span>
             <span class="other-project__frame other-project__frame--menu" style="--frame-i: 1; --frame-x: 20vw; --frame-y: -28vh;" data-index-frame aria-hidden="true">
               <span class="other-project__surface">
-                <img src={ayasofyaGallery[1].src} alt={ayasofyaGallery[1].alt} loading="lazy" decoding="async" />
+                <img src={project.galleryItems[2].image.src} alt={project.galleryItems[2].image.alt} loading="lazy" decoding="async" />
               </span>
             </span>
           </>
@@ -247,8 +76,15 @@ const projects = [
                 <>Hagia <span class="other-project__title-end">Sophia <small class="other-project__year">(2021)</small></span></>
               ) : project.id === 'lokal' ? (
                 <span class="other-project__title-end">lokal <small class="other-project__year">(2026)</small></span>
+              ) : project.id === 'precise-3d' ? (
+                <span class="other-project__title-end">
+                  {project.indexLabel} <span class="other-project__stars" id="precise-stars">
+                    <img src="/icons/github-star.svg" width="16" height="16" alt="" /><span data-star-count>51</span>
+                    <span class="sr-only"> GitHub stars</span>
+                  </span>
+                </span>
               ) : (
-                <span class="other-project__title-end">Imposter <small class="other-project__year">(2026)</small></span>
+                <span class="other-project__title-end">{project.indexLabel} <small class="other-project__year">(2026)</small></span>
               )}
             </span>
           </span>
@@ -260,11 +96,7 @@ const projects = [
 
   {projects.map((project) => (
     <section
-      class:list={[
-        'other-gallery',
-        project.id === 'lokal' && 'other-gallery--lokal',
-        project.id === 'imposter' && 'other-gallery--imposter',
-      ]}
+      class={`other-gallery other-gallery--${project.id}`}
       id={`other-gallery-${project.id}`}
       style={`--project-canvas: ${project.canvas}; --project-ink: ${project.ink}; --project-frame: ${project.frame};`}
       aria-label={`${project.title} project gallery`}
@@ -284,9 +116,9 @@ const projects = [
           class="other-gallery__track"
           data-gallery-track
           tabindex="0"
-          aria-label="Project photos and text panels. Scroll vertically or horizontally to browse."
+          aria-label="Project gallery. Scroll vertically or horizontally to browse."
         >
-          {project.galleryItems.map((item, itemIndex) => item.kind === 'image' ? (
+          {project.galleryItems.map((item, itemIndex) => item.kind === 'image' || item.kind === 'video' ? (
             <figure
               class:list={['other-gallery__frame', `other-gallery__frame--${item.role}`]}
               data-gallery-frame
@@ -294,12 +126,21 @@ const projects = [
               style={`--gallery-i: ${itemIndex}; --gallery-local-i: ${itemIndex}; --gallery-exit: 0; --gallery-side: 0;`}
             >
               <span class="other-gallery__surface">
-                <img
-                  src={item.image.src}
-                  alt={item.image.alt}
-                  loading={itemIndex === 0 ? 'eager' : 'lazy'}
-                  decoding="async"
-                />
+                {item.kind === 'video' ? (
+                  <video
+                    src={item.src}
+                    poster={item.poster}
+                    aria-label={item.alt}
+                    muted loop playsinline preload="none"
+                  ></video>
+                ) : (
+                  <img
+                    src={item.image.src}
+                    alt={item.image.alt}
+                    loading={itemIndex === 0 ? 'eager' : 'lazy'}
+                    decoding="async"
+                  />
+                )}
               </span>
             </figure>
           ) : item.kind === 'visual' ? (
@@ -396,6 +237,17 @@ const projects = [
   ))}
 
   <script>
+    // Keep the last verified count if GitHub is unavailable or rate-limited.
+    const starCount = document.querySelector('[data-star-count]');
+    if (starCount) {
+      fetch('https://api.github.com/repos/Edyx0/precise-3d')
+        .then((response) => response.ok ? response.json() : null)
+        .then((repo) => {
+          if (Number.isInteger(repo?.stargazers_count)) starCount.textContent = String(repo.stargazers_count);
+        })
+        .catch(() => {});
+    }
+
     const indexSections = [...document.querySelectorAll('[data-other-index]')];
     const galleryControllers = [...document.querySelectorAll('[data-other-gallery]')].map((scene) => ({
       scene,
@@ -417,6 +269,39 @@ const projects = [
     let revealCycle = 0;
     let indexRevealCycle = 0;
     const revealTimers = new Map();
+
+    // Only play visible comparisons. The fixed gallery covers the index without moving it.
+    const videos = document.querySelectorAll<HTMLVideoElement>('.other-page main video');
+    const visibleVideos = new Set<HTMLVideoElement>();
+    const syncVideos = () => {
+      for (const video of videos) {
+        const inGallery = video.closest('[data-other-gallery]');
+        const onScreen = activeGallery ? inGallery === activeGallery.scene : !inGallery;
+        if (!onScreen || !visibleVideos.has(video) || document.hidden || reducedMotion.matches) {
+          video.pause();
+        } else {
+          video.play().catch(() => { video.controls = Boolean(inGallery); });
+        }
+      }
+    };
+    const videoObserver = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (!(target instanceof HTMLVideoElement)) continue;
+        if (isIntersecting) visibleVideos.add(target);
+        else visibleVideos.delete(target);
+      }
+      syncVideos();
+    });
+    videos.forEach((video) => videoObserver.observe(video));
+    const syncMotionPreference = () => {
+      for (const video of videos) {
+        video.controls = reducedMotion.matches && Boolean(video.closest('[data-other-gallery]'));
+      }
+      syncVideos();
+    };
+    syncMotionPreference();
+    reducedMotion.addEventListener('change', syncMotionPreference);
+    document.addEventListener('visibilitychange', syncVideos);
 
     const resetIndexCards = () => {
       indexRevealCycle += 1;
@@ -557,7 +442,10 @@ const projects = [
       indexSections.forEach((section) => section.setAttribute('aria-hidden', 'true'));
       resetIndexCards();
       document.body.classList.add('other-gallery-open');
-      controller.scene.classList.add('is-opening', 'is-intro-title-visible');
+      syncVideos();
+      controller.scene.classList.add('is-opening');
+      // Keep the comparison unobstructed and the repository link visible from the first frame.
+      controller.scene.classList.toggle('is-intro-title-visible', controller.id !== 'precise-3d');
       resetPhotoReveals();
       revealEnabled = true;
       active = 0;
@@ -577,6 +465,10 @@ const projects = [
     const closeGallery = () => {
       if (!activeGallery) return;
       const controller = activeGallery;
+      controller.scene.querySelectorAll('video').forEach((video) => video.pause());
+      if (location.hash === `#${controller.id}`) {
+        history.replaceState(history.state, '', location.pathname + location.search);
+      }
       revealEnabled = false;
       resetPhotoReveals();
       controller.scene.classList.remove('is-visible', 'is-opening', 'is-intro-title-visible');
@@ -590,6 +482,7 @@ const projects = [
         const button = activeOpenButton;
         activeGallery = null;
         activeOpenButton = null;
+        syncVideos();
         requestAnimationFrame(() => requestAnimationFrame(revealIndexCards));
         button?.focus({ preventScroll: true });
       };
@@ -608,6 +501,15 @@ const projects = [
         requestFrameUpdate();
       }, { passive: false });
     });
+
+    // Menu links can arrive from another page or change the hash on this index.
+    const showLinkedProject = () => {
+      const button = openButtons.find((item) => item.dataset.galleryOpen === location.hash.slice(1));
+      if (button) openGallery(button);
+      else if (activeGallery) closeGallery();
+    };
+    window.addEventListener('hashchange', showLinkedProject);
+    showLinkedProject();
 
     window.addEventListener('resize', requestFrameUpdate, { passive: true });
     openButtons.forEach((button) => button.addEventListener('click', () => openGallery(button)));

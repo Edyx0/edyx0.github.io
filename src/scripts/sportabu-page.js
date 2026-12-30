@@ -6,7 +6,7 @@ import { between, clamp, mix } from './sportabu-motion.js';
 const $ = (selector, root = document) => root.querySelector(selector);
 const blank = () => $('#blank-card').content.firstElementChild.cloneNode(true);
 
-// The card turns with the scroll, so a mouse wheel's steps have to be smoothed; tuned like the rest of edizyl.com.
+// The name becomes the card with the scroll, so a mouse wheel's steps have to be smoothed; tuned like the rest of edizyl.com.
 if (!reduced.matches) {
   new Lenis({
     autoRaf: true,
@@ -33,14 +33,32 @@ const measure = () => {
   print = { x: left - stage.offsetWidth / 2, y: top - stage.offsetHeight / 2, scale: w * 0.12 * 5.752 / name.offsetWidth, corner: w * 0.083 };
 };
 
-/** Scroll sets the exact angle; the card's own scroll listener redraws the foil. */
-const hold = (card, yaw) => {
-  card.body = { x: yaw, v: 0 };
-  card.target = yaw;
-  card.pose();
+/** The scroll only says which side is up; the card turns there on the app's own spring, the short way round. */
+const settle = (card, up, foil = 'electric') => {
+  const rest = up ? 0 : 180, near = rest + 360 * Math.round((card.target - rest) / 360);
+  const same = (card.foil ?? card.finish) === foil;
+  if (near === card.target && same) return;
+  card.turnTo(near === card.target ? near + 360 : near, undefined, foil); // another foil needs a turn to hide the change
 };
 
-/** Where the story is: below 0 the name becomes the card, at 0 the card is in its place, then five turns. With reduced motion the turns go in whole steps; the name still becomes the card, at the reader's own pace. */
+// One half turn for each team, a beat apart, for as long as the step is on screen.
+const BEAT = 1600;
+let team = 0, beat = 0;
+const parade = (on) => {
+  if (on === Boolean(beat)) return;
+  clearInterval(beat);
+  beat = 0;
+  if (!on) return;
+  team = 0;
+  const next = () => {
+    team = (team + 1) % FOILS.length;
+    under.turnTo(under.target + 180, undefined, FOILS[team]);
+  };
+  beat = setInterval(next, BEAT);
+  next();
+};
+
+/** Where the story is: below 0 the name becomes the card, at 0 the card is in its place, then five steps. With reduced motion the steps go whole; the name still becomes the card, at the reader's own pace. */
 const FIRST = 1.7;
 const progress = () => {
   const p = clamp(-story.getBoundingClientRect().top / (story.offsetHeight - stage.offsetHeight)) * (5 + FIRST) - FIRST;
@@ -74,19 +92,18 @@ const tell = () => {
   const aside = { x: -print.x * (1 - seat), y: -print.y * (1 - seat) };
 
   // 0 to 1: the card turns face up. 1 to 2: its words go. 2 to 3: they got it, and it leaves.
-  hold(lead, mix(180, 0, between(p, 0.3, 0.95)));
+  settle(lead, p >= 0.5);
   words.forEach((word, i) => word.style.setProperty('--strike', between(p, 1.45 + i * 0.1, 1.55 + i * 0.1)));
   const gone = between(p, 2.45, 2.95);
   lead.el.style.setProperty('--right', between(p, 2.3, 2.45));
   lead.el.style.transform = `translate(${aside.x + gone * (innerWidth * 0.6 + lead.el.offsetWidth)}px, ${aside.y - gone * 20}px) rotate(${gone * 24}deg)`;
   lead.el.style.visibility = gone === 1 ? 'hidden' : 'visible';
 
-  // The next card turns over, then goes round once for each team, changing foil while it is edge-on.
-  const rounds = clamp(p - 3.4) * 5, round = Math.min(4, Math.floor(rounds)), part = rounds - round;
-  const foil = FOILS[round + (part >= 0.5 ? 1 : 0)];
-  if (under.finish !== foil) under.finish = foil;
-  if (!rounds) hold(under, mix(180, 0, between(p, 2.75, 2.98)));
-  else hold(under, part < 0.5 ? mix(round ? 180 : 0, round ? 270 : 90, part * 2) : mix(90, 180, part * 2 - 1));
+  // The next card turns over, then shows each team's foil in turn.
+  const teams = p >= 3.55 && p < 4.42;
+  parade(teams && !reduced.matches);
+  if (p < 3.55) settle(under, p >= 2.8);
+  else if (teams && reduced.matches) settle(under, false, 'red');
 
   // 4 to 5: the deck drops out of the way and the tag comes down.
   const away = between(p, 4.42, 4.72);

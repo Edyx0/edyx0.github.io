@@ -18,6 +18,9 @@
       <figure class="opening-shot opening-shot--top-4">
         <span class="opening-shot__surface"><img src="/landing/self-brand/imposter.webp" alt="" /></span>
       </figure>
+      <figure class="opening-shot opening-shot--top-5">
+        <span class="opening-shot__surface"><img src="/landing/self-brand/holy-shift-van-gogh.webp" alt="" /></span>
+      </figure>
     </div>
 
     <h1 id="opening-title" class="opening-wordmark" aria-label="edizyilmaz">
@@ -41,6 +44,12 @@
       <figure class="opening-shot opening-shot--bottom-5">
         <span class="opening-shot__surface"><img src="/tabu-ekstra/cards.webp" alt="" /></span>
       </figure>
+      <figure class="opening-shot opening-shot--bottom-6">
+        <span class="opening-shot__surface"><img src="/landing/self-brand/sportabu-card-backs.webp" alt="" /></span>
+      </figure>
+      <figure class="opening-shot opening-shot--bottom-7">
+        <span class="opening-shot__surface"><img src="/landing/self-brand/dost-icon.webp" alt="" /></span>
+      </figure>
     </div>
 
   </div>
@@ -48,6 +57,7 @@
 
 <script>
   const body = document.body;
+  const returningToMenu = location.hash === '#menu';
   const useMaskedLandingFrames = false;
   const opening = document.querySelector<HTMLElement>('.opening-experience');
   const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -245,7 +255,7 @@
       window.removeEventListener('keydown', preventOpeningKey);
     };
 
-    if (hasCompletedOpening || reducedMotionQuery.matches) {
+    if (returningToMenu || hasCompletedOpening || reducedMotionQuery.matches) {
       setPhase(3);
       opening.classList.add('opening-ready');
       unlockOpening();
@@ -277,9 +287,13 @@
   };
 
   const startOpeningWhenFontsAreReady = async () => {
-    await waitForOpeningFonts();
+    if (!returningToMenu) await waitForOpeningFonts();
     body.classList.remove('font-loading');
     startOpeningSequence();
+    if (returningToMenu) {
+      history.replaceState(history.state, '', location.pathname + location.search);
+      document.querySelector<HTMLButtonElement>('.menu-toggle')?.click();
+    }
   };
 
   const onScroll = () => {

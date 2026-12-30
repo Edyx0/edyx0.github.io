@@ -293,13 +293,19 @@ export class Card {
     wake();
   }
 
-  /** Multiples of 180: even is face up. `at` jumps there first. */
-  turnTo(target, at) {
+  /** Multiples of 180: even is face up. `at` jumps there first; `foil` is put on while the card is edge-on. */
+  turnTo(target, at, foil) {
     if (at !== undefined) this.body = { x: at, v: 0 };
     this.target = target;
-    if (reduced.matches) { this.body = { x: target, v: 0 }; this.pose(); }
+    this.foil = foil;
+    if (reduced.matches) { this.body = { x: target, v: 0 }; this.pose(); this.change(); }
     this.drawn = null;
     wake();
+  }
+
+  change() {
+    if (this.foil && this.foil !== this.finish) this.finish = this.foil;
+    this.foil = null;
   }
 
   pose() {
@@ -317,6 +323,7 @@ export class Card {
     if (turning) {
       for (let i = 0; i < 4; i++) pull(this.body, this.target, TURN, dt / 4);
       this.pose();
+      if (this.foil && Math.abs(this.target - this.body.x) < 90) this.change();
     } else this.body.x = this.target;
     if (this.el.style.visibility === 'hidden') return turning; // the story hides a card it isn't using
     const tilt = light.x + scrolled(this.el) + (this.lean ?? 0);
