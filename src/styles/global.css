@@ -2922,41 +2922,30 @@ html[data-opening-theme] body:not(.home) .legal a {
   outline: none;
 }
 
-/* One grid for the names: Other shares Tabum's line and About shares Dost's; the record stays up in the corner. */
 .site-menu {
   --menu-type: clamp(4rem, min(8.5vw, 13vh), 8.5rem); /* four names have to fit a laptop's height */
 }
 
 @media (min-width: 768px) {
   .site-menu__nav {
-    grid-template: auto repeat(4, auto) / minmax(0, 1fr) clamp(10rem, 18vw, 17rem);
-    align-content: center;
-    align-items: baseline;
-    gap: clamp(0.25rem, 1vh, 0.8rem) clamp(0.85rem, 1.4vw, 1.35rem);
-    padding-top: 2.25rem;
+    --menu-top: clamp(5rem, 9vw, 8rem);
+    align-items: center;
+    padding-block: var(--menu-top) 2rem;
   }
 
-  .site-menu__group {
-    display: contents;
-  }
-
-  .site-menu__group--apps p {
-    grid-area: 1 / 1;
+  .site-menu__group--apps {
+    display: grid;
+    gap: clamp(0.25rem, 1vh, 0.8rem);
+    /* Keep the app list centered independently of the right column. */
+    margin-top: calc(2.25rem + 2rem - var(--menu-top));
   }
 
   .site-menu__group--apps a {
-    grid-area: calc(var(--i, 1) + 1) / 1;
-    margin-left: -0.02em; /* Anton's own side space, so the letters stand on the same edge as Apps and LinkedIn */
-  }
-
-  .site-menu__group--other .site-menu__other-link {
-    grid-area: 2 / 2;
-    justify-self: end;
+    margin-left: -0.02em;
   }
 
   .site-menu__page-link--about {
-    grid-area: 5 / 2;
-    align-self: baseline;
+    line-height: 1;
   }
 
   .site-menu__footer {
@@ -3002,16 +2991,13 @@ html[data-opening-theme] body:not(.home) .legal a {
   justify-self: end;
 }
 
-.site-menu__group a {
+.site-menu__group--apps a {
   align-items: baseline;
 }
 
 .site-menu__group--other .site-menu__other-link,
 .site-menu__page-link {
-  min-height: 0;
   color: var(--opening-content, #392e2b);
-  font-size: calc(var(--menu-type) * 0.7);
-  line-height: 1.02;
   border-bottom: 0;
 }
 
@@ -3021,7 +3007,7 @@ html[data-opening-theme] body:not(.home) .legal a {
   height: var(--music-size);
   aspect-ratio: 1;
   position: fixed;
-  top: calc(4.5vh + 1.5rem);
+  top: calc(7.5vh + 1.5rem);
   right: calc(20vw + 1.5rem);
   z-index: 4;
   display: flex;
@@ -3272,7 +3258,10 @@ html[data-opening-theme] body:not(.home) .legal a {
 
   .site-menu__group--other .site-menu__other-link,
   .site-menu__page-link {
+    align-items: baseline;
+    min-height: 0;
     font-size: var(--menu-type);
+    line-height: 1.02;
   }
 
   .site-menu__group--apps {
