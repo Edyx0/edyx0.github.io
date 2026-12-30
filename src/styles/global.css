@@ -1953,6 +1953,10 @@ body.menu-open {
 }
 
 /* Opening sequence access and navigation timing */
+.home.opening-locked .opening-wordmark {
+  margin-inline-end: var(--opening-scrollbar, 0px);
+}
+
 html.opening-locked,
 .home.opening-locked {
   overflow: hidden;

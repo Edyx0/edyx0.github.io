@@ -234,6 +234,9 @@
       if (blockedScrollKeys.has(event.key)) event.preventDefault();
     };
 
+    // Keep the same center when the desktop scrollbar returns at the end of the intro.
+    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+    opening.style.setProperty('--opening-scrollbar', `${scrollbarWidth}px`);
     document.documentElement.classList.add('opening-locked');
     body.classList.add('opening-locked');
     body.classList.remove('opening-complete');
